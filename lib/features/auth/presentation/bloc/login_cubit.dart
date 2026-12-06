@@ -19,7 +19,14 @@ class LoginCubit extends Cubit<LoginState> {
 
   /// [phone] is the 9-digit national number (5XXXXXXXX).
   Future<void> sendOtp(String phone) async {
-    emit(state.copyWith(status: AppStatus.loading, isOffline: false));
+    emit(
+      state.copyWith(
+        status: AppStatus.loading,
+        isOffline: false,
+        isInvalidCredentials: false,
+        isOtpSendFailed: false,
+      ),
+    );
     final result = await _authRepository.sendOtp(phone: phone);
     switch (result) {
       case Success(:final data):
@@ -35,6 +42,7 @@ class LoginCubit extends Cubit<LoginState> {
           state.copyWith(
             status: AppStatus.failure,
             isOffline: exception is NoInternetConnectionException,
+            isOtpSendFailed: exception is OtpSendFailedException,
             errorMessage: exception is ServerException
                 ? exception.message
                 : exception.toString(),
@@ -47,20 +55,28 @@ class LoginCubit extends Cubit<LoginState> {
     required String email,
     required String password,
   }) async {
-    emit(state.copyWith(status: AppStatus.loading, isOffline: false));
+    emit(
+      state.copyWith(
+        status: AppStatus.loading,
+        isOffline: false,
+        isInvalidCredentials: false,
+        isOtpSendFailed: false,
+      ),
+    );
     final result = await _authRepository.loginWithEmail(
       email: email,
       password: password,
     );
     switch (result) {
       case Success():
-        // NOTE: persist the session token here once auth storage exists.
+        // The repository already saved the session token.
         emit(state.copyWith(status: AppStatus.success));
       case Error(:final exception):
         emit(
           state.copyWith(
             status: AppStatus.failure,
             isOffline: exception is NoInternetConnectionException,
+            isInvalidCredentials: exception is InvalidCredentialsException,
             errorMessage: exception is ServerException
                 ? exception.message
                 : exception.toString(),

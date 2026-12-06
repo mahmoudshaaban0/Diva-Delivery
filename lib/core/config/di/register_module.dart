@@ -8,6 +8,7 @@ import 'package:limitless_code_template/core/cubit/locale_cubit.dart';
 import 'package:limitless_code_template/core/cubit/theme_cubit.dart';
 import 'package:limitless_code_template/core/networking/app_intercepters.dart';
 import 'package:limitless_code_template/core/networking/network_info.dart';
+import 'package:limitless_code_template/core/storage/auth_token_storage.dart';
 import 'package:limitless_code_template/core/storage/key_value_storage.dart';
 import 'package:limitless_code_template/core/storage/shared_pref_storage.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
@@ -26,8 +27,14 @@ abstract class CoreInjectableModule {
   @lazySingleton
   Connectivity connectivity() => Connectivity();
 
+  @preResolve
+  @singleton
+  Future<AuthTokenStorage> authTokenStorage(FlutterSecureStorage storage) =>
+      AuthTokenStorage.load(storage);
+
   @lazySingleton
-  AppInterceptors appInterceptors() => AppInterceptors();
+  AppInterceptors appInterceptors(AuthTokenStorage tokenStorage) =>
+      AppInterceptors(tokenStorage);
 
   @lazySingleton
   PrettyDioLogger prettyDioLogger() => PrettyDioLogger(

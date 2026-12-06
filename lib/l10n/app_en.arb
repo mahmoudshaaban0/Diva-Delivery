@@ -37,6 +37,8 @@
   "hidePassword": "Hide password",
   "phoneInvalid": "Enter a valid mobile number starting with 5",
   "emailInvalid": "Enter a valid email address",
+  "loginInvalidCredentials": "Incorrect email or password",
+  "otpSendFailed": "We couldn't send the code. Check the number and try again",
   "passwordRequired": "Enter your password",
   "secureConnection": "Secure, encrypted connection · Your data is protected",
   "sendOtp": "Send verification code",

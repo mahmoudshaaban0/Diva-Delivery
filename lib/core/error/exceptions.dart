@@ -90,3 +90,20 @@ class OutOfWarehouseRangeException extends BadRequestException {
   @override
   List<Object?> get props => [...super.props, distanceKm];
 }
+
+/// Email login was refused (`result.success == false`). The server's
+/// [message] is a code such as `AccessDenied`, `incorrect` or `not_found`,
+/// so the UI shows its own text instead.
+class InvalidCredentialsException extends UnauthorizedException {
+  const InvalidCredentialsException([
+    super.message = 'Incorrect email or password.',
+  ]);
+}
+
+/// The server couldn't send the OTP SMS (e.g. `sms is not sent`). The
+/// server's [message] is not user-facing, so the UI shows its own text.
+class OtpSendFailedException extends BadRequestException {
+  const OtpSendFailedException([
+    super.message = 'Could not send the verification code.',
+  ]);
+}

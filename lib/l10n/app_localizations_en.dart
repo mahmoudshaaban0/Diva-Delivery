@@ -74,6 +74,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emailInvalid => 'Enter a valid email address';
 
   @override
+  String get loginInvalidCredentials => 'Incorrect email or password';
+
+  @override
+  String get otpSendFailed =>
+      'We couldn\'t send the code. Check the number and try again';
+
+  @override
   String get passwordRequired => 'Enter your password';
 
   @override

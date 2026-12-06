@@ -7,13 +7,14 @@ import 'package:limitless_code_template/features/auth/data/datasources/fake_auth
 
 @module
 abstract class AuthModule {
-  /// Uses the offline [FakeAuthDataSource] until a `BASE_URL` is configured
+  /// Uses the offline [FakeAuthDataSource] until `BASE_URL` and
+  /// `LOGIN_ENDPOINT` are configured
   /// (`--dart-define-from-file=env/<flavor>.json`).
   @lazySingleton
   AuthDataSource authDataSource(
     ApiConsumer apiConsumer,
     NetworkInfo networkInfo,
-  ) => Env.baseUrl.isEmpty
+  ) => Env.baseUrl.isEmpty || Env.loginEndpoint.isEmpty
       ? FakeAuthDataSource(networkInfo)
       : AuthDataSource(apiConsumer);
 }

@@ -33,7 +33,7 @@ fvm flutter gen-l10n
 fvm dart run flutter_flavorizr
 ```
 
-- Only `env/example.json` exists (`BASE_URL` plus the API endpoint keys). Create `env/dev.json` / `env/prod.json` from it. `Env.baseUrl` (`lib/core/constants/env.dart`) is empty if no file is passed. The VS Code launch configs in `.vscode/launch.json` pass `--flavor` but not `--dart-define-from-file`.
+- `env/example.json` lists every key (`BASE_URL` plus the API endpoint keys). `env/dev.json` exists; create `env/prod.json` from the example. `Env.baseUrl` (`lib/core/constants/env.dart`) is empty if no file is passed. `env/dev.json` points at the Odoo staging server. The VS Code "Dev" launch configs pass it; the "Prod" ones pass only `--flavor`.
 
 ## Scaffolding with Mason
 
@@ -57,6 +57,9 @@ Feature-first layout: `lib/features/<feature>/{data/{datasources,models,reposito
 3. Cubit state extends `BaseState<T>` (`AppStatus` initial/loading/success/failure + `errorMessage`, Equatable, `copyWith`). Cubits `switch` on `Result` with pattern matching.
 
 **Data layer rules**:
+- The backend is Odoo JSON-RPC: send `body: {'params': {...}}` and read `response['result']`. HTTP is 200 even on failure, so check `result['success'] == true` and throw a typed exception otherwise (`result['error']` is a code like `not_found`, not user text: the UI shows a localized string). A top-level JSON-RPC `error` is turned into `ServerException` / `SessionExpiredException` by `DioConsumer`.
+- Session: `AuthRepository` saves the login token in `AuthTokenStorage` (secure storage, `lib/core/storage/`), `AppInterceptors` sends it as `Authorization: Bearer <token>`, and logout clears it.
+- Each feature's `@module` uses its fake data source until both `BASE_URL` and that feature's endpoint are set, so a flavor file can switch features to the real API one at a time.
 - API endpoint paths live in the env files, not in code. Add each key to `env/example.json` (and the flavor files), expose it as a `String.fromEnvironment` constant on `Env` (`lib/core/constants/env.dart`), and use it as `Env.sendOtpEndpoint`. No `static const _endpoint` strings in data sources.
 - All exceptions live in `lib/core/error/exceptions.dart` (extend `ServerException` or one of its subclasses). Don't create per-feature exception files.
 - No private helper methods in data sources or repositories (`_unwrap`, `_asMap`, `_guard`). Write the response parsing, and the brick's `try`/`on ServerException`/`on FormatException`/`on Exception` block, inside each method, even though it repeats.

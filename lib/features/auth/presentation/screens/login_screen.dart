@@ -179,7 +179,13 @@ class _LoginViewState extends State<_LoginView> {
                             !state.isOffline &&
                             state.errorMessage != null) ...[
                           gapH16,
-                          AppInlineAlert(message: state.errorMessage!),
+                          AppInlineAlert(
+                            message: state.isInvalidCredentials
+                                ? context.localizations.loginInvalidCredentials
+                                : state.isOtpSendFailed
+                                ? context.localizations.otpSendFailed
+                                : state.errorMessage!,
+                          ),
                         ],
                         gapH16,
                         const LoginTrustNote(),

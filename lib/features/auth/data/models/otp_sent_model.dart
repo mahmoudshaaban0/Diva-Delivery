@@ -1,6 +1,7 @@
 /// Response of "send OTP".
 ///
-/// Assumed payload: `{"data": {"resend_after": 45}}`.
+/// Reads the JSON-RPC `result` object. `resend_after` (seconds) is optional:
+/// the countdown falls back to [defaultResendAfter] when the API omits it.
 class OtpSentModel {
   const OtpSentModel({this.resendAfterSeconds = defaultResendAfter});
 

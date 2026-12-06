@@ -18,4 +18,6 @@ class AppConstants {
   // Local storage keys
   static const String themeModeKey = 'theme_mode';
   static const String localeKey = 'locale';
+  static const String authTokenKey = 'auth_token';
+  static const String userIdKey = 'auth_user_id';
 }

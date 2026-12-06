@@ -66,8 +66,8 @@ class FakeAuthDataSource implements AuthDataSource {
       throw const NoInternetConnectionException();
     }
     await Future<void>.delayed(_latency);
-    if (password.isEmpty) throw const UnauthorizedException();
-    return const AuthResponseModel(token: 'fake-token');
+    if (password.isEmpty) throw const InvalidCredentialsException();
+    return const AuthResponseModel(token: 'fake-token', userId: 1);
   }
 
   @override

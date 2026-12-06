@@ -36,7 +36,7 @@ class OtpCubit extends Cubit<OtpState> {
     final result = await _authRepository.verifyOtp(phone: phone, code: code);
     switch (result) {
       case Success():
-        // NOTE: persist the session token here once auth storage exists.
+        // The repository already saved the session token.
         emit(state.copyWith(status: AppStatus.success, isCodeInvalid: false));
       case Error(:final exception):
         emit(

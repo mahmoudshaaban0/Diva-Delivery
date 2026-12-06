@@ -10,6 +10,8 @@ class LoginState extends BaseState<LoginState> {
     this.phone,
     this.resendAfterSeconds,
     this.isOffline = false,
+    this.isInvalidCredentials = false,
+    this.isOtpSendFailed = false,
   });
 
   final LoginMethod method;
@@ -23,6 +25,12 @@ class LoginState extends BaseState<LoginState> {
   /// The last failure was a missing connection (shown as a toast).
   final bool isOffline;
 
+  /// The email login was refused (wrong email or password).
+  final bool isInvalidCredentials;
+
+  /// The server couldn't send the OTP SMS.
+  final bool isOtpSendFailed;
+
   @override
   LoginState copyWith({
     AppStatus? status,
@@ -31,6 +39,8 @@ class LoginState extends BaseState<LoginState> {
     String? phone,
     int? resendAfterSeconds,
     bool? isOffline,
+    bool? isInvalidCredentials,
+    bool? isOtpSendFailed,
   }) {
     return LoginState(
       status: status ?? this.status,
@@ -39,6 +49,8 @@ class LoginState extends BaseState<LoginState> {
       phone: phone ?? this.phone,
       resendAfterSeconds: resendAfterSeconds ?? this.resendAfterSeconds,
       isOffline: isOffline ?? this.isOffline,
+      isInvalidCredentials: isInvalidCredentials ?? this.isInvalidCredentials,
+      isOtpSendFailed: isOtpSendFailed ?? this.isOtpSendFailed,
     );
   }
 
@@ -49,5 +61,7 @@ class LoginState extends BaseState<LoginState> {
     phone,
     resendAfterSeconds,
     isOffline,
+    isInvalidCredentials,
+    isOtpSendFailed,
   ];
 }

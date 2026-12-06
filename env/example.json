@@ -1,8 +1,8 @@
 {
   "BASE_URL": "https://your-api.example.com",
-  "SEND_OTP_ENDPOINT": "/auth/otp/send",
+  "SEND_OTP_ENDPOINT": "/api/courier/otp/send",
   "VERIFY_OTP_ENDPOINT": "/auth/otp/verify",
-  "LOGIN_ENDPOINT": "/auth/login",
+  "LOGIN_ENDPOINT": "/api/courier/login/email",
   "FORGOT_PASSWORD_ENDPOINT": "/auth/password/forgot",
   "HOME_ENDPOINT": "/courier/home",
   "START_DAY_ENDPOINT": "/courier/day/start",

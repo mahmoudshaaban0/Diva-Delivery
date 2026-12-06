@@ -7,13 +7,13 @@ import 'package:limitless_code_template/features/notifications/data/datasources/
 
 @module
 abstract class NotificationsModule {
-  /// Uses the offline [FakeNotificationsDataSource] until a `BASE_URL` is
-  /// configured.
+  /// Uses the offline [FakeNotificationsDataSource] until `BASE_URL` and
+  /// `NOTIFICATIONS_ENDPOINT` are configured.
   @lazySingleton
   NotificationsDataSource notificationsDataSource(
     ApiConsumer apiConsumer,
     NetworkInfo networkInfo,
-  ) => Env.baseUrl.isEmpty
+  ) => Env.baseUrl.isEmpty || Env.notificationsEndpoint.isEmpty
       ? FakeNotificationsDataSource(networkInfo)
       : NotificationsDataSource(apiConsumer);
 }

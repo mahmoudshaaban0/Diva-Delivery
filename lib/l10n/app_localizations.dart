@@ -218,6 +218,18 @@ abstract class AppLocalizations {
   /// **'Enter a valid email address'**
   String get emailInvalid;
 
+  /// No description provided for @loginInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect email or password'**
+  String get loginInvalidCredentials;
+
+  /// No description provided for @otpSendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t send the code. Check the number and try again'**
+  String get otpSendFailed;
+
   /// No description provided for @passwordRequired.
   ///
   /// In en, this message translates to:

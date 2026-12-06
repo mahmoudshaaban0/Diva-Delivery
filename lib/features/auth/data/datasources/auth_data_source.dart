@@ -6,29 +6,36 @@ import 'package:limitless_code_template/features/auth/data/models/auth_response_
 import 'package:limitless_code_template/features/auth/data/models/otp_sent_model.dart';
 import 'package:limitless_code_template/features/auth/data/models/reset_link_sent_model.dart';
 
-/// Courier authentication API. Endpoints come from `env/<flavor>.json`.
+/// Courier authentication API (Odoo JSON-RPC). Endpoints come from
+/// `env/<flavor>.json`.
 ///
-/// NOTE: payloads are assumptions until the API contract is shared. Assumed
-/// envelope for every response:
-/// `{"success": bool, "message": String?, "data": {...}}`.
-/// `DioConsumer` doesn't throw for 4xx, so failures are read from `success`.
+/// Every request body is `{"params": {...}}` and every answer is
+/// `{"jsonrpc": "2.0", "id": null, "result": {"success": bool, ...}}`, with
+/// HTTP 200 even on failure. A refused call has
+/// `"result": {"success": false, "error": "<code>"}`.
 class AuthDataSource {
   AuthDataSource(this.apiConsumer);
   final ApiConsumer apiConsumer;
 
-  /// [phone] is the national number without the country code (5XXXXXXXX).
+  /// [phone] is the national number without the country code (5XXXXXXXX);
+  /// the API takes it in local format (`0501234567`).
   Future<OtpSentModel> sendOtp({required String phone}) async {
     final response = await apiConsumer.post(
       Env.sendOtpEndpoint,
-      body: {'phone': phone, 'country_code': PhoneFormatter.countryCode},
+      body: {
+        'params': {'mobile': PhoneFormatter.saudiLocal(phone)},
+      },
     );
     final json = response as Map<String, dynamic>? ?? {};
-    if (json['success'] == false) {
-      throw BadRequestException(json['message'] as String?);
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    if (result['success'] != true) {
+      throw OtpSendFailedException(result['error'] as String?);
     }
-    return OtpSentModel.fromJson(json['data'] as Map<String, dynamic>? ?? {});
+    return OtpSentModel.fromJson(result);
   }
 
+  /// NOTE: contract not shared yet. Assumes the same envelope as
+  /// [sendOtp], with `{"mobile", "otp"}` params and a login-style result.
   Future<AuthResponseModel> verifyOtp({
     required String phone,
     required String code,
@@ -36,53 +43,64 @@ class AuthDataSource {
     final response = await apiConsumer.post(
       Env.verifyOtpEndpoint,
       body: {
-        'phone': phone,
-        'country_code': PhoneFormatter.countryCode,
-        'code': code,
+        'params': {'mobile': PhoneFormatter.saudiLocal(phone), 'otp': code},
       },
     );
     final json = response as Map<String, dynamic>? ?? {};
-    final data = json['data'] as Map<String, dynamic>? ?? {};
-    if (json['success'] == false) {
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    if (result['success'] != true) {
       throw InvalidOtpException(
-        message: json['message'] as String?,
-        attemptsLeft: (data['attempts_left'] as num?)?.toInt(),
+        message: result['error'] as String?,
+        attemptsLeft: (result['attempts_left'] as num?)?.toInt(),
       );
     }
-    return AuthResponseModel.fromJson(data);
+    return AuthResponseModel.fromJson(result);
   }
 
+  /// `{"params": {"email", "password"}}` →
+  /// `{"result": {"success": true, "user_id": 688, "token": "…"}}`.
+  /// Any refusal (`not_found`, `incorrect`, `AccessDenied`) throws
+  /// [InvalidCredentialsException].
   Future<AuthResponseModel> loginWithEmail({
     required String email,
     required String password,
   }) async {
     final response = await apiConsumer.post(
       Env.loginEndpoint,
-      body: {'email': email, 'password': password},
+      body: {
+        'params': {'email': email, 'password': password},
+      },
     );
     final json = response as Map<String, dynamic>? ?? {};
-    if (json['success'] == false) {
-      throw BadRequestException(json['message'] as String?);
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    if (result['success'] != true) {
+      throw InvalidCredentialsException(result['error'] as String?);
     }
-    return AuthResponseModel.fromJson(
-      json['data'] as Map<String, dynamic>? ?? {},
-    );
+    final data = AuthResponseModel.fromJson(result);
+    if (data.token.isEmpty) {
+      throw const FormatException('Login response has no token.');
+    }
+    return data;
   }
 
   /// Emails a link to set a new password.
+  ///
+  /// NOTE: contract not shared yet. Assumes the same envelope as
+  /// [loginWithEmail].
   Future<ResetLinkSentModel> sendPasswordResetLink({
     required String email,
   }) async {
     final response = await apiConsumer.post(
       Env.forgotPasswordEndpoint,
-      body: {'email': email},
+      body: {
+        'params': {'email': email},
+      },
     );
     final json = response as Map<String, dynamic>? ?? {};
-    if (json['success'] == false) {
-      throw BadRequestException(json['message'] as String?);
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    if (result['success'] != true) {
+      throw BadRequestException(result['error'] as String?);
     }
-    return ResetLinkSentModel.fromJson(
-      json['data'] as Map<String, dynamic>? ?? {},
-    );
+    return ResetLinkSentModel.fromJson(result);
   }
 }

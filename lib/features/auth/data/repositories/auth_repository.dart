@@ -1,6 +1,7 @@
 import 'package:injectable/injectable.dart';
 import 'package:limitless_code_template/core/error/exceptions.dart';
 import 'package:limitless_code_template/core/networking/result.dart';
+import 'package:limitless_code_template/core/storage/auth_token_storage.dart';
 import 'package:limitless_code_template/core/utility/logger.dart';
 import 'package:limitless_code_template/features/auth/data/datasources/auth_data_source.dart';
 import 'package:limitless_code_template/features/auth/data/models/auth_response_model.dart';
@@ -9,8 +10,11 @@ import 'package:limitless_code_template/features/auth/data/models/reset_link_sen
 
 @lazySingleton
 class AuthRepository {
-  AuthRepository(this.authDataSource);
+  AuthRepository(this.authDataSource, this.authTokenStorage);
   final AuthDataSource authDataSource;
+
+  /// Keeps the session token sent as the bearer header.
+  final AuthTokenStorage authTokenStorage;
 
   /// Never throws: returns [Success] with the data or [Error] with the
   /// exception (a [ServerException] subclass).
@@ -39,6 +43,7 @@ class AuthRepository {
   }) async {
     try {
       final data = await authDataSource.verifyOtp(phone: phone, code: code);
+      await authTokenStorage.save(token: data.token, userId: data.userId);
       return Success(data);
     } on ServerException catch (e, st) {
       AppLogger.instance.logError('$e\n$st');
@@ -54,7 +59,8 @@ class AuthRepository {
     }
   }
 
-  /// Never throws: returns [Success] with the session or [Error].
+  /// Never throws: saves the session token and returns [Success], or
+  /// [Error] (a refused login is `Error(InvalidCredentialsException)`).
   Future<Result<AuthResponseModel>> loginWithEmail({
     required String email,
     required String password,
@@ -64,6 +70,7 @@ class AuthRepository {
         email: email,
         password: password,
       );
+      await authTokenStorage.save(token: data.token, userId: data.userId);
       return Success(data);
     } on ServerException catch (e, st) {
       AppLogger.instance.logError('$e\n$st');

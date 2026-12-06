@@ -1,14 +1,18 @@
 import 'package:injectable/injectable.dart';
 import 'package:limitless_code_template/core/error/exceptions.dart';
 import 'package:limitless_code_template/core/networking/result.dart';
+import 'package:limitless_code_template/core/storage/auth_token_storage.dart';
 import 'package:limitless_code_template/core/utility/logger.dart';
 import 'package:limitless_code_template/features/profile/data/datasources/profile_data_source.dart';
 import 'package:limitless_code_template/features/profile/data/models/profile_response_model.dart';
 
 @lazySingleton
 class ProfileRepository {
-  ProfileRepository(this.profileDataSource);
+  ProfileRepository(this.profileDataSource, this.authTokenStorage);
   final ProfileDataSource profileDataSource;
+
+  /// Cleared on logout so later requests carry no bearer token.
+  final AuthTokenStorage authTokenStorage;
 
   /// Never throws: returns [Success] with the data or [Error] with the
   /// exception (a [ServerException] subclass).
@@ -72,6 +76,7 @@ class ProfileRepository {
   Future<Result<void>> logout() async {
     try {
       await profileDataSource.logout();
+      await authTokenStorage.clear();
       return const Success(null);
     } on ServerException catch (e, st) {
       AppLogger.instance.logError('$e\n$st');

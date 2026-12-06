@@ -74,6 +74,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emailInvalid => 'أدخل بريدًا إلكترونيًا صحيحًا';
 
   @override
+  String get loginInvalidCredentials =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+
+  @override
+  String get otpSendFailed => 'تعذّر إرسال الرمز. تحقق من الرقم وحاول مرة أخرى';
+
+  @override
   String get passwordRequired => 'أدخل كلمة المرور';
 
   @override

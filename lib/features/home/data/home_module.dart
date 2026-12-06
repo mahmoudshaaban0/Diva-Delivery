@@ -7,12 +7,13 @@ import 'package:limitless_code_template/features/home/data/datasources/home_data
 
 @module
 abstract class HomeModule {
-  /// Uses the offline [FakeHomeDataSource] until a `BASE_URL` is configured.
+  /// Uses the offline [FakeHomeDataSource] until `BASE_URL` and
+  /// `HOME_ENDPOINT` are configured.
   @lazySingleton
   HomeDataSource homeDataSource(
     ApiConsumer apiConsumer,
     NetworkInfo networkInfo,
-  ) => Env.baseUrl.isEmpty
+  ) => Env.baseUrl.isEmpty || Env.homeEndpoint.isEmpty
       ? FakeHomeDataSource(networkInfo)
       : HomeDataSource(apiConsumer);
 }

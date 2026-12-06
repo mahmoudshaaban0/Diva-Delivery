@@ -1,0 +1,18 @@
+{
+  "BASE_URL": "https://expertspartners-main-copy-43038235.dev.odoo.com",
+  "SEND_OTP_ENDPOINT": "/api/courier/otp/send",
+  "VERIFY_OTP_ENDPOINT": "",
+  "LOGIN_ENDPOINT": "/api/courier/login/email",
+  "FORGOT_PASSWORD_ENDPOINT": "",
+  "HOME_ENDPOINT": "",
+  "START_DAY_ENDPOINT": "",
+  "PROFILE_ENDPOINT": "",
+  "PROFILE_PHOTO_ENDPOINT": "",
+  "LOGOUT_ENDPOINT": "",
+  "ORDERS_ENDPOINT": "",
+  "ORDER_DETAILS_ENDPOINT": "",
+  "NOTIFICATIONS_ENDPOINT": "",
+  "NOTIFICATION_READ_ENDPOINT": "",
+  "NOTIFICATIONS_READ_ALL_ENDPOINT": "",
+  "DELI_ENDPOINT": ""
+}

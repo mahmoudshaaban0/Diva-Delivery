@@ -7,13 +7,13 @@ import 'package:limitless_code_template/features/orders/data/datasources/orders_
 
 @module
 abstract class OrdersModule {
-  /// Uses the offline [FakeOrdersDataSource] until a `BASE_URL` is
-  /// configured.
+  /// Uses the offline [FakeOrdersDataSource] until `BASE_URL` and
+  /// `ORDERS_ENDPOINT` are configured.
   @lazySingleton
   OrdersDataSource ordersDataSource(
     ApiConsumer apiConsumer,
     NetworkInfo networkInfo,
-  ) => Env.baseUrl.isEmpty
+  ) => Env.baseUrl.isEmpty || Env.ordersEndpoint.isEmpty
       ? FakeOrdersDataSource(networkInfo)
       : OrdersDataSource(apiConsumer);
 }

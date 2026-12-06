@@ -198,11 +198,28 @@ class DioConsumer implements ApiConsumer {
           ? jsonDecode(responseJson)
           : responseJson;
 
+      // Odoo JSON-RPC answers HTTP 200 even when the call failed on the
+      // server: `{"jsonrpc": "2.0", "error": {"code", "message", "data":
+      // {"name", "message"}}}`. Code 100 is an expired/missing session.
+      // Business failures (`result.success == false`) are left to the data
+      // sources.
+      if (parsedData is Map<String, dynamic> &&
+          parsedData['error'] is Map<String, dynamic>) {
+        final rpcError = parsedData['error'] as Map<String, dynamic>;
+        final rpcData = rpcError['data'] as Map<String, dynamic>?;
+        final message =
+            rpcData?['message'] as String? ?? rpcError['message'] as String?;
+        if (rpcError['code'] == 100) throw SessionExpiredException(message);
+        throw ServerException(message ?? 'Server error. Please try again.');
+      }
+
       // Session expiration is now handled exclusively in AppInterceptors
       // to avoid conflicts
       // This prevents duplicate session handling that could cause
       //false positives
       return parsedData;
+    } on ServerException {
+      rethrow;
     } catch (e) {
       // If JSON parsing fails and response is a string,
       // throw a more descriptive error
