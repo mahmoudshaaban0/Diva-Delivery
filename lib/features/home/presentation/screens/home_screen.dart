@@ -15,7 +15,7 @@ import 'package:limitless_code_template/core/routing/app_routes.dart';
 import 'package:limitless_code_template/core/utility/extensions.dart';
 import 'package:limitless_code_template/features/home/presentation/bloc/home_cubit.dart';
 import 'package:limitless_code_template/features/home/presentation/bloc/home_state.dart';
-import 'package:limitless_code_template/features/home/presentation/widgets/home_announcements.dart';
+// import 'package:limitless_code_template/features/home/presentation/widgets/home_announcements.dart';
 import 'package:limitless_code_template/features/home/presentation/widgets/home_day_progress_card.dart';
 import 'package:limitless_code_template/features/home/presentation/widgets/home_day_started_sheet.dart';
 import 'package:limitless_code_template/features/home/presentation/widgets/home_day_status.dart';
@@ -61,7 +61,8 @@ class _HomeView extends StatelessWidget {
           context: context,
           size: AppSheetSize.wrap,
           child: HomeOutOfRangeSheet(
-            warehouseName: home.warehouse.name,
+            warehouseName:
+                home.warehouse?.name ?? context.localizations.homeNoWarehouse,
             distanceKm: state.distanceKm,
             onOpenDirections: () =>
                 unawaited(cubit.openDirectionsToWarehouse()),
@@ -81,7 +82,8 @@ class _HomeView extends StatelessWidget {
           size: AppSheetSize.wrap,
           child: HomeDayStartedSheet(
             result: result,
-            warehouseName: home.warehouse.name,
+            warehouseName:
+                home.warehouse?.name ?? context.localizations.homeNoWarehouse,
             onViewOrders: () {
               Navigator.of(context).pop();
               context.goNamed(AppRoutes.orders.name);
@@ -173,13 +175,13 @@ class _HomeView extends StatelessWidget {
                             cancelled: home.cancelledOrders,
                             isDayStarted: home.isDayStarted,
                           ),
-                          if (home.announcements.isNotEmpty) ...[
-                            gapH20,
-                            HomeAnnouncements(
-                              announcements: home.announcements,
-                            ),
-                          ],
-                          gapH12,
+                          // if (home.announcements.isNotEmpty) ...[
+                          //   gapH20,
+                          //   HomeAnnouncements(
+                          //     announcements: home.announcements,
+                          //   ),
+                          // ],
+                          gapH16,
                           if (home.isDayStarted)
                             HomeDayProgressCard(
                               delivered: home.deliveredToday,
@@ -189,7 +191,9 @@ class _HomeView extends StatelessWidget {
                             )
                           else
                             HomeStartDayCard(
-                              warehouseName: home.warehouse.name,
+                              warehouseName:
+                                  home.warehouse?.name ??
+                                  context.localizations.homeNoWarehouse,
                               isInRange: state.isInWarehouseRange,
                               hasOrders: home.pendingOrders > 0,
                               isChecking:

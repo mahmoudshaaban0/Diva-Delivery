@@ -108,21 +108,23 @@ class PersonalInfoScreen extends StatelessWidget {
                                           .personalInfoName,
                                       value: profile.name,
                                     ),
-                                    AppInfoRow(
-                                      label: context
-                                          .localizations
-                                          .personalInfoCode,
-                                      value: LtrFormatter.code(profile.code),
-                                      onCopy: () async {
-                                        await Clipboard.setData(
-                                          ClipboardData(text: profile.code),
-                                        );
-                                        if (!context.mounted) return;
-                                        context.showToast(
-                                          message: context.localizations.copied,
-                                        );
-                                      },
-                                    ),
+                                    if (profile.code.isNotEmpty)
+                                      AppInfoRow(
+                                        label: context
+                                            .localizations
+                                            .personalInfoCode,
+                                        value: LtrFormatter.code(profile.code),
+                                        onCopy: () async {
+                                          await Clipboard.setData(
+                                            ClipboardData(text: profile.code),
+                                          );
+                                          if (!context.mounted) return;
+                                          context.showToast(
+                                            message:
+                                                context.localizations.copied,
+                                          );
+                                        },
+                                      ),
                                     AppInfoRow(
                                       label: context
                                           .localizations
@@ -150,19 +152,31 @@ class PersonalInfoScreen extends StatelessWidget {
                                       label: context
                                           .localizations
                                           .personalInfoWarehouse,
-                                      value: profile.warehouse,
+                                      value: profile.warehouse.isNotEmpty
+                                          ? profile.warehouse
+                                          : context
+                                                .localizations
+                                                .personalInfoNotAssigned,
                                     ),
                                     AppInfoRow(
                                       label: context
                                           .localizations
                                           .personalInfoSupervisor,
-                                      value: profile.supervisor,
+                                      value: profile.supervisor.isNotEmpty
+                                          ? profile.supervisor
+                                          : context
+                                                .localizations
+                                                .personalInfoNotAssigned,
                                     ),
                                     AppInfoRow(
                                       label: context
                                           .localizations
                                           .personalInfoVehicle,
-                                      value: profile.vehicle,
+                                      value: profile.vehicle.isNotEmpty
+                                          ? profile.vehicle
+                                          : context
+                                                .localizations
+                                                .personalInfoNotAssigned,
                                     ),
                                     if (joinedAt != null)
                                       AppInfoRow(

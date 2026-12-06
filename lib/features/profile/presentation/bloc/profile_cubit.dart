@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:limitless_code_template/core/cubit/base_state.dart';
@@ -73,6 +74,11 @@ class ProfileCubit extends Cubit<ProfileState> {
     final result = await _profileRepository.updatePhoto(path);
     switch (result) {
       case Success(:final data):
+        // The server keeps the same image URL, so drop the cached old photo.
+        final oldUrl = profile.photoUrl;
+        if (oldUrl != null && oldUrl.startsWith('http')) {
+          await CachedNetworkImage.evictFromCache(oldUrl);
+        }
         emit(
           state.copyWith(
             photoStatus: AppStatus.success,
@@ -100,6 +106,10 @@ class ProfileCubit extends Cubit<ProfileState> {
     final result = await _profileRepository.deletePhoto();
     switch (result) {
       case Success():
+        final oldUrl = profile.photoUrl;
+        if (oldUrl != null && oldUrl.startsWith('http')) {
+          await CachedNetworkImage.evictFromCache(oldUrl);
+        }
         emit(
           state.copyWith(
             photoStatus: AppStatus.success,
@@ -119,7 +129,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     }
   }
 
-  /// NOTE: once sessions are stored, also clear the saved token here.
+  /// The repository clears the saved token on success.
   Future<void> logout() async {
     if (state.logoutStatus == AppStatus.loading) return;
     emit(state.copyWith(logoutStatus: AppStatus.loading, isOffline: false));

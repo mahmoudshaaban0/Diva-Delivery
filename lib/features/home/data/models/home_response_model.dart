@@ -1,22 +1,20 @@
 import 'package:limitless_code_template/features/home/data/models/announcement_model.dart';
 import 'package:limitless_code_template/features/home/data/models/warehouse_model.dart';
 
-/// Courier home summary.
-///
-/// NOTE: keys are assumptions until the API contract is shared. Assumed
-/// payload (inside the `data` envelope):
+/// Courier home summary: the JSON-RPC `result` of `POST /api/courier/home`.
 /// ```json
 /// {
-///   "courier_name": "خالد العتيبي", "area": "الرياض · حي عرقة",
-///   "total_collected": 8450, "total_orders": 126,
-///   "cancelled_orders": 4, "completed_orders": 104, "pending_orders": 18,
-///   "delivered_today": 0, "assigned_today": 18,
-///   "day_started_at": null,
-///   "warehouse": {...}, "announcements": [...]
+///   "courier": {"name": "waqas", "city": ""},
+///   "total_orders": 0, "total_collected": 0, "new_orders": 0,
+///   "completed_orders": 0, "canceled_orders": 0
 /// }
 /// ```
-/// `pending_orders` is "new" before the day starts and "with the captain"
-/// after it.
+/// `new_orders` ([pendingOrders]) is "new" before the day starts and "with
+/// the captain" after it.
+///
+/// NOTE: the API doesn't send `day_started_at`, `delivered_today`,
+/// `assigned_today`, `warehouse` or `announcements` yet: the day reads as
+/// not started, [warehouse] is null and the lists are empty.
 class HomeResponseModel {
   const HomeResponseModel({
     required this.courierName,
@@ -28,26 +26,28 @@ class HomeResponseModel {
     required this.pendingOrders,
     required this.deliveredToday,
     required this.assignedToday,
-    required this.warehouse,
+    this.warehouse,
     this.dayStartedAt,
     this.announcements = const [],
   });
 
   HomeResponseModel.fromJson(Map<String, dynamic> json)
-    : courierName = json['courier_name'] as String? ?? '',
-      area = json['area'] as String? ?? '',
+    : courierName =
+          (json['courier'] as Map<String, dynamic>?)?['name'] as String? ?? '',
+      area =
+          (json['courier'] as Map<String, dynamic>?)?['city'] as String? ?? '',
       totalCollected = json['total_collected'] as num? ?? 0,
       totalOrders = (json['total_orders'] as num?)?.toInt() ?? 0,
-      cancelledOrders = (json['cancelled_orders'] as num?)?.toInt() ?? 0,
+      cancelledOrders = (json['canceled_orders'] as num?)?.toInt() ?? 0,
       completedOrders = (json['completed_orders'] as num?)?.toInt() ?? 0,
-      pendingOrders = (json['pending_orders'] as num?)?.toInt() ?? 0,
+      pendingOrders = (json['new_orders'] as num?)?.toInt() ?? 0,
       deliveredToday = (json['delivered_today'] as num?)?.toInt() ?? 0,
       assignedToday = (json['assigned_today'] as num?)?.toInt() ?? 0,
       dayStartedAt = DateTime.tryParse(json['day_started_at'] as String? ?? '')
           ?.toLocal(),
-      warehouse = WarehouseModel.fromJson(
-        json['warehouse'] as Map<String, dynamic>? ?? {},
-      ),
+      warehouse = json['warehouse'] is Map<String, dynamic>
+          ? WarehouseModel.fromJson(json['warehouse'] as Map<String, dynamic>)
+          : null,
       announcements = [
         for (final item in json['announcements'] as List<dynamic>? ?? [])
           AnnouncementModel.fromJson(item as Map<String, dynamic>),
@@ -65,23 +65,25 @@ class HomeResponseModel {
 
   /// Null while the day hasn't started.
   final DateTime? dayStartedAt;
-  final WarehouseModel warehouse;
+
+  /// The start-of-day warehouse; null until the API sends one (the range
+  /// pill is hidden and the card says no warehouse is assigned).
+  final WarehouseModel? warehouse;
   final List<AnnouncementModel> announcements;
 
   bool get isDayStarted => dayStartedAt != null;
 
   Map<String, dynamic> toJson() => {
-    'courier_name': courierName,
-    'area': area,
+    'courier': {'name': courierName, 'city': area},
     'total_collected': totalCollected,
     'total_orders': totalOrders,
-    'cancelled_orders': cancelledOrders,
+    'canceled_orders': cancelledOrders,
     'completed_orders': completedOrders,
-    'pending_orders': pendingOrders,
+    'new_orders': pendingOrders,
     'delivered_today': deliveredToday,
     'assigned_today': assignedToday,
     'day_started_at': dayStartedAt?.toUtc().toIso8601String(),
-    'warehouse': warehouse.toJson(),
+    'warehouse': warehouse?.toJson(),
     'announcements': [for (final a in announcements) a.toJson()],
   };
 }

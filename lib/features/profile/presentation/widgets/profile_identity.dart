@@ -37,23 +37,28 @@ class ProfileIdentity extends StatelessWidget {
           style: context.typography.title3XS,
           textAlign: TextAlign.center,
         ),
-        AppText(
-          context.localizations.profileCaption(LtrFormatter.code(profile.code)),
-          style: context.typography.bodyS,
-          color: context.colors.textCaption,
-          textAlign: TextAlign.center,
-        ),
-        AppStatusPill(
-          label: profile.isOnDuty
-              ? context.localizations.profileOnDuty
-              : context.localizations.profileOffDuty,
-          tone: profile.isOnDuty
-              ? AppStatusPillTone.success
-              : AppStatusPillTone.error,
-          size: AppStatusPillSize.medium,
-          // Live state: the courier's day is running.
-          pulse: profile.isOnDuty,
-        ),
+        if (profile.code.isNotEmpty)
+          AppText(
+            context.localizations.profileCaption(
+              LtrFormatter.code(profile.code),
+            ),
+            style: context.typography.bodyS,
+            color: context.colors.textCaption,
+            textAlign: TextAlign.center,
+          ),
+        // Hidden while the API doesn't say whether the day is running.
+        if (profile.isOnDuty != null)
+          AppStatusPill(
+            label: profile.isOnDuty!
+                ? context.localizations.profileOnDuty
+                : context.localizations.profileOffDuty,
+            tone: profile.isOnDuty!
+                ? AppStatusPillTone.success
+                : AppStatusPillTone.error,
+            size: AppStatusPillSize.medium,
+            // Live state: the courier's day is running.
+            pulse: profile.isOnDuty!,
+          ),
       ],
     );
   }

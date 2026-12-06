@@ -12,4 +12,7 @@ abstract final class AppRegex {
 
   /// Arabic-Indic (٠-٩) and Extended Arabic-Indic (۰-۹) digits.
   static final easternDigits = RegExp('[٠-٩۰-۹]');
+
+  /// Any character that isn't an ASCII digit (strips spaces, `+`, dashes).
+  static final nonDigits = RegExp(r'\D');
 }

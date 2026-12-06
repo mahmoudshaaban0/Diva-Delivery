@@ -20,4 +20,15 @@ class AppConstants {
   static const String localeKey = 'locale';
   static const String authTokenKey = 'auth_token';
   static const String userIdKey = 'auth_user_id';
+
+  /// `result.error` codes meaning the bearer token is missing or no longer
+  /// valid: the session is cleared and the courier goes back to login.
+  static const Set<String> sessionErrorCodes = {
+    'token_missing',
+    'token_invalid',
+  };
+
+  /// Odoo language codes for the app's languages (`lang` in the API).
+  static const String apiLangArabic = 'ar_001';
+  static const String apiLangEnglish = 'en_US';
 }

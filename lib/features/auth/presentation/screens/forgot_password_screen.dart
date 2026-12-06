@@ -70,10 +70,17 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
     context.showToast(
       message: state.isOffline
           ? context.localizations.noInternetConnection
-          : state.errorMessage ?? context.localizations.noInternetConnection,
+          : state.isEmailNotFound
+          ? context.localizations.resetEmailNotFound
+          : context.localizations.resetLinkSendError,
       iconAsset: state.isOffline ? Assets.vectorsIcWifiOff20 : null,
-      actionLabel: context.localizations.retry,
-      onAction: state.isLinkSent ? () => unawaited(cubit.resend()) : _submit,
+      // Retrying the same unknown email can't help.
+      actionLabel: state.isEmailNotFound ? null : context.localizations.retry,
+      onAction: state.isEmailNotFound
+          ? null
+          : state.isLinkSent
+          ? () => unawaited(cubit.resend())
+          : _submit,
       bottomMargin: AppToast.aboveFooterMargin,
     );
   }

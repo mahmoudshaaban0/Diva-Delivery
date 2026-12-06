@@ -69,6 +69,8 @@
     }
   },
   "otpInvalid": "The code expired or was entered incorrectly",
+  "resetEmailNotFound": "No courier account uses this email",
+  "resetLinkSendError": "Couldn't send the link. Try again",
   "forgotPasswordTitle": "Reset password",
   "forgotPasswordSubtitle": "Enter your registered email and we'll send you a link to set a new password.",
   "sendLink": "Send link",
@@ -209,6 +211,7 @@
   "navProfile": "Profile",
   "notifications": "Notifications",
   "locationUnavailable": "Couldn't get your location. Make sure location is on and try again.",
+  "homeNoWarehouse": "No warehouse assigned",
   "homeLoadError": "Couldn't load your day",
   "comingSoon": "Coming soon",
   "profileTitle": "Profile",
@@ -262,6 +265,7 @@
   "photoUpdated": "Profile photo updated",
   "photoRemoved": "Profile photo removed",
   "photoUpdateError": "Couldn't update the photo",
+  "personalInfoNotAssigned": "Not assigned",
   "cancel": "Cancel",
   "save": "Save",
   "languageSubtitle": "App interface language",
@@ -284,6 +288,7 @@
     }
   },
   "logoutError": "Couldn't log out",
+  "languageSaveError": "Couldn't save the language",
   "ordersTitle": "Orders",
   "ordersCurrentSubtitle": "{count, plural, =1{1 order} other{{count} orders}} · {date}",
   "@ordersCurrentSubtitle": {

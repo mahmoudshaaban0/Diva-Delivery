@@ -72,10 +72,34 @@ class ProfileRepository {
     }
   }
 
+  /// Never throws. Saves the courier's language ([languageCode] is `ar` /
+  /// `en`) on the server.
+  Future<Result<void>> updateLanguage(String languageCode) async {
+    try {
+      await profileDataSource.updateLanguage(languageCode);
+      return const Success(null);
+    } on ServerException catch (e, st) {
+      AppLogger.instance.logError('$e\n$st');
+      return Error(e);
+    } on FormatException catch (e, st) {
+      AppLogger.instance.logError('$e\n$st');
+      return const Error(
+        BadRequestException('Invalid data received from server.'),
+      );
+    } on Exception catch (e, st) {
+      AppLogger.instance.logError('$e\n$st');
+      return Error(ServerException(e.toString()));
+    }
+  }
+
   /// Never throws.
   Future<Result<void>> logout() async {
     try {
       await profileDataSource.logout();
+      await authTokenStorage.clear();
+      return const Success(null);
+    } on SessionExpiredException {
+      // The server already ended this session: signed out either way.
       await authTokenStorage.clear();
       return const Success(null);
     } on ServerException catch (e, st) {

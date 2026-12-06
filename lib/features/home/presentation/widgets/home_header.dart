@@ -46,23 +46,24 @@ class HomeHeader extends StatelessWidget {
             spacing: 2.h,
             children: [
               AppText(name, style: context.typography.title2XS, maxLines: 1),
-              Row(
-                spacing: 4.w,
-                children: [
-                  AppSvgIcon(
-                    Assets.vectorsIcLocation14,
-                    size: 14,
-                    color: context.colors.textTitle,
-                  ),
-                  Flexible(
-                    child: AppText(
-                      area,
-                      style: context.typography.bodyXS,
-                      maxLines: 1,
+              if (area.isNotEmpty)
+                Row(
+                  spacing: 4.w,
+                  children: [
+                    AppSvgIcon(
+                      Assets.vectorsIcLocation14,
+                      size: 14,
+                      color: context.colors.textTitle,
                     ),
-                  ),
-                ],
-              ),
+                    Flexible(
+                      child: AppText(
+                        area,
+                        style: context.typography.bodyXS,
+                        maxLines: 1,
+                      ),
+                    ),
+                  ],
+                ),
             ],
           ),
         ),

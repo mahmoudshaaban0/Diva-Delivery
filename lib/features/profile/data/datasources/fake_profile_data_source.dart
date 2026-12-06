@@ -64,6 +64,14 @@ class FakeProfileDataSource implements ProfileDataSource {
   }
 
   @override
+  Future<void> updateLanguage(String languageCode) async {
+    if (!await networkInfo.isConnected) {
+      throw const NoInternetConnectionException();
+    }
+    await Future<void>.delayed(_latency);
+  }
+
+  @override
   Future<void> logout() async {
     if (!await networkInfo.isConnected) {
       throw const NoInternetConnectionException();

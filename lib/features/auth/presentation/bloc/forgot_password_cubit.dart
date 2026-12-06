@@ -19,7 +19,13 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
 
   Future<void> sendLink(String email) async {
     if (state.status == AppStatus.loading) return;
-    emit(state.copyWith(status: AppStatus.loading, isOffline: false));
+    emit(
+      state.copyWith(
+        status: AppStatus.loading,
+        isOffline: false,
+        isEmailNotFound: false,
+      ),
+    );
     final result = await _authRepository.sendPasswordResetLink(email: email);
     switch (result) {
       case Success(:final data):
@@ -37,6 +43,7 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
           state.copyWith(
             status: AppStatus.failure,
             isOffline: exception is NoInternetConnectionException,
+            isEmailNotFound: exception is EmailNotFoundException,
             errorMessage: exception is ServerException
                 ? exception.message
                 : exception.toString(),
@@ -52,6 +59,7 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
         status: AppStatus.loading,
         isResending: true,
         isOffline: false,
+        isEmailNotFound: false,
       ),
     );
     final result = await _authRepository.sendPasswordResetLink(
@@ -73,6 +81,7 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
             status: AppStatus.failure,
             isResending: false,
             isOffline: exception is NoInternetConnectionException,
+            isEmailNotFound: exception is EmailNotFoundException,
             errorMessage: exception is ServerException
                 ? exception.message
                 : exception.toString(),

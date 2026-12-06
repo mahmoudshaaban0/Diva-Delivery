@@ -30,6 +30,9 @@ final class Env {
   static const String profilePhotoEndpoint = String.fromEnvironment(
     'PROFILE_PHOTO_ENDPOINT',
   );
+  static const String profileLanguageEndpoint = String.fromEnvironment(
+    'PROFILE_LANGUAGE_ENDPOINT',
+  );
   static const String logoutEndpoint = String.fromEnvironment(
     'LOGOUT_ENDPOINT',
   );

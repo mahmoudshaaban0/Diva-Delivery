@@ -4,26 +4,29 @@ import 'package:limitless_code_template/core/networking/api_consumer.dart';
 import 'package:limitless_code_template/features/home/data/models/home_response_model.dart';
 import 'package:limitless_code_template/features/home/data/models/start_day_response_model.dart';
 
-/// Courier home API. Endpoints come from `env/<flavor>.json`.
-///
-/// NOTE: payloads are assumptions until the API contract is shared. Assumed
-/// envelope: `{"success": bool, "message": String?, "data": {...}}`.
-/// `DioConsumer` doesn't throw for 4xx, so failures are read from `success`.
+/// Courier home API (Odoo JSON-RPC, bearer token). Endpoints come from
+/// `env/<flavor>.json`.
 class HomeDataSource {
   HomeDataSource(this.apiConsumer);
   final ApiConsumer apiConsumer;
 
+  /// `{"params": {}}` → `{"result": {"success": true, "courier": {...},
+  /// "total_orders": …}}`.
   Future<HomeResponseModel> getHome() async {
-    final response = await apiConsumer.get(Env.homeEndpoint);
-    final json = response as Map<String, dynamic>? ?? {};
-    if (json['success'] == false) {
-      throw BadRequestException(json['message'] as String?);
-    }
-    return HomeResponseModel.fromJson(
-      json['data'] as Map<String, dynamic>? ?? {},
+    final response = await apiConsumer.post(
+      Env.homeEndpoint,
+      body: {'params': <String, dynamic>{}},
     );
+    final json = response as Map<String, dynamic>? ?? {};
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    if (result['success'] != true) {
+      throw BadRequestException(result['error'] as String?);
+    }
+    return HomeResponseModel.fromJson(result);
   }
 
+  /// NOTE: contract not shared yet (still the old `data` envelope).
+  ///
   /// The server checks the position against the warehouse geofence. Outside
   /// it, the response is `success: false` with `data.distance_km`.
   Future<StartDayResponseModel> startDay({

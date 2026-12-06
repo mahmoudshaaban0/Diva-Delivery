@@ -326,6 +326,18 @@ abstract class AppLocalizations {
   /// **'The code expired or was entered incorrectly'**
   String get otpInvalid;
 
+  /// No description provided for @resetEmailNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No courier account uses this email'**
+  String get resetEmailNotFound;
+
+  /// No description provided for @resetLinkSendError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the link. Try again'**
+  String get resetLinkSendError;
+
   /// No description provided for @forgotPasswordTitle.
   ///
   /// In en, this message translates to:
@@ -776,6 +788,12 @@ abstract class AppLocalizations {
   /// **'Couldn\'t get your location. Make sure location is on and try again.'**
   String get locationUnavailable;
 
+  /// No description provided for @homeNoWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'No warehouse assigned'**
+  String get homeNoWarehouse;
+
   /// No description provided for @homeLoadError.
   ///
   /// In en, this message translates to:
@@ -1010,6 +1028,12 @@ abstract class AppLocalizations {
   /// **'Couldn\'t update the photo'**
   String get photoUpdateError;
 
+  /// No description provided for @personalInfoNotAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assigned'**
+  String get personalInfoNotAssigned;
+
   /// No description provided for @cancel.
   ///
   /// In en, this message translates to:
@@ -1099,6 +1123,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t log out'**
   String get logoutError;
+
+  /// No description provided for @languageSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the language'**
+  String get languageSaveError;
 
   /// No description provided for @ordersTitle.
   ///

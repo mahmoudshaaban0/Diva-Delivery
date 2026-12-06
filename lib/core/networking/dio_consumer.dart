@@ -5,15 +5,17 @@ import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/config/di/injectable.dart';
+import 'package:limitless_code_template/core/constants/app_constants.dart';
 import 'package:limitless_code_template/core/constants/env.dart';
 import 'package:limitless_code_template/core/error/exceptions.dart';
 import 'package:limitless_code_template/core/networking/api_consumer.dart';
-import 'package:limitless_code_template/core/networking/app_intercepters.dart';
 import 'package:limitless_code_template/core/networking/status_code.dart';
-import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
-@Injectable(as: ApiConsumer)
+/// One instance for the app: the shared [Dio] gets its interceptors
+/// (`AppInterceptors`, `PrettyDioLogger` in debug) once, in
+/// `CoreInjectableModule.dio`. Adding them here again would run (and log)
+/// every request once per data source.
+@LazySingleton(as: ApiConsumer)
 class DioConsumer implements ApiConsumer {
   DioConsumer({required this.client}) {
     (client.httpClientAdapter as IOHttpClientAdapter).createHttpClient = () {
@@ -43,10 +45,6 @@ class DioConsumer implements ApiConsumer {
       ..validateStatus = (status) {
         return status! < StatusCode.internalServerError;
       };
-    client.interceptors.add(getIt<AppInterceptors>());
-    if (kDebugMode) {
-      client.interceptors.add(getIt<PrettyDioLogger>());
-    }
   }
   final Dio client;
 
@@ -211,6 +209,17 @@ class DioConsumer implements ApiConsumer {
             rpcData?['message'] as String? ?? rpcError['message'] as String?;
         if (rpcError['code'] == 100) throw SessionExpiredException(message);
         throw ServerException(message ?? 'Server error. Please try again.');
+      }
+
+      // `{"result": {"success": false, "error": "token_invalid"}}`: the
+      // bearer token is missing or revoked. `AppInterceptors` has already
+      // cleared the session and gone back to login.
+      if (parsedData is Map<String, dynamic> &&
+          parsedData['result'] is Map<String, dynamic>) {
+        final error = (parsedData['result'] as Map<String, dynamic>)['error'];
+        if (AppConstants.sessionErrorCodes.contains(error)) {
+          throw const SessionExpiredException();
+        }
       }
 
       // Session expiration is now handled exclusively in AppInterceptors

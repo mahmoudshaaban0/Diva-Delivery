@@ -1,5 +1,9 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:limitless_code_template/core/constants/app_constants.dart';
+import 'package:limitless_code_template/core/routing/app_router.dart';
+import 'package:limitless_code_template/core/routing/app_routes.dart';
 import 'package:limitless_code_template/core/storage/auth_token_storage.dart';
 
 class AppInterceptors extends Interceptor {
@@ -20,11 +24,27 @@ class AppInterceptors extends Interceptor {
     super.onRequest(options, handler);
   }
 
+  /// A `token_missing` / `token_invalid` answer while signed in means the
+  /// session is gone (revoked, or signed in elsewhere): clear it and go back
+  /// to login. `DioConsumer` then fails the call with
+  /// `SessionExpiredException`.
   @override
-  dynamic onResponse(
+  Future<void> onResponse(
     Response<dynamic> response,
     ResponseInterceptorHandler handler,
-  ) {
-    super.onResponse(response, handler);
+  ) async {
+    final data = response.data;
+    if (_tokenStorage.isSignedIn &&
+        data is Map<String, dynamic> &&
+        data['result'] is Map<String, dynamic> &&
+        AppConstants.sessionErrorCodes.contains(
+          (data['result'] as Map<String, dynamic>)['error'],
+        )) {
+      await _tokenStorage.clear();
+      // Next event-loop turn: the failing call finishes (and its cubit
+      // emits) before navigation disposes the screen that made it.
+      Timer.run(() => AppRouter.router.goNamed(AppRoutes.login.name));
+    }
+    handler.next(response);
   }
 }

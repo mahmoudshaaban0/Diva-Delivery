@@ -142,6 +142,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otpInvalid => 'The code expired or was entered incorrectly';
 
   @override
+  String get resetEmailNotFound => 'No courier account uses this email';
+
+  @override
+  String get resetLinkSendError => 'Couldn\'t send the link. Try again';
+
+  @override
   String get forgotPasswordTitle => 'Reset password';
 
   @override
@@ -412,6 +418,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t get your location. Make sure location is on and try again.';
 
   @override
+  String get homeNoWarehouse => 'No warehouse assigned';
+
+  @override
   String get homeLoadError => 'Couldn\'t load your day';
 
   @override
@@ -535,6 +544,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photoUpdateError => 'Couldn\'t update the photo';
 
   @override
+  String get personalInfoNotAssigned => 'Not assigned';
+
+  @override
   String get cancel => 'Cancel';
 
   @override
@@ -587,6 +599,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoutError => 'Couldn\'t log out';
+
+  @override
+  String get languageSaveError => 'Couldn\'t save the language';
 
   @override
   String get ordersTitle => 'Orders';

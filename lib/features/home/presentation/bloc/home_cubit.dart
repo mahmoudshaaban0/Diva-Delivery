@@ -28,18 +28,19 @@ class HomeCubit extends Cubit<HomeState> {
     switch (result) {
       case Success(:final data):
         emit(state.copyWith(status: AppStatus.success, home: data));
+        // No warehouse yet: nothing to measure, the range pill stays hidden.
+        final warehouse = data.warehouse;
+        if (warehouse == null) return;
         final position = await _locationService.currentPosition();
         if (position == null || isClosed) return;
         final meters = _locationService.distanceInMeters(
           fromLatitude: position.latitude,
           fromLongitude: position.longitude,
-          toLatitude: data.warehouse.latitude,
-          toLongitude: data.warehouse.longitude,
+          toLatitude: warehouse.latitude,
+          toLongitude: warehouse.longitude,
         );
         emit(
-          state.copyWith(
-            isInWarehouseRange: meters <= data.warehouse.radiusMeters,
-          ),
+          state.copyWith(isInWarehouseRange: meters <= warehouse.radiusMeters),
         );
       case Error(:final exception):
         emit(

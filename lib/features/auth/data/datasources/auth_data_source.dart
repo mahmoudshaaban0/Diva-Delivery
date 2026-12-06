@@ -89,10 +89,10 @@ class AuthDataSource {
     return data;
   }
 
-  /// Emails a link to set a new password.
-  ///
-  /// NOTE: contract not shared yet. Assumes the same envelope as
-  /// [loginWithEmail].
+  /// Emails a link to set a new password: `{"params": {"email"}}` →
+  /// `{"result": {"success": true}}`. An unknown email is
+  /// `{"success": false, "error": "not_found"}` → [EmailNotFoundException];
+  /// other refusals (`validation`, with a `message`) → [BadRequestException].
   Future<ResetLinkSentModel> sendPasswordResetLink({
     required String email,
   }) async {
@@ -104,9 +104,12 @@ class AuthDataSource {
     );
     final json = response as Map<String, dynamic>? ?? {};
     final result = json['result'] as Map<String, dynamic>? ?? {};
-    if (result['success'] != true) {
-      throw BadRequestException(result['error'] as String?);
+    if (result['success'] == true) return ResetLinkSentModel.fromJson(result);
+    if (result['error'] == 'not_found') {
+      throw const EmailNotFoundException();
     }
-    return ResetLinkSentModel.fromJson(result);
+    throw BadRequestException(
+      result['message'] as String? ?? result['error'] as String?,
+    );
   }
 }

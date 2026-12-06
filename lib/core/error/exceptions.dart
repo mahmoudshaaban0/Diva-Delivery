@@ -107,3 +107,10 @@ class OtpSendFailedException extends BadRequestException {
     super.message = 'Could not send the verification code.',
   ]);
 }
+
+/// No courier account uses this email (forgot password, `not_found`).
+class EmailNotFoundException extends NotFoundException {
+  const EmailNotFoundException([
+    super.message = 'No account found for this email.',
+  ]);
+}

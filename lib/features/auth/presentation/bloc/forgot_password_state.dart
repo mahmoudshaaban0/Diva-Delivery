@@ -11,6 +11,7 @@ class ForgotPasswordState extends BaseState<ForgotPasswordState> {
     this.secondsLeft = 0,
     this.isResending = false,
     this.isOffline = false,
+    this.isEmailNotFound = false,
   });
 
   /// True once the first link was sent (Figma "تم إرسال الرابط").
@@ -27,6 +28,9 @@ class ForgotPasswordState extends BaseState<ForgotPasswordState> {
   /// The last failure was a missing connection (shown as a toast).
   final bool isOffline;
 
+  /// The last failure was an email no courier account uses.
+  final bool isEmailNotFound;
+
   bool get canResend => secondsLeft == 0 && !isResending;
 
   @override
@@ -39,6 +43,7 @@ class ForgotPasswordState extends BaseState<ForgotPasswordState> {
     int? secondsLeft,
     bool? isResending,
     bool? isOffline,
+    bool? isEmailNotFound,
   }) {
     return ForgotPasswordState(
       status: status ?? this.status,
@@ -49,6 +54,7 @@ class ForgotPasswordState extends BaseState<ForgotPasswordState> {
       secondsLeft: secondsLeft ?? this.secondsLeft,
       isResending: isResending ?? this.isResending,
       isOffline: isOffline ?? this.isOffline,
+      isEmailNotFound: isEmailNotFound ?? this.isEmailNotFound,
     );
   }
 
@@ -61,5 +67,6 @@ class ForgotPasswordState extends BaseState<ForgotPasswordState> {
     secondsLeft,
     isResending,
     isOffline,
+    isEmailNotFound,
   ];
 }

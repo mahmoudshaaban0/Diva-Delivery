@@ -142,6 +142,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get otpInvalid => 'انتهت صلاحية الرمز أو أُدخل خطأً';
 
   @override
+  String get resetEmailNotFound => 'لا يوجد حساب مندوب بهذا البريد الإلكتروني';
+
+  @override
+  String get resetLinkSendError => 'تعذّر إرسال الرابط. حاول مرة أخرى';
+
+  @override
   String get forgotPasswordTitle => 'استعادة كلمة المرور';
 
   @override
@@ -411,6 +417,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر تحديد موقعك. تأكد من تشغيل الموقع وحاول مرة أخرى.';
 
   @override
+  String get homeNoWarehouse => 'لم يُحدَّد مستودع';
+
+  @override
   String get homeLoadError => 'تعذّر تحميل بيانات يومك';
 
   @override
@@ -533,6 +542,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get photoUpdateError => 'تعذّر تحديث الصورة';
 
   @override
+  String get personalInfoNotAssigned => 'غير محدد';
+
+  @override
   String get cancel => 'إلغاء';
 
   @override
@@ -587,6 +599,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logoutError => 'تعذّر تسجيل الخروج';
+
+  @override
+  String get languageSaveError => 'تعذّر حفظ اللغة';
 
   @override
   String get ordersTitle => 'الطلبات';

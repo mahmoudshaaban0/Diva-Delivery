@@ -60,6 +60,8 @@ import '../../../features/profile/data/datasources/profile_data_source.dart'
 import '../../../features/profile/data/profile_module.dart' as _i337;
 import '../../../features/profile/data/repositories/profile_repository.dart'
     as _i549;
+import '../../../features/profile/presentation/bloc/language_cubit.dart'
+    as _i1022;
 import '../../../features/profile/presentation/bloc/profile_cubit.dart'
     as _i699;
 import '../../cubit/locale_cubit.dart' as _i148;
@@ -148,7 +150,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i528.PrettyDioLogger>(),
       ),
     );
-    gh.factory<_i685.ApiConsumer>(
+    gh.lazySingleton<_i685.ApiConsumer>(
       () => _i1031.DioConsumer(client: gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i118.AuthDataSource>(
@@ -255,6 +257,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i262.NotificationsCubit>(
       () => _i262.NotificationsCubit(gh<_i451.NotificationsRepository>()),
+    );
+    gh.factory<_i1022.LanguageCubit>(
+      () => _i1022.LanguageCubit(gh<_i549.ProfileRepository>()),
     );
     return this;
   }

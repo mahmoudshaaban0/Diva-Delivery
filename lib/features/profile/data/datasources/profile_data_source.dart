@@ -1,62 +1,110 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:limitless_code_template/core/constants/app_constants.dart';
 import 'package:limitless_code_template/core/constants/env.dart';
 import 'package:limitless_code_template/core/error/exceptions.dart';
 import 'package:limitless_code_template/core/networking/api_consumer.dart';
 import 'package:limitless_code_template/features/profile/data/models/profile_response_model.dart';
 
-/// Courier profile API. Endpoints come from `env/<flavor>.json`.
+/// Courier profile API (Odoo JSON-RPC, bearer token). Endpoints come from
+/// `env/<flavor>.json`.
 ///
-/// NOTE: payloads are assumptions until the API contract is shared. Assumed
-/// envelope: `{"success": bool, "message": String?, "data": {...}}`.
-/// `DioConsumer` doesn't throw for 4xx, so failures are read from `success`.
+/// Every call is a `POST` with `{"params": {...}}` (the routes refuse GET)
+/// and answers `{"result": {"success": bool, ...}}` with HTTP 200; a refused
+/// call has `"result": {"success": false, "error": "<code>"}`.
 class ProfileDataSource {
   ProfileDataSource(this.apiConsumer);
   final ApiConsumer apiConsumer;
 
+  /// `{"params": {}}` → `{"result": {"success": true, "profile": {...}}}`.
   Future<ProfileResponseModel> getProfile() async {
-    final response = await apiConsumer.get(Env.profileEndpoint);
+    final response = await apiConsumer.post(
+      Env.profileEndpoint,
+      body: {'params': <String, dynamic>{}},
+    );
     final json = response as Map<String, dynamic>? ?? {};
-    if (json['success'] == false) {
-      throw BadRequestException(json['message'] as String?);
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    if (result['success'] != true) {
+      throw BadRequestException(result['error'] as String?);
     }
     return ProfileResponseModel.fromJson(
-      json['data'] as Map<String, dynamic>? ?? {},
+      result['profile'] as Map<String, dynamic>? ?? {},
     );
   }
 
-  /// Uploads the photo at [imagePath] (multipart field `image`) and returns
-  /// its new URL (`data.photo_url`).
+  /// Sends the photo at [imagePath] base64-encoded:
+  /// `{"params": {"photo": "<base64>"}}`.
+  ///
+  /// Returns the new `photo_url` when the API sends one, otherwise
+  /// [imagePath] so the new photo shows right away (the Odoo image URL
+  /// doesn't change after an upload).
   Future<String> updatePhoto(String imagePath) async {
-    final response = await apiConsumer.multipart(
+    final bytes = await File(imagePath).readAsBytes();
+    final response = await apiConsumer.post(
       Env.profilePhotoEndpoint,
-      imgPath: imagePath,
+      body: {
+        'params': {'photo': base64Encode(bytes)},
+      },
     );
     final json = response as Map<String, dynamic>? ?? {};
-    if (json['success'] == false) {
-      throw BadRequestException(json['message'] as String?);
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    if (result['success'] != true) {
+      throw BadRequestException(result['error'] as String?);
     }
-    final data = json['data'] as Map<String, dynamic>? ?? {};
-    final url = data['photo_url'] as String?;
-    if (url == null) {
-      throw const FormatException('Missing photo_url in the response.');
-    }
-    return url;
+    final url = result['photo_url'];
+    return url is String && url.isNotEmpty ? url : imagePath;
   }
 
+  /// NOTE: no delete endpoint was shared. Assumes the photo endpoint clears
+  /// the photo when sent `{"photo": false}` (Odoo's empty value).
   Future<void> deletePhoto() async {
-    final response = await apiConsumer.delete(Env.profilePhotoEndpoint);
+    final response = await apiConsumer.post(
+      Env.profilePhotoEndpoint,
+      body: {
+        'params': {'photo': false},
+      },
+    );
     final json = response as Map<String, dynamic>? ?? {};
-    if (json['success'] == false) {
-      throw BadRequestException(json['message'] as String?);
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    if (result['success'] != true) {
+      throw BadRequestException(result['error'] as String?);
+    }
+  }
+
+  /// Saves the courier's language on the server: `{"params": {"lang":
+  /// "ar_001" | "en_US"}}`. [languageCode] is the app's `ar` / `en`.
+  Future<void> updateLanguage(String languageCode) async {
+    final response = await apiConsumer.post(
+      Env.profileLanguageEndpoint,
+      body: {
+        'params': {
+          'lang': languageCode == AppConstants.arabic
+              ? AppConstants.apiLangArabic
+              : AppConstants.apiLangEnglish,
+        },
+      },
+    );
+    final json = response as Map<String, dynamic>? ?? {};
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    if (result['success'] != true) {
+      throw BadRequestException(
+        result['message'] as String? ?? result['error'] as String?,
+      );
     }
   }
 
   /// Ends the session on the server (stops location tracking and new
-  /// orders).
+  /// orders): `{"params": {}}`.
   Future<void> logout() async {
-    final response = await apiConsumer.post(Env.logoutEndpoint);
+    final response = await apiConsumer.post(
+      Env.logoutEndpoint,
+      body: {'params': <String, dynamic>{}},
+    );
     final json = response as Map<String, dynamic>? ?? {};
-    if (json['success'] == false) {
-      throw BadRequestException(json['message'] as String?);
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    if (result['success'] != true) {
+      throw BadRequestException(result['error'] as String?);
     }
   }
 }
