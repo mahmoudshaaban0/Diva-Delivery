@@ -27,7 +27,8 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    // NOTE: once sessions are stored, route to home when already signed in.
+    // Signed-in couriers skip login through the login route's `redirect`
+    // (AppRouter), so the login screen never flashes.
     _timer = Timer(_duration, () {
       if (mounted) context.goNamed(AppRoutes.login.name);
     });

@@ -1,4 +1,4 @@
-/// Session returned after a successful email login (or OTP verification).
+/// Session returned after a successful email login or OTP verification.
 ///
 /// Reads the JSON-RPC `result` object:
 /// `{"success": true, "user_id": 688, "token": "42ec…"}`. [token] is sent

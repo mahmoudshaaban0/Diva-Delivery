@@ -1,7 +1,7 @@
 {
   "BASE_URL": "https://expertspartners-main-copy-43038235.dev.odoo.com",
   "SEND_OTP_ENDPOINT": "/api/courier/otp/send",
-  "VERIFY_OTP_ENDPOINT": "",
+  "VERIFY_OTP_ENDPOINT": "/api/courier/otp/verify",
   "LOGIN_ENDPOINT": "/api/courier/login/email",
   "FORGOT_PASSWORD_ENDPOINT": "",
   "HOME_ENDPOINT": "",

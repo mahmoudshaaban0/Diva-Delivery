@@ -34,8 +34,10 @@ class AuthDataSource {
     return OtpSentModel.fromJson(result);
   }
 
-  /// NOTE: contract not shared yet. Assumes the same envelope as
-  /// [sendOtp], with `{"mobile", "otp"}` params and a login-style result.
+  /// `{"params": {"mobile": "0594053811", "code": "1234"}}` →
+  /// `{"result": {"success": true, "user_id": 688, "token": "…"}}`, like
+  /// [loginWithEmail]. A wrong code is
+  /// `{"success": false, "error": "incorrect"}` → [InvalidOtpException].
   Future<AuthResponseModel> verifyOtp({
     required String phone,
     required String code,
@@ -43,7 +45,7 @@ class AuthDataSource {
     final response = await apiConsumer.post(
       Env.verifyOtpEndpoint,
       body: {
-        'params': {'mobile': PhoneFormatter.saudiLocal(phone), 'otp': code},
+        'params': {'mobile': PhoneFormatter.saudiLocal(phone), 'code': code},
       },
     );
     final json = response as Map<String, dynamic>? ?? {};
@@ -54,7 +56,11 @@ class AuthDataSource {
         attemptsLeft: (result['attempts_left'] as num?)?.toInt(),
       );
     }
-    return AuthResponseModel.fromJson(result);
+    final data = AuthResponseModel.fromJson(result);
+    if (data.token.isEmpty) {
+      throw const FormatException('Verify response has no token.');
+    }
+    return data;
   }
 
   /// `{"params": {"email", "password"}}` →

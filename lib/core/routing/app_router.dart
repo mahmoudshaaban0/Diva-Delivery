@@ -3,6 +3,7 @@ import 'package:limitless_code_template/core/config/di/injectable.dart';
 import 'package:limitless_code_template/core/routing/app_routes.dart';
 import 'package:limitless_code_template/core/routing/main_shell.dart';
 import 'package:limitless_code_template/core/services/permission_service.dart';
+import 'package:limitless_code_template/core/storage/auth_token_storage.dart';
 import 'package:limitless_code_template/features/auth/presentation/screens/forgot_password_screen.dart';
 import 'package:limitless_code_template/features/auth/presentation/screens/login_screen.dart';
 import 'package:limitless_code_template/features/auth/presentation/screens/otp_screen.dart';
@@ -78,6 +79,15 @@ class AppRouter {
       GoRoute(
         name: AppRoutes.login.name,
         path: AppRoutes.login.path,
+        // Already signed in (token saved): skip login. Location is required,
+        // so ask again when it isn't granted; the optional camera step is
+        // not shown again.
+        redirect: (context, state) async {
+          if (!getIt<AuthTokenStorage>().isSignedIn) return null;
+          return await getIt<PermissionService>().isLocationGranted()
+              ? AppRoutes.home.path
+              : AppRoutes.locationPermission.path;
+        },
         builder: (context, state) => const LoginScreen(),
       ),
       GoRoute(
