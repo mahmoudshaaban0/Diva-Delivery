@@ -39,11 +39,11 @@ fvm dart run flutter_flavorizr
 
 New code should be generated from the local bricks in `bricks/` (registered in `mason.yaml`), run from the project root:
 
-- `mason make feature` – full feature: data source, response model, repository, cubit + state, screen under `lib/features/<name>/`.
+- `mason make feature` – full feature: data source, response model, repository, cubit + state, screen, skeleton widget, and a `@module` that registers the data source, under `lib/features/<name>/`. Its `post_gen` hook adds `<NAME>_ENDPOINT` to every `env/*.json` and `Env.<name>Endpoint` to `env.dart`, then formats the output.
 - `mason make screen` – screen in an existing feature. Its `post_gen` hook also adds an entry to the `AppRoutes` enum and a `GoRoute` in `AppRouter`.
 - `mason make cubit` / `mason make bloc` – added to `lib/features/<feature>/presentation/<folder>/` (default folder `bloc`).
 
-Bricks do **not** register anything in get_it. Add new data sources, repositories and cubits to `lib/core/config/dependency_injection/injection_container.dart` yourself. If you change a pattern below, update the matching brick template too.
+DI is injectable: generated repositories are `@lazySingleton`, cubits/blocs `@injectable`, and the data source is registered by the feature's `@module`. After generating, run `fvm dart run build_runner build --delete-conflicting-outputs` (it updates `lib/core/config/di/injectable.config.dart`). The generated code already follows the rules below; if you change a pattern, update the matching brick template too. After editing a brick, run `mason cache clear && mason get`, or Mason keeps using the old copy.
 
 ## Architecture
 

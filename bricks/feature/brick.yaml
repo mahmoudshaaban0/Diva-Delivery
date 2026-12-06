@@ -1,6 +1,6 @@
 name: feature
 description: Creates a feature (data, repository, model, cubit, state, screen) following the limitless_code_template structure (BaseState, Result, ApiConsumer).
-version: 0.1.0+2
+version: 0.2.0+1
 
 environment:
   mason: ">=0.1.0 <0.2.0"
