@@ -52,4 +52,7 @@ final class Env {
   static const String notificationsReadAllEndpoint = String.fromEnvironment(
     'NOTIFICATIONS_READ_ALL_ENDPOINT',
   );
+
+  // deli.
+  static const String deliEndpoint = String.fromEnvironment('DELI_ENDPOINT');
 }

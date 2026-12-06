@@ -13,5 +13,6 @@
   "ORDER_DETAILS_ENDPOINT": "/courier/orders/{id}",
   "NOTIFICATIONS_ENDPOINT": "/courier/notifications",
   "NOTIFICATION_READ_ENDPOINT": "/courier/notifications/{id}/read",
-  "NOTIFICATIONS_READ_ALL_ENDPOINT": "/courier/notifications/read-all"
+  "NOTIFICATIONS_READ_ALL_ENDPOINT": "/courier/notifications/read-all",
+  "DELI_ENDPOINT": "/deli"
 }
