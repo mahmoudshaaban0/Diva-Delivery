@@ -9,7 +9,7 @@ import 'package:limitless_code_template/core/config/flavors/flavors.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   F.appFlavor = Flavor.values.firstWhere(
-    (element) => element.name == appFlavor,
+    (element) => element.name == appFlavor
   );
   Bloc.observer = MyBlocObserver();
   await configureDependencies();

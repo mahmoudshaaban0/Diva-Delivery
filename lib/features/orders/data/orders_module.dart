@@ -7,6 +7,11 @@ import 'package:limitless_code_template/features/orders/data/datasources/orders_
 
 @module
 abstract class OrdersModule {
+  /// TEMPORARY: forces the dummy orders while the real API only returns a
+  /// couple of orders (to test scrolling). Set back to `false` to use the
+  /// real API again.
+  static const _forceFakeData = false;
+
   /// Uses the offline [FakeOrdersDataSource] until `BASE_URL` and
   /// `CURRENT_ORDERS_ENDPOINT` are configured. The real source skips the
   /// previous list and the details while their endpoints are empty.
@@ -14,7 +19,8 @@ abstract class OrdersModule {
   OrdersDataSource ordersDataSource(
     ApiConsumer apiConsumer,
     NetworkInfo networkInfo,
-  ) => Env.baseUrl.isEmpty || Env.currentOrdersEndpoint.isEmpty
+  ) =>
+      _forceFakeData || Env.baseUrl.isEmpty || Env.currentOrdersEndpoint.isEmpty
       ? FakeOrdersDataSource(networkInfo)
       : OrdersDataSource(apiConsumer);
 }

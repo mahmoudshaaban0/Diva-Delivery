@@ -2,7 +2,7 @@ name: limitless_code_template
 description: "Limitless Code Template"
 publish_to: "none"
 
-version: 1.0.0+1
+version: 1.0.0+3
 
 environment:
   sdk: ^3.13.5

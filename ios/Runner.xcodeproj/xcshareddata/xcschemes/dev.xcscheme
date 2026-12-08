@@ -98,5 +98,23 @@
    <ArchiveAction
       buildConfiguration = "Release-dev"
       revealArchiveInOrganizer = "YES">
+      <PreActions>
+         <ExecutionAction
+            ActionType = "Xcode.IDEStandardExecutionActionsCore.ExecutionActionType.ShellScriptAction">
+            <ActionContent
+               title = "Write dev Flutter config (env/dev.json)"
+               scriptText = "# Writes the dev dart-defines into Generated.xcconfig, so every archive&#10;# uses env/dev.json no matter which flavor ran last. Log: build/dev_archive_config.log&#10;cd &quot;$SRCROOT/..&quot; || exit 1&#10;mkdir -p build&#10;&quot;$SRCROOT/../.fvm/flutter_sdk/bin/flutter&quot; build ios --flavor dev --config-only --dart-define-from-file=env/dev.json &gt; build/dev_archive_config.log 2&gt;&amp;1&#10;">
+               <EnvironmentBuildable>
+                  <BuildableReference
+                     BuildableIdentifier = "primary"
+                     BlueprintIdentifier = "97C146ED1CF9000F007C117D"
+                     BuildableName = "Runner.app"
+                     BlueprintName = "Runner"
+                     ReferencedContainer = "container:Runner.xcodeproj">
+                  </BuildableReference>
+               </EnvironmentBuildable>
+            </ActionContent>
+         </ExecutionAction>
+      </PreActions>
    </ArchiveAction>
 </Scheme>

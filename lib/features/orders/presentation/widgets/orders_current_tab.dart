@@ -17,6 +17,8 @@ import 'package:limitless_code_template/features/orders/presentation/widgets/ord
 
 /// Body of the "الحالية" tab: skeleton → error → "أنهيت طلبات اليوم" →
 /// "لا توجد نتائج" → the pinned order and the sorted list.
+///
+/// Returns a sliver for the screen's `CustomScrollView`.
 class OrdersCurrentTab extends StatelessWidget {
   const OrdersCurrentTab({
     required this.state,
@@ -47,45 +49,49 @@ class OrdersCurrentTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final orders = state.currentOrders;
     if (orders == null) {
-      return state.status == AppStatus.failure
-          ? AppLoadErrorView(
-              isOffline: state.isOffline,
-              offlineMessage: context.localizations.ordersOfflineMessage,
-              onRetry: onRefresh,
-              onContactSupport: onContactSupport,
-            )
-          : const OrdersSkeleton();
+      return SliverFillRemaining(
+        child: state.status == AppStatus.failure
+            ? AppLoadErrorView(
+                isOffline: state.isOffline,
+                offlineMessage: context.localizations.ordersOfflineMessage,
+                onRetry: onRefresh,
+                onContactSupport: onContactSupport,
+              )
+            : const OrdersSkeleton(),
+      );
     }
 
     if (orders.isEmpty) {
-      return AppStatusView(
-        iconAsset: Assets.vectorsIcPackage26,
-        title: context.localizations.ordersEmptyTitle,
-        message: context.localizations.ordersEmptyMessage,
-        actionLabel: context.localizations.ordersShowPrevious,
-        onAction: onShowPrevious,
+      return SliverFillRemaining(
+        child: AppStatusView(
+          iconAsset: Assets.vectorsIcPackage26,
+          title: context.localizations.ordersEmptyTitle,
+          message: context.localizations.ordersEmptyMessage,
+          actionLabel: context.localizations.ordersShowPrevious,
+          onAction: onShowPrevious,
+        ),
       );
     }
 
     final active = state.activeOrder;
     final visible = state.visibleCurrentOrders;
     if (state.isSearching && visible.isEmpty) {
-      return AppStatusView(
-        iconAsset: Assets.vectorsIcSearch26,
-        title: context.localizations.ordersNoResultsTitle,
-        message: context.localizations.ordersNoResultsMessage(
-          state.query.trim(),
+      return SliverFillRemaining(
+        child: AppStatusView(
+          iconAsset: Assets.vectorsIcSearch26,
+          title: context.localizations.ordersNoResultsTitle,
+          message: context.localizations.ordersNoResultsMessage(
+            state.query.trim(),
+          ),
+          actionLabel: context.localizations.ordersClearSearch,
+          onAction: onClearSearch,
         ),
-        actionLabel: context.localizations.ordersClearSearch,
-        onAction: onClearSearch,
       );
     }
 
-    return RefreshIndicator(
-      onRefresh: onRefresh,
-      color: context.colors.brandPrimary,
-      child: ListView(
-        padding: AppInsets.only(start: 20, end: 20, top: 16, bottom: 24),
+    return SliverPadding(
+      padding: AppInsets.only(start: 20, end: 20, top: 8, bottom: 24),
+      sliver: SliverList.list(
         children: [
           ?banner,
           if (active != null) ...[

@@ -17,6 +17,8 @@ import 'package:limitless_code_template/features/orders/presentation/widgets/ord
 
 /// Body of the "السابقة" tab: past orders grouped by day ("أمس · 14
 /// نوفمبر"), or one flat list of results while searching.
+///
+/// Returns a sliver for the screen's `CustomScrollView`.
 class OrdersPreviousTab extends StatelessWidget {
   const OrdersPreviousTab({
     required this.state,
@@ -41,42 +43,46 @@ class OrdersPreviousTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final orders = state.previousOrders;
     if (orders == null) {
-      return state.previousStatus == AppStatus.failure
-          ? AppLoadErrorView(
-              isOffline: state.isOffline,
-              offlineMessage: context.localizations.ordersOfflineMessage,
-              onRetry: onRefresh,
-              onContactSupport: onContactSupport,
-            )
-          : const OrdersSkeleton();
+      return SliverFillRemaining(
+        child: state.previousStatus == AppStatus.failure
+            ? AppLoadErrorView(
+                isOffline: state.isOffline,
+                offlineMessage: context.localizations.ordersOfflineMessage,
+                onRetry: onRefresh,
+                onContactSupport: onContactSupport,
+              )
+            : const OrdersSkeleton(),
+      );
     }
 
     if (orders.isEmpty) {
-      return AppStatusView(
-        iconAsset: Assets.vectorsIcPackage26,
-        title: context.localizations.ordersPreviousEmptyTitle,
-        message: context.localizations.ordersPreviousEmptyMessage,
+      return SliverFillRemaining(
+        child: AppStatusView(
+          iconAsset: Assets.vectorsIcPackage26,
+          title: context.localizations.ordersPreviousEmptyTitle,
+          message: context.localizations.ordersPreviousEmptyMessage,
+        ),
       );
     }
 
     final results = state.visiblePreviousOrders;
     if (state.isSearching && results.isEmpty) {
-      return AppStatusView(
-        iconAsset: Assets.vectorsIcSearch26,
-        title: context.localizations.ordersNoResultsTitle,
-        message: context.localizations.ordersNoResultsMessage(
-          state.query.trim(),
+      return SliverFillRemaining(
+        child: AppStatusView(
+          iconAsset: Assets.vectorsIcSearch26,
+          title: context.localizations.ordersNoResultsTitle,
+          message: context.localizations.ordersNoResultsMessage(
+            state.query.trim(),
+          ),
+          actionLabel: context.localizations.ordersClearSearch,
+          onAction: onClearSearch,
         ),
-        actionLabel: context.localizations.ordersClearSearch,
-        onAction: onClearSearch,
       );
     }
 
-    return RefreshIndicator(
-      onRefresh: onRefresh,
-      color: context.colors.brandPrimary,
-      child: ListView(
-        padding: AppInsets.only(start: 20, end: 20, top: 16, bottom: 24),
+    return SliverPadding(
+      padding: AppInsets.only(start: 20, end: 20, top: 8, bottom: 24),
+      sliver: SliverList.list(
         children: [
           ?banner,
           if (state.isSearching) ...[

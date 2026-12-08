@@ -153,86 +153,110 @@ class _OrdersScreenState extends State<OrdersScreen> {
             backgroundColor: context.colors.surfaceBg,
             body: SafeArea(
               bottom: false,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (isFirstLoad)
-                    AppPageHeader(
-                      title: context.localizations.ordersTitle,
-                      subtitle: state.status == AppStatus.failure
-                          ? null
-                          : context.localizations.ordersLoadingSubtitle,
-                    )
-                  else ...[
-                    AppPageHeader(
-                      title: context.localizations.ordersTitle,
-                      subtitle: isCurrentTab
-                          ? current.isEmpty
-                                ? context.localizations.ordersNoCurrentSubtitle
-                                : context.localizations.ordersCurrentSubtitle(
-                                    current.length,
-                                    DateFormatter.formatWeekdayDayMonth(
-                                      DateTime.now(),
-                                    ),
-                                  )
-                          : previous == null
-                          ? null
-                          : context.localizations.ordersPreviousSubtitle(
-                              previous.length,
-                            ),
-                      // Sorting applies to the current orders only.
-                      action: isCurrentTab
-                          ? AppCircleIconButton(
-                              tooltip: context.localizations.ordersSortTitle,
-                              onPressed: () => unawaited(_onSort()),
-                              icon: AppSvgIcon(
-                                Assets.vectorsIcSorting22,
-                                size: 22,
-                                color: context.colors.textTitle,
-                              ),
-                            )
-                          : null,
-                      bottom: AppSearchBar(
-                        controller: _searchController,
-                        hintText: context.localizations.ordersSearchHint,
-                        clearTooltip: context.localizations.ordersClearSearch,
-                        inputFormatters: const [WesternDigitsFormatter()],
-                        onChanged: _cubit.search,
-                      ),
-                    ),
-                    Padding(
-                      padding: AppInsets.only(start: 20, end: 20, top: 16),
-                      child: OrdersTabs(
-                        selected: state.tab,
-                        currentCount: current.length,
-                        onChanged: _cubit.selectTab,
-                      ),
-                    ),
-                  ],
-                  Expanded(
-                    child: isCurrentTab
-                        ? OrdersCurrentTab(
-                            state: state,
-                            banner: banner,
-                            onRefresh: _cubit.load,
-                            onContactSupport: _onContactSupport,
-                            onClearSearch: _onClearSearch,
-                            onShowPrevious: () =>
-                                _cubit.selectTab(OrdersScope.previous),
-                            onOpen: _onOpen,
-                            onNavigate: _onNavigate,
-                            onCall: (order) => unawaited(_onCall(order)),
-                          )
-                        : OrdersPreviousTab(
-                            state: state,
-                            banner: banner,
-                            onRefresh: _cubit.load,
-                            onContactSupport: _onContactSupport,
-                            onClearSearch: _onClearSearch,
-                            onOpen: _onOpen,
+              // One scroll view: the header and search scroll away, the tabs
+              // stay pinned at the top, and the list fills the rest.
+              child: RefreshIndicator(
+                onRefresh: _cubit.load,
+                color: context.colors.brandPrimary,
+                child: CustomScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  slivers: [
+                    if (isFirstLoad)
+                      SliverToBoxAdapter(
+                        child: AppPageHeader(
+                          title: context.localizations.ordersTitle,
+                          subtitle: state.status == AppStatus.failure
+                              ? null
+                              : context.localizations.ordersLoadingSubtitle,
+                        ),
+                      )
+                    else ...[
+                      SliverToBoxAdapter(
+                        child: AppPageHeader(
+                          title: context.localizations.ordersTitle,
+                          subtitle: isCurrentTab
+                              ? current.isEmpty
+                                    ? context
+                                          .localizations
+                                          .ordersNoCurrentSubtitle
+                                    : context.localizations
+                                          .ordersCurrentSubtitle(
+                                            current.length,
+                                            DateFormatter.formatWeekdayDayMonth(
+                                              DateTime.now(),
+                                            ),
+                                          )
+                              : previous == null
+                              ? null
+                              : context.localizations.ordersPreviousSubtitle(
+                                  previous.length,
+                                ),
+                          // Sorting applies to the current orders only.
+                          action: isCurrentTab
+                              ? AppCircleIconButton(
+                                  tooltip:
+                                      context.localizations.ordersSortTitle,
+                                  onPressed: () => unawaited(_onSort()),
+                                  icon: AppSvgIcon(
+                                    Assets.vectorsIcSorting22,
+                                    size: 22,
+                                    color: context.colors.textTitle,
+                                  ),
+                                )
+                              : null,
+                          bottom: AppSearchBar(
+                            controller: _searchController,
+                            hintText: context.localizations.ordersSearchHint,
+                            clearTooltip:
+                                context.localizations.ordersClearSearch,
+                            inputFormatters: const [WesternDigitsFormatter()],
+                            onChanged: _cubit.search,
                           ),
-                  ),
-                ],
+                        ),
+                      ),
+                      PinnedHeaderSliver(
+                        child: ColoredBox(
+                          color: context.colors.surfaceBg,
+                          child: Padding(
+                            padding: AppInsets.only(
+                              start: 20,
+                              end: 20,
+                              top: 16,
+                              bottom: 8,
+                            ),
+                            child: OrdersTabs(
+                              selected: state.tab,
+                              currentCount: current.length,
+                              onChanged: _cubit.selectTab,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                    if (isCurrentTab)
+                      OrdersCurrentTab(
+                        state: state,
+                        banner: banner,
+                        onRefresh: _cubit.load,
+                        onContactSupport: _onContactSupport,
+                        onClearSearch: _onClearSearch,
+                        onShowPrevious: () =>
+                            _cubit.selectTab(OrdersScope.previous),
+                        onOpen: _onOpen,
+                        onNavigate: _onNavigate,
+                        onCall: (order) => unawaited(_onCall(order)),
+                      )
+                    else
+                      OrdersPreviousTab(
+                        state: state,
+                        banner: banner,
+                        onRefresh: _cubit.load,
+                        onContactSupport: _onContactSupport,
+                        onClearSearch: _onClearSearch,
+                        onOpen: _onOpen,
+                      ),
+                  ],
+                ),
               ),
             ),
           );
