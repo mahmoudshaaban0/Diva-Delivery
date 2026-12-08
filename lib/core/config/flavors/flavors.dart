@@ -8,9 +8,9 @@ class F {
   static String get title {
     switch (appFlavor) {
       case Flavor.dev:
-        return 'App Template Dev';
+        return 'Diva Drivers Dev';
       case Flavor.prod:
-        return 'App Template';
+        return 'Diva Drivers';
     }
   }
 }

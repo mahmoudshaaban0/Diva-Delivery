@@ -8,13 +8,13 @@ android.apply {
     productFlavors {
         create("dev") {
             dimension = "flavor-type"
-            applicationId = "com.limitlesscode.app_template.dev"
-            resValue(type = "string", name = "app_name", value = "App Template Dev")
+            applicationId = "com.roseholding.divacourier.dev"
+            resValue(type = "string", name = "app_name", value = "Diva Drivers Dev")
         }
         create("prod") {
             dimension = "flavor-type"
-            applicationId = "com.limitlesscode.app_template"
-            resValue(type = "string", name = "app_name", value = "App Template")
+            applicationId = "com.roseholding.divacourier"
+            resValue(type = "string", name = "app_name", value = "Diva Drivers")
         }
     }
 

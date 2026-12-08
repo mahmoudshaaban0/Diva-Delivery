@@ -1,4 +1,4 @@
-package com.example.limitless_code_template
+package com.roseholding.divacourier
 
 import io.flutter.embedding.android.FlutterActivity
 

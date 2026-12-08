@@ -7,16 +7,16 @@ flavorizr:
   flavors:
     dev:
       app:
-        name: "App Template Dev"
+        name: "Diva Drivers Dev"
       android:
-        applicationId: "com.example.app_template.dev"
+        applicationId: "com.roseholding.divacourier.dev"
       ios:
-        bundleId: "com.example.appTemplate.dev"
+        bundleId: "com.roseholding.divacourier.dev"
 
     prod:
       app:
-        name: "App Template"
+        name: "Diva Drivers"
       android:
-        applicationId: "com.example.app_template"
+        applicationId: "com.roseholding.divacourier"
       ios:
-        bundleId: "com.example.appTemplate"
+        bundleId: "com.roseholding.divacourier"

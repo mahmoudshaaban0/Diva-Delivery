@@ -2,5 +2,5 @@
 #include "Generated.xcconfig"
 
 ASSET_PREFIX=dev
-BUNDLE_NAME=App Template Dev
-BUNDLE_DISPLAY_NAME=App Template Dev
+BUNDLE_NAME=Diva Drivers Dev
+BUNDLE_DISPLAY_NAME=Diva Drivers Dev
