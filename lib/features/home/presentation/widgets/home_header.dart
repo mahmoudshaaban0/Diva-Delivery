@@ -4,6 +4,7 @@ import 'package:limitless_code_template/core/design_system/atoms/app_svg_icon.da
 import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
 import 'package:limitless_code_template/core/design_system/responsive.dart';
 import 'package:limitless_code_template/core/design_system/tokens/app_radius.dart';
+import 'package:limitless_code_template/core/formatters/name_formatter.dart';
 import 'package:limitless_code_template/core/utility/extensions.dart';
 import 'package:limitless_code_template/features/home/presentation/widgets/home_notifications_button.dart';
 
@@ -35,7 +36,7 @@ class HomeHeader extends StatelessWidget {
             borderRadius: AppRadius.rfull,
           ),
           child: AppText(
-            name.isEmpty ? '' : name.characters.first,
+            NameFormatter.firstLetter(name),
             style: context.typography.title2XS,
           ),
         ),
@@ -45,7 +46,11 @@ class HomeHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 2.h,
             children: [
-              AppText(name, style: context.typography.title2XS, maxLines: 1),
+              AppText(
+                NameFormatter.capitalized(name),
+                style: context.typography.title2XS,
+                maxLines: 1,
+              ),
               if (area.isNotEmpty)
                 Row(
                   spacing: 4.w,

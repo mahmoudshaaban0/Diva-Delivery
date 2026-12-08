@@ -14,7 +14,9 @@ enum AppRoutes {
   personalInfo('/personal-info', 'personalInfo'),
   language('/language', 'language'),
   theme('/theme', 'theme'),
-  orderDetails('/order-details/:id', 'orderDetails');
+  orderDetails('/order-details/:id', 'orderDetails'),
+  delivery('/delivery/:id', 'delivery'),
+  handover('/handover/:id', 'handover');
 
   AppRoutes(this.path, this.name);
   final String path;

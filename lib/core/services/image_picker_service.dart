@@ -19,7 +19,12 @@ class ImagePickerService {
   static const double _maxDimension = 1024;
 
   /// Returns the picked file's path, or null when the courier cancels.
-  Future<String?> pick(ImagePickSource source) async {
+  /// The camera opens on the front lens (avatar) unless [rearCamera]
+  /// (proof-of-delivery photos).
+  Future<String?> pick(
+    ImagePickSource source, {
+    bool rearCamera = false,
+  }) async {
     final file = await _picker.pickImage(
       source: switch (source) {
         ImagePickSource.camera => ImageSource.camera,
@@ -28,7 +33,9 @@ class ImagePickerService {
       maxWidth: _maxDimension,
       maxHeight: _maxDimension,
       imageQuality: 85,
-      preferredCameraDevice: CameraDevice.front,
+      preferredCameraDevice: rearCamera
+          ? CameraDevice.rear
+          : CameraDevice.front,
     );
     return file?.path;
   }

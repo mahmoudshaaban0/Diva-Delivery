@@ -3,6 +3,7 @@ import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
 import 'package:limitless_code_template/core/design_system/molecules/app_status_pill.dart';
 import 'package:limitless_code_template/core/design_system/responsive.dart';
 import 'package:limitless_code_template/core/formatters/ltr_formatter.dart';
+import 'package:limitless_code_template/core/formatters/name_formatter.dart';
 import 'package:limitless_code_template/core/utility/extensions.dart';
 import 'package:limitless_code_template/features/profile/data/models/profile_response_model.dart';
 import 'package:limitless_code_template/features/profile/presentation/widgets/profile_avatar.dart';
@@ -33,7 +34,7 @@ class ProfileIdentity extends StatelessWidget {
           onTap: onChangePhoto,
         ),
         AppText(
-          profile.name,
+          NameFormatter.capitalized(profile.name),
           style: context.typography.title3XS,
           textAlign: TextAlign.center,
         ),

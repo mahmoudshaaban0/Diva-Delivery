@@ -18,6 +18,7 @@ import 'package:limitless_code_template/core/design_system/organisms/error_state
 import 'package:limitless_code_template/core/design_system/responsive.dart';
 import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
 import 'package:limitless_code_template/core/formatters/ltr_formatter.dart';
+import 'package:limitless_code_template/core/routing/app_routes.dart';
 import 'package:limitless_code_template/core/utility/extensions.dart';
 import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
 import 'package:limitless_code_template/features/orders/presentation/bloc/order_details_cubit.dart';
@@ -198,7 +199,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 details != null && details.order.status.isCurrent
                 ? AppFooterBar(
                     child: AppFilledButton(
-                      onPressed: () => unawaited(_onNavigate(details.order)),
+                      // Flow 04: the delivery screen (map + status steps).
+                      onPressed: () => unawaited(
+                        context.pushNamed(
+                          AppRoutes.delivery.name,
+                          pathParameters: {'id': details.order.id},
+                          extra: details.order,
+                        ),
+                      ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         spacing: 4.w,

@@ -53,6 +53,12 @@ class PermissionService {
     await [Permission.camera, Permission.photos].request();
   }
 
+  /// Asks for the camera alone (proof-of-delivery photos). Returns true
+  /// when granted; false when denied, including "don't ask again", where
+  /// only the settings can turn it back on.
+  Future<bool> requestCamera() async =>
+      (await Permission.camera.request()).isGranted;
+
   /// Opens this app's page in the system settings.
   Future<bool> openSettings() => openAppSettings();
 }

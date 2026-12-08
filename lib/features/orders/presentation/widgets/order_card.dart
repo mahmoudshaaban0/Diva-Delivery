@@ -6,6 +6,7 @@ import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
 import 'package:limitless_code_template/core/design_system/responsive.dart';
 import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
 import 'package:limitless_code_template/core/design_system/tokens/app_radius.dart';
+import 'package:limitless_code_template/core/formatters/address_formatter.dart';
 import 'package:limitless_code_template/core/formatters/amount_formatter.dart';
 import 'package:limitless_code_template/core/formatters/date_formatter.dart';
 import 'package:limitless_code_template/core/formatters/ltr_formatter.dart';
@@ -95,10 +96,12 @@ class OrderCard extends StatelessWidget {
                     ),
                   OrderMetaItem(
                     iconAsset: Assets.vectorsIcLocation16,
-                    text: context.localizations.orderAddress(
-                      order.district,
-                      order.city,
-                    ),
+                    text: order.address.isNotEmpty
+                        ? AddressFormatter.compact(order.address)
+                        : context.localizations.orderAddress(
+                            order.district,
+                            order.city,
+                          ),
                   ),
                   if (order.status.isCurrent)
                     OrderMetaItem(
@@ -147,8 +150,12 @@ class OrderCard extends StatelessWidget {
                         ),
                         Flexible(
                           child: AppText(
-                            order.paymentMethod == PaymentMethod.prepaid
-                                ? context.localizations.paymentPaid
+                            order.paymentMethod == PaymentMethod.bankTransfer
+                                ? order.isPaid
+                                      ? context.localizations.paymentPaid
+                                      : context
+                                            .localizations
+                                            .paymentBankTransfer
                                 : order.isPaid
                                 ? context.localizations.paymentCollectedCash
                                 : context.localizations.paymentCashOnDelivery,
@@ -164,11 +171,11 @@ class OrderCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     spacing: 4.w,
                     children: [
-                      AppText(
-                        context.localizations.orderItems(order.itemsCount),
-                        style: context.typography.bodyS,
-                        color: context.colors.textSubTitle,
-                      ),
+                      // AppText(
+                      //   context.localizations.orderItems(order.itemsCount),
+                      //   style: context.typography.bodyS,
+                      //   color: context.colors.textSubTitle,
+                      // ),
                       AppSvgIcon(
                         Assets.vectorsIcArrowLeft14,
                         size: 14,

@@ -804,7 +804,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get paymentCashOnDelivery => 'الدفع عند الاستلام';
 
   @override
-  String get paymentOnline => 'دفع إلكتروني';
+  String get paymentBankTransfer => 'تحويل بنكي';
 
   @override
   String get paymentPaid => 'مدفوع';
@@ -914,6 +914,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String productQuantity(int quantity) {
+    return 'الكمية $quantity';
+  }
+
+  @override
   String productMeta(String category, int quantity) {
     return '$category · الكمية $quantity';
   }
@@ -937,14 +942,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paymentStatus => 'حالة الدفع';
-
-  @override
-  String orderSubtotal(String items) {
-    return 'المجموع الفرعي ($items)';
-  }
-
-  @override
-  String get deliveryFee => 'رسوم التوصيل';
 
   @override
   String get totalToCollect => 'الإجمالي المطلوب تحصيله';
@@ -1045,5 +1042,314 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String minutesAgo(int count) {
     return 'قبل $count د';
+  }
+
+  @override
+  String get deliveryKickerReady => 'طلب جاهز للتوصيل';
+
+  @override
+  String get deliveryTitleReady => 'توجّه إلى العميل';
+
+  @override
+  String get deliveryKickerOnTheWay => 'في الطريق إلى العميل';
+
+  @override
+  String get deliveryTitleOnTheWay => 'تابع الملاحة إلى العميل';
+
+  @override
+  String get deliveryKickerArrived => 'وصلت لموقع العميل';
+
+  @override
+  String deliveryKickerArrivedAt(String time) {
+    return 'وصلت لموقع العميل · $time';
+  }
+
+  @override
+  String get deliveryTitleArrived => 'سلّم الطلب للعميل';
+
+  @override
+  String distanceMeters(String distance) {
+    return '$distance م';
+  }
+
+  @override
+  String get deliveryStartNavigation => 'ابدأ الملاحة';
+
+  @override
+  String get deliveryStartHint => 'يتحوّل الطلب إلى «في الطريق» عند البدء';
+
+  @override
+  String get deliverySwipeToArrive => 'اسحب لتأكيد الوصول';
+
+  @override
+  String get deliveryContinueNavigation => 'متابعة الملاحة';
+
+  @override
+  String get deliveryDelivered => 'تم التسليم';
+
+  @override
+  String get deliveryFailed => 'تعذّر التسليم';
+
+  @override
+  String get deliveryToCollect => 'المطلوب تحصيله';
+
+  @override
+  String get deliveryNothingToCollect => 'لا يوجد تحصيل';
+
+  @override
+  String get deliveryFailedTitle => 'لماذا تعذّر التسليم؟';
+
+  @override
+  String get deliveryFailedText => 'اختر السبب ليصل لفريق العمليات.';
+
+  @override
+  String get deliveryReasonNoAnswer => 'العميل لم يرد';
+
+  @override
+  String get deliveryReasonRejected => 'العميل رفض الطلب';
+
+  @override
+  String get deliveryFailedAction => 'تأكيد';
+
+  @override
+  String get deliveryDoneToast => 'تم تسليم الطلب';
+
+  @override
+  String get deliveryFailedToast => 'تم تسجيل تعذّر التسليم';
+
+  @override
+  String get deliveryUpdateFailed => 'تعذّر تحديث حالة الطلب، حاول مرة أخرى';
+
+  @override
+  String get deliveryLoadError => 'تعذّر تحميل الطلب';
+
+  @override
+  String get messageCustomer => 'مراسلة العميل';
+
+  @override
+  String get whatsappFailed => 'تعذّر فتح واتساب';
+
+  @override
+  String get recenterMap => 'موقعي';
+
+  @override
+  String get back => 'رجوع';
+
+  @override
+  String get handoverContinue => 'متابعة';
+
+  @override
+  String get handoverStepCollect => 'التحصيل';
+
+  @override
+  String get handoverStepProof => 'إثبات التسليم';
+
+  @override
+  String get handoverStepConfirm => 'التأكيد';
+
+  @override
+  String get handoverCollectTitle => 'تحصيل المبلغ';
+
+  @override
+  String get handoverCollectSubtitle => 'الطلب غير مدفوع · الدفع عند الاستلام';
+
+  @override
+  String get handoverDueCollect => 'المطلوب تحصيله';
+
+  @override
+  String get handoverDueTransfer => 'المطلوب تحويله';
+
+  @override
+  String handoverDueMeta(String code, String name) {
+    return '$code · $name';
+  }
+
+  @override
+  String get handoverHowPaid => 'كيف استلمت المبلغ؟';
+
+  @override
+  String get handoverCash => 'نقدًا';
+
+  @override
+  String get handoverCashHint => 'استلمت المبلغ كاش من العميل';
+
+  @override
+  String get handoverBankHint => 'العميل حوّل المبلغ لحساب الشركة';
+
+  @override
+  String get handoverCashTitle => 'التحصيل نقدًا';
+
+  @override
+  String get handoverCashSubtitle => 'أدخل المبلغ الذي استلمته فعليًا';
+
+  @override
+  String get handoverReceivedAmount => 'المبلغ المستلم';
+
+  @override
+  String get handoverAmountMatch => 'يطابق المبلغ المطلوب';
+
+  @override
+  String handoverAmountShort(String amount) {
+    return 'أقل من المطلوب بـ $amount';
+  }
+
+  @override
+  String handoverAmountOver(String amount) {
+    return 'أكثر من المطلوب بـ $amount · أرجع الباقي';
+  }
+
+  @override
+  String get handoverDifferenceNotice =>
+      'سيظهر الفرق في ملخص يومك عند تسليم المبالغ للمستودع';
+
+  @override
+  String get handoverNoteLabel => 'ملاحظة (اختياري)';
+
+  @override
+  String get handoverNoteHint => 'اكتب سبب الفرق إن وجد…';
+
+  @override
+  String handoverNoteCounter(String count, String max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get handoverContinueDifferent => 'متابعة بمبلغ مختلف';
+
+  @override
+  String get handoverBankTitle => 'التحويل البنكي';
+
+  @override
+  String get handoverBankSubtitle => 'صوّر إيصال التحويل من جوال العميل';
+
+  @override
+  String get handoverReceiptPhoto => 'صورة إيصال التحويل';
+
+  @override
+  String get handoverProofTitle => 'إثبات التسليم';
+
+  @override
+  String get handoverProofSubtitleIndividual => 'عميل أفراد · صورتان مطلوبتان';
+
+  @override
+  String get handoverProofSubtitleBusiness => 'عميل شركات · صورتان مطلوبتان';
+
+  @override
+  String get handoverProofTipIndividual =>
+      'صوّر الطلب عند التسليم، ثم واجهة المنزل بحيث يظهر رقمه بوضوح';
+
+  @override
+  String get handoverProofTipBusiness =>
+      'صوّر واجهة المحل بحيث يظهر اسمه، ثم الفاتورة بعد توقيع المستلم';
+
+  @override
+  String get handoverPhotoOrder => 'صورة الطلب';
+
+  @override
+  String get handoverPhotoHouse => 'صورة المنزل';
+
+  @override
+  String get handoverPhotoStorefront => 'واجهة المحل';
+
+  @override
+  String get handoverPhotoInvoice => 'الفاتورة الموقّعة';
+
+  @override
+  String get handoverTapToCapture => 'اضغط للتصوير';
+
+  @override
+  String get handoverPhotoRequired => 'مطلوبة';
+
+  @override
+  String get handoverRetake => 'إعادة';
+
+  @override
+  String handoverUploading(String percent) {
+    return 'جارٍ الرفع $percent%';
+  }
+
+  @override
+  String get handoverDontClose => 'لا تغلق التطبيق';
+
+  @override
+  String get handoverUploadFailed => 'فشل الرفع';
+
+  @override
+  String get handoverUploadLater =>
+      'يمكنك المتابعة، وسنرفع الصور فور عودة الاتصال';
+
+  @override
+  String get handoverConfirmTitle => 'تأكيد التسليم';
+
+  @override
+  String get handoverConfirmSubtitle => 'راجع البيانات قبل إغلاق الطلب';
+
+  @override
+  String get handoverSummary => 'ملخص التسليم';
+
+  @override
+  String get handoverCustomer => 'العميل';
+
+  @override
+  String get handoverCollected => 'المبلغ المحصّل';
+
+  @override
+  String get handoverPrepaid => 'مدفوع مسبقًا';
+
+  @override
+  String get handoverProofs => 'إثباتات التسليم';
+
+  @override
+  String get handoverEdit => 'تعديل';
+
+  @override
+  String get handoverNoEditAfter => 'لا يمكن التعديل بعد التأكيد';
+
+  @override
+  String get handoverSwipeToConfirm => 'اسحب لتأكيد التسليم';
+
+  @override
+  String get handoverSubmitFailed => 'تعذّر تأكيد التسليم، حاول مرة أخرى';
+
+  @override
+  String get handoverDoneTitle => 'تم تسليم الطلب';
+
+  @override
+  String handoverDoneCollected(String code) {
+    return '$code · تم تحصيل';
+  }
+
+  @override
+  String handoverDonePrepaid(String code) {
+    return '$code · مدفوع مسبقًا';
+  }
+
+  @override
+  String get handoverNextOrder => 'طلبك التالي';
+
+  @override
+  String get handoverBackHome => 'العودة للرئيسية';
+
+  @override
+  String get handoverCameraTitle => 'نحتاج الوصول للكاميرا';
+
+  @override
+  String get handoverCameraText =>
+      'إثبات التسليم يتطلب تصوير الطلب مباشرة. فعّل الكاميرا من إعدادات الجوال ثم ارجع للمتابعة.';
+
+  @override
+  String get handoverNotNow => 'ليس الآن';
+
+  @override
+  String handoverPhotosRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صورة متبقية',
+      few: '$count صور متبقية',
+      two: 'صورتان متبقيتان',
+      one: 'صورة واحدة متبقية',
+    );
+    return '$_temp0';
   }
 }

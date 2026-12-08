@@ -7,6 +7,8 @@ import 'package:limitless_code_template/core/storage/auth_token_storage.dart';
 import 'package:limitless_code_template/features/auth/presentation/screens/forgot_password_screen.dart';
 import 'package:limitless_code_template/features/auth/presentation/screens/login_screen.dart';
 import 'package:limitless_code_template/features/auth/presentation/screens/otp_screen.dart';
+import 'package:limitless_code_template/features/delivery/presentation/screens/delivery_screen.dart';
+import 'package:limitless_code_template/features/delivery/presentation/screens/handover_screen.dart';
 import 'package:limitless_code_template/features/home/presentation/screens/home_screen.dart';
 import 'package:limitless_code_template/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
@@ -156,6 +158,26 @@ class AppRouter {
         // Full screen (no tab bar), like the design. `extra`: the tapped
         // list item, so the header shows while the details load.
         builder: (context, state) => OrderDetailsScreen(
+          id: state.pathParameters['id'] ?? '',
+          order: state.extra is OrderModel ? state.extra! as OrderModel : null,
+        ),
+      ),
+      GoRoute(
+        name: AppRoutes.delivery.name,
+        path: AppRoutes.delivery.path,
+        // Flow 04, full screen over the map (no tab bar). `extra`: the
+        // order, so the panel shows while the details load.
+        builder: (context, state) => DeliveryScreen(
+          id: state.pathParameters['id'] ?? '',
+          order: state.extra is OrderModel ? state.extra! as OrderModel : null,
+        ),
+      ),
+      GoRoute(
+        name: AppRoutes.handover.name,
+        path: AppRoutes.handover.path,
+        // Flow 05, full screen (no tab bar). `extra`: the order from the
+        // delivery screen.
+        builder: (context, state) => HandoverScreen(
           id: state.pathParameters['id'] ?? '',
           order: state.extra is OrderModel ? state.extra! as OrderModel : null,
         ),

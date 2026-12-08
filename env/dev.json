@@ -10,10 +10,15 @@
   "PROFILE_PHOTO_ENDPOINT": "/api/courier/profile/photo",
   "PROFILE_LANGUAGE_ENDPOINT": "/api/courier/profile/language",
   "LOGOUT_ENDPOINT": "/api/courier/logout",
-  "ORDERS_ENDPOINT": "",
-  "ORDER_DETAILS_ENDPOINT": "",
+  "CURRENT_ORDERS_ENDPOINT": "/api/courier/orders/current",
+  "PREVIOUS_ORDERS_ENDPOINT": "",
+  "ORDER_DETAILS_ENDPOINT": "/api/courier/orders/details",
   "NOTIFICATIONS_ENDPOINT": "",
   "NOTIFICATION_READ_ENDPOINT": "",
   "NOTIFICATIONS_READ_ALL_ENDPOINT": "",
-  "DELI_ENDPOINT": ""
+  "DELI_ENDPOINT": "",
+  "ORDER_STATUS_ENDPOINT": "",
+  "PROOF_PHOTO_ENDPOINT": "",
+  "DELIVER_ORDER_ENDPOINT": "",
+  "MAP_TILE_URL": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
 }

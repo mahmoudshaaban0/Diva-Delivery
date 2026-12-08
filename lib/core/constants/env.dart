@@ -37,9 +37,12 @@ final class Env {
     'LOGOUT_ENDPOINT',
   );
 
-  // Orders. The details path holds an `{id}` placeholder.
-  static const String ordersEndpoint = String.fromEnvironment(
-    'ORDERS_ENDPOINT',
+  // Orders.
+  static const String currentOrdersEndpoint = String.fromEnvironment(
+    'CURRENT_ORDERS_ENDPOINT',
+  );
+  static const String previousOrdersEndpoint = String.fromEnvironment(
+    'PREVIOUS_ORDERS_ENDPOINT',
   );
   static const String orderDetailsEndpoint = String.fromEnvironment(
     'ORDER_DETAILS_ENDPOINT',
@@ -58,4 +61,26 @@ final class Env {
 
   // deli.
   static const String deliEndpoint = String.fromEnvironment('DELI_ENDPOINT');
+
+  // Delivery (Flow 04): changes an order's status.
+  static const String orderStatusEndpoint = String.fromEnvironment(
+    'ORDER_STATUS_ENDPOINT',
+  );
+
+  // Delivery (Flow 05): one proof photo (sent right after it's taken), then
+  // the handover itself (collection + photos), which closes the order.
+  static const String proofPhotoEndpoint = String.fromEnvironment(
+    'PROOF_PHOTO_ENDPOINT',
+  );
+  static const String deliverOrderEndpoint = String.fromEnvironment(
+    'DELIVER_ORDER_ENDPOINT',
+  );
+
+  /// Map tiles for `flutter_map` (`{z}/{x}/{y}` template). Defaults to the
+  /// public OpenStreetMap server, which is fine for testing only: set a tile
+  /// provider (MapTiler, Stadia, …) before going live.
+  static const String mapTileUrl = String.fromEnvironment(
+    'MAP_TILE_URL',
+    defaultValue: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  );
 }

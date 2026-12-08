@@ -135,6 +135,21 @@ Feature-first layout: `lib/features/<feature>/{data/{datasources,models,reposito
 - Skeleton cards with an outline: put `AppSkeleton` *inside* the card around the bars (`OrderCardSkeleton`), or the shimmer fills the whole card.
 - Notifications is a sub-route of the home branch (`AppRoutes.notifications` has a relative path).
 
+**Reusable pieces from Flow 04** (use these, don't rebuild them):
+- Delivery screen `/delivery/:id` (top-level, no tab bar, `extra: OrderModel`): opened from the order details footer and the pinned order's "متابعة الملاحة". Steps مع الكابتن → في الطريق → تم الوصول → تم التسليم / تعذّر (no location check; the courier sends each step). Status changes go through `DeliveryRepository.updateStatus` (`ORDER_STATUS_ENDPOINT`, fake until set).
+- `OrdersRepository.changes` / `notifyChanged()`: fire after an order changes on the server; `OrdersCubit` reloads on it.
+- Map: `flutter_map` with tiles from `Env.mapTileUrl` (`MAP_TILE_URL`, public OpenStreetMap by default: testing only, set a tile provider before going live). `DeliveryMap` shows the courier and the customer only (no route, navigation is in Google / Apple Maps) and fits the camera above a `Scaffold(extendBody: true)` panel.
+- `AppCircleIconButton(variant:)`: `tint` (default), `surface` (over the map, with shadow), `green` (call). `onPressed: null` fades it.
+- Services: `WhatsAppService.chat(phone)`, `DirectionsService.searchPlace(address)` (orders without coordinates; `OrderModel.hasLocation`), `LocationService.watchPosition()`.
+
+**Reusable pieces from Flow 05** (use these, don't rebuild them):
+- Handover screen `/handover/:id` (top-level, no tab bar, `extra: OrderModel`), opened by "تم التسليم" on the delivery screen. One screen, one `HandoverCubit`, pages `HandoverStep.method → cash | bank → proof → confirm → done`; back goes to the previous page (`HandoverCubit.back()`, `PopScope`). The collection pages only show for `order.needsCollection` (unpaid cash on delivery).
+- Proof photos: camera only (`PermissionService.requestCamera()`, then `ImagePickerService.pick(camera, rearCamera: true)`); denied shows `HandoverCameraSheet` ("فتح الإعدادات"). Individual: order + house; business: storefront + signed invoice; bank transfer adds the receipt (`ProofPhotoKind`). Each photo uploads right after it's taken with progress (`ApiConsumer.post(onSendProgress:)`); failed ones retry on `NetworkInfo.onReconnected` and before the handover.
+- Endpoints `PROOF_PHOTO_ENDPOINT` and `DELIVER_ORDER_ENDPOINT` (`DeliveryRepository.uploadProofPhoto` / `deliver`); `DeliveryModule` stays on the fake until these and `ORDER_STATUS_ENDPOINT` are all set. The company bank account card is left out until the API sends it.
+- `AppNextOrderCard` (organism, Figma `Courier/Next Order Card`): `OrdersActiveCard` and `HandoverNextOrderCard` wrap it.
+- `AppDashedBorder` (atom): dashed rounded outline (empty photo slot).
+- `AmountFormatter.input` (`345.00`, editable amounts) and `AppRegex.amountInput`.
+
 **Loading skeletons**: content that's loading shows a shimmer skeleton (`shimmer` package), never a centered `CircularProgressIndicator`. Wrap a layout of `AppSkeletonBox`es (`atoms/app_skeleton_box.dart`, `.circle` for avatars) in `AppSkeleton` (`atoms/app_skeleton.dart`, theme colors, sweeps in the reading direction). Each screen gets its own `<Feature>Skeleton` widget that mirrors the real layout (e.g. `HomeSkeleton`). Spinners stay only inside buttons (`AppFilledButton(isLoading: true)`) and the swipe button's checking state.
 
 **OTP input**: use `AppOtpField` (molecule wrapping `pinput`). Keep `pinput` on **6.x**: 7.x is built on the decoupled `material_ui` package and crashes under the framework's `Scaffold`. SMS autofill works through `oneTimeCode` on iOS and `SmsCodeRetriever` (`lib/core/utility/`, `smart_auth` SMS User Consent API) on Android.

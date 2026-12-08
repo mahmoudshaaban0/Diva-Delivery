@@ -83,11 +83,15 @@ class _OrdersScreenState extends State<OrdersScreen> {
     );
   }
 
-  Future<void> _onNavigate(OrderModel order) async {
-    final opened = await _cubit.navigateTo(order);
-    if (!opened && mounted) {
-      context.showToast(message: context.localizations.mapsFailed);
-    }
+  /// "متابعة الملاحة" on the pinned order: the delivery screen (Flow 04).
+  void _onNavigate(OrderModel order) {
+    unawaited(
+      context.pushNamed(
+        AppRoutes.delivery.name,
+        pathParameters: {'id': order.id},
+        extra: order,
+      ),
+    );
   }
 
   Future<void> _onCall(OrderModel order) async {
@@ -216,8 +220,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                             onShowPrevious: () =>
                                 _cubit.selectTab(OrdersScope.previous),
                             onOpen: _onOpen,
-                            onNavigate: (order) =>
-                                unawaited(_onNavigate(order)),
+                            onNavigate: _onNavigate,
                             onCall: (order) => unawaited(_onCall(order)),
                           )
                         : OrdersPreviousTab(

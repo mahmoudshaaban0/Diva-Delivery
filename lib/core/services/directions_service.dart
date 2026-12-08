@@ -19,4 +19,16 @@ class DirectionsService {
           });
     return launchUrl(uri, mode: LaunchMode.externalApplication);
   }
+
+  /// Searches [query] (an address) in the maps app, for orders without
+  /// coordinates. Returns false when nothing could open the link.
+  Future<bool> searchPlace(String query) {
+    final uri = defaultTargetPlatform == TargetPlatform.iOS
+        ? Uri.https('maps.apple.com', '/', {'q': query})
+        : Uri.https('www.google.com', '/maps/search/', {
+            'api': '1',
+            'query': query,
+          });
+    return launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
 }

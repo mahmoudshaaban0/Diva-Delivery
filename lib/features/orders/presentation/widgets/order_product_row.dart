@@ -51,10 +51,12 @@ class OrderProductRow extends StatelessWidget {
                 maxLines: 1,
               ),
               AppText(
-                context.localizations.productMeta(
-                  product.category,
-                  product.quantity,
-                ),
+                product.category.isEmpty
+                    ? context.localizations.productQuantity(product.quantity)
+                    : context.localizations.productMeta(
+                        product.category,
+                        product.quantity,
+                      ),
                 style: context.typography.bodyXS,
                 color: context.colors.textSubTitle,
                 maxLines: 1,

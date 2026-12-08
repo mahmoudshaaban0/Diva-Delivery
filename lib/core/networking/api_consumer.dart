@@ -1,9 +1,13 @@
 abstract class ApiConsumer {
   Future<dynamic> get(String path, {Map<String, dynamic>? queryParameters});
+
+  /// [onSendProgress] reports the bytes sent so far and the total (photo
+  /// uploads show a percentage).
   Future<dynamic> post(
     String path, {
     Map<String, dynamic>? body,
     Map<String, dynamic>? queryParameters,
+    void Function(int sent, int total)? onSendProgress,
   });
   Future<dynamic> put(
     String path, {

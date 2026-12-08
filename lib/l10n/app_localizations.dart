@@ -1376,11 +1376,11 @@ abstract class AppLocalizations {
   /// **'Cash on delivery'**
   String get paymentCashOnDelivery;
 
-  /// No description provided for @paymentOnline.
+  /// No description provided for @paymentBankTransfer.
   ///
   /// In en, this message translates to:
-  /// **'Online payment'**
-  String get paymentOnline;
+  /// **'Bank transfer'**
+  String get paymentBankTransfer;
 
   /// No description provided for @paymentPaid.
   ///
@@ -1568,6 +1568,12 @@ abstract class AppLocalizations {
   /// **'Products ({count})'**
   String orderProducts(int count);
 
+  /// No description provided for @productQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty {quantity}'**
+  String productQuantity(int quantity);
+
   /// No description provided for @productMeta.
   ///
   /// In en, this message translates to:
@@ -1609,18 +1615,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment status'**
   String get paymentStatus;
-
-  /// No description provided for @orderSubtotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Subtotal ({items})'**
-  String orderSubtotal(String items);
-
-  /// No description provided for @deliveryFee.
-  ///
-  /// In en, this message translates to:
-  /// **'Delivery fee'**
-  String get deliveryFee;
 
   /// No description provided for @totalToCollect.
   ///
@@ -1783,6 +1777,558 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} min ago'**
   String minutesAgo(int count);
+
+  /// No description provided for @deliveryKickerReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for delivery'**
+  String get deliveryKickerReady;
+
+  /// No description provided for @deliveryTitleReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Head to the customer'**
+  String get deliveryTitleReady;
+
+  /// No description provided for @deliveryKickerOnTheWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way to the customer'**
+  String get deliveryKickerOnTheWay;
+
+  /// No description provided for @deliveryTitleOnTheWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep navigating to the customer'**
+  String get deliveryTitleOnTheWay;
+
+  /// No description provided for @deliveryKickerArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re at the customer'**
+  String get deliveryKickerArrived;
+
+  /// No description provided for @deliveryKickerArrivedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re at the customer · {time}'**
+  String deliveryKickerArrivedAt(String time);
+
+  /// No description provided for @deliveryTitleArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand over the order'**
+  String get deliveryTitleArrived;
+
+  /// No description provided for @distanceMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} m'**
+  String distanceMeters(String distance);
+
+  /// No description provided for @deliveryStartNavigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Start navigation'**
+  String get deliveryStartNavigation;
+
+  /// No description provided for @deliveryStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The order changes to “On the way” when you start'**
+  String get deliveryStartHint;
+
+  /// No description provided for @deliverySwipeToArrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe to confirm arrival'**
+  String get deliverySwipeToArrive;
+
+  /// No description provided for @deliveryContinueNavigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue navigation'**
+  String get deliveryContinueNavigation;
+
+  /// No description provided for @deliveryDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get deliveryDelivered;
+
+  /// No description provided for @deliveryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t deliver'**
+  String get deliveryFailed;
+
+  /// No description provided for @deliveryToCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'To collect'**
+  String get deliveryToCollect;
+
+  /// No description provided for @deliveryNothingToCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to collect'**
+  String get deliveryNothingToCollect;
+
+  /// No description provided for @deliveryFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why couldn\'t you deliver?'**
+  String get deliveryFailedTitle;
+
+  /// No description provided for @deliveryFailedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the reason so the operations team knows.'**
+  String get deliveryFailedText;
+
+  /// No description provided for @deliveryReasonNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer didn\'t answer'**
+  String get deliveryReasonNoAnswer;
+
+  /// No description provided for @deliveryReasonRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer refused the order'**
+  String get deliveryReasonRejected;
+
+  /// No description provided for @deliveryFailedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get deliveryFailedAction;
+
+  /// No description provided for @deliveryDoneToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Order delivered'**
+  String get deliveryDoneToast;
+
+  /// No description provided for @deliveryFailedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed delivery recorded'**
+  String get deliveryFailedToast;
+
+  /// No description provided for @deliveryUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update the order, try again'**
+  String get deliveryUpdateFailed;
+
+  /// No description provided for @deliveryLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the order'**
+  String get deliveryLoadError;
+
+  /// No description provided for @messageCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Message the customer'**
+  String get messageCustomer;
+
+  /// No description provided for @whatsappFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open WhatsApp'**
+  String get whatsappFailed;
+
+  /// No description provided for @recenterMap.
+  ///
+  /// In en, this message translates to:
+  /// **'My location'**
+  String get recenterMap;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @handoverContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get handoverContinue;
+
+  /// No description provided for @handoverStepCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection'**
+  String get handoverStepCollect;
+
+  /// No description provided for @handoverStepProof.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof'**
+  String get handoverStepProof;
+
+  /// No description provided for @handoverStepConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get handoverStepConfirm;
+
+  /// No description provided for @handoverCollectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect payment'**
+  String get handoverCollectTitle;
+
+  /// No description provided for @handoverCollectSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid · cash on delivery'**
+  String get handoverCollectSubtitle;
+
+  /// No description provided for @handoverDueCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to collect'**
+  String get handoverDueCollect;
+
+  /// No description provided for @handoverDueTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to transfer'**
+  String get handoverDueTransfer;
+
+  /// No description provided for @handoverDueMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} · {name}'**
+  String handoverDueMeta(String code, String name);
+
+  /// No description provided for @handoverHowPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'How did you receive the payment?'**
+  String get handoverHowPaid;
+
+  /// No description provided for @handoverCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get handoverCash;
+
+  /// No description provided for @handoverCashHint.
+  ///
+  /// In en, this message translates to:
+  /// **'I received cash from the customer'**
+  String get handoverCashHint;
+
+  /// No description provided for @handoverBankHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer transferred to the company account'**
+  String get handoverBankHint;
+
+  /// No description provided for @handoverCashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash collection'**
+  String get handoverCashTitle;
+
+  /// No description provided for @handoverCashSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the amount you actually received'**
+  String get handoverCashSubtitle;
+
+  /// No description provided for @handoverReceivedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount received'**
+  String get handoverReceivedAmount;
+
+  /// No description provided for @handoverAmountMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches the amount due'**
+  String get handoverAmountMatch;
+
+  /// No description provided for @handoverAmountShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} less than due'**
+  String handoverAmountShort(String amount);
+
+  /// No description provided for @handoverAmountOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} more than due · return the change'**
+  String handoverAmountOver(String amount);
+
+  /// No description provided for @handoverDifferenceNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'The difference will show in your day summary when you hand the cash to the warehouse'**
+  String get handoverDifferenceNotice;
+
+  /// No description provided for @handoverNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get handoverNoteLabel;
+
+  /// No description provided for @handoverNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the reason for the difference, if any…'**
+  String get handoverNoteHint;
+
+  /// No description provided for @handoverNoteCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} / {max}'**
+  String handoverNoteCounter(String count, String max);
+
+  /// No description provided for @handoverContinueDifferent.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with a different amount'**
+  String get handoverContinueDifferent;
+
+  /// No description provided for @handoverBankTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get handoverBankTitle;
+
+  /// No description provided for @handoverBankSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph the transfer receipt on the customer\'s phone'**
+  String get handoverBankSubtitle;
+
+  /// No description provided for @handoverReceiptPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer receipt photo'**
+  String get handoverReceiptPhoto;
+
+  /// No description provided for @handoverProofTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof of delivery'**
+  String get handoverProofTitle;
+
+  /// No description provided for @handoverProofSubtitleIndividual.
+  ///
+  /// In en, this message translates to:
+  /// **'Individual customer · 2 photos required'**
+  String get handoverProofSubtitleIndividual;
+
+  /// No description provided for @handoverProofSubtitleBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business customer · 2 photos required'**
+  String get handoverProofSubtitleBusiness;
+
+  /// No description provided for @handoverProofTipIndividual.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph the order at handover, then the front of the house with its number clearly visible'**
+  String get handoverProofTipIndividual;
+
+  /// No description provided for @handoverProofTipBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph the storefront with its name visible, then the invoice signed by the receiver'**
+  String get handoverProofTipBusiness;
+
+  /// No description provided for @handoverPhotoOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order photo'**
+  String get handoverPhotoOrder;
+
+  /// No description provided for @handoverPhotoHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'House photo'**
+  String get handoverPhotoHouse;
+
+  /// No description provided for @handoverPhotoStorefront.
+  ///
+  /// In en, this message translates to:
+  /// **'Storefront'**
+  String get handoverPhotoStorefront;
+
+  /// No description provided for @handoverPhotoInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed invoice'**
+  String get handoverPhotoInvoice;
+
+  /// No description provided for @handoverTapToCapture.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to take a photo'**
+  String get handoverTapToCapture;
+
+  /// No description provided for @handoverPhotoRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get handoverPhotoRequired;
+
+  /// No description provided for @handoverRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get handoverRetake;
+
+  /// No description provided for @handoverUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading {percent}%'**
+  String handoverUploading(String percent);
+
+  /// No description provided for @handoverDontClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t close the app'**
+  String get handoverDontClose;
+
+  /// No description provided for @handoverUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload failed'**
+  String get handoverUploadFailed;
+
+  /// No description provided for @handoverUploadLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can continue, we\'ll upload the photos once you\'re back online'**
+  String get handoverUploadLater;
+
+  /// No description provided for @handoverConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm delivery'**
+  String get handoverConfirmTitle;
+
+  /// No description provided for @handoverConfirmSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the details before closing the order'**
+  String get handoverConfirmSubtitle;
+
+  /// No description provided for @handoverSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery summary'**
+  String get handoverSummary;
+
+  /// No description provided for @handoverCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get handoverCustomer;
+
+  /// No description provided for @handoverCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount collected'**
+  String get handoverCollected;
+
+  /// No description provided for @handoverPrepaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in advance'**
+  String get handoverPrepaid;
+
+  /// No description provided for @handoverProofs.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery proofs'**
+  String get handoverProofs;
+
+  /// No description provided for @handoverEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get handoverEdit;
+
+  /// No description provided for @handoverNoEditAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t make changes after confirming'**
+  String get handoverNoEditAfter;
+
+  /// No description provided for @handoverSwipeToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe to confirm delivery'**
+  String get handoverSwipeToConfirm;
+
+  /// No description provided for @handoverSubmitFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t confirm the delivery, try again'**
+  String get handoverSubmitFailed;
+
+  /// No description provided for @handoverDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order delivered'**
+  String get handoverDoneTitle;
+
+  /// No description provided for @handoverDoneCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} · Collected'**
+  String handoverDoneCollected(String code);
+
+  /// No description provided for @handoverDonePrepaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} · Paid in advance'**
+  String handoverDonePrepaid(String code);
+
+  /// No description provided for @handoverNextOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next order'**
+  String get handoverNextOrder;
+
+  /// No description provided for @handoverBackHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
+  String get handoverBackHome;
+
+  /// No description provided for @handoverCameraTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We need camera access'**
+  String get handoverCameraTitle;
+
+  /// No description provided for @handoverCameraText.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof of delivery needs a photo taken on the spot. Turn on the camera in your phone\'s settings, then come back to continue.'**
+  String get handoverCameraText;
+
+  /// No description provided for @handoverNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get handoverNotNow;
+
+  /// No description provided for @handoverPhotosRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo left} other{{count} photos left}}'**
+  String handoverPhotosRemaining(int count);
 }
 
 class _AppLocalizationsDelegate

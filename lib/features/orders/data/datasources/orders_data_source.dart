@@ -4,41 +4,56 @@ import 'package:limitless_code_template/core/networking/api_consumer.dart';
 import 'package:limitless_code_template/features/orders/data/models/order_details_model.dart';
 import 'package:limitless_code_template/features/orders/data/models/orders_response_model.dart';
 
-/// Courier orders API. Endpoints come from `env/<flavor>.json`.
-///
-/// NOTE: payloads are assumptions until the API contract is shared. Assumed
-/// envelope: `{"success": bool, "message": String?, "data": {...}}`.
-/// `DioConsumer` doesn't throw for 4xx, so failures are read from `success`.
+/// Courier orders API (Odoo JSON-RPC, bearer token). Endpoints come from
+/// `env/<flavor>.json`.
 class OrdersDataSource {
   OrdersDataSource(this.apiConsumer);
   final ApiConsumer apiConsumer;
 
-  /// `?scope=current|previous`.
+  /// `{"params": {}}` → `{"result": {"success": true, "orders": [...]}}`.
+  ///
+  /// Current orders: `CURRENT_ORDERS_ENDPOINT`. Previous orders:
+  /// `PREVIOUS_ORDERS_ENDPOINT` (NOTE: contract not shared yet, assumed to
+  /// answer like the current list). While it is empty the previous list is
+  /// empty, without a request.
   Future<OrdersResponseModel> getOrders(OrdersScope scope) async {
-    final response = await apiConsumer.get(
-      Env.ordersEndpoint,
-      queryParameters: {'scope': scope.name},
+    final endpoint = switch (scope) {
+      OrdersScope.current => Env.currentOrdersEndpoint,
+      OrdersScope.previous => Env.previousOrdersEndpoint,
+    };
+    if (endpoint.isEmpty) return const OrdersResponseModel(orders: []);
+    final response = await apiConsumer.post(
+      endpoint,
+      body: {'params': <String, dynamic>{}},
     );
     final json = response as Map<String, dynamic>? ?? {};
-    if (json['success'] == false) {
-      throw BadRequestException(json['message'] as String?);
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    if (result['success'] != true) {
+      throw BadRequestException(result['error'] as String?);
     }
-    return OrdersResponseModel.fromJson(
-      json['data'] as Map<String, dynamic>? ?? {},
-    );
+    return OrdersResponseModel.fromJson(result);
   }
 
-  /// `ORDER_DETAILS_ENDPOINT` with its `{id}` placeholder filled in.
+  /// `{"params": {"order_id": 2}}` → `{"result": {"success": true,
+  /// "order": {...}}}`. While `ORDER_DETAILS_ENDPOINT` is empty, this fails
+  /// with [NotFoundException].
+  ///
+  /// NOTE: the param name `order_id` is assumed (not in the shared sample).
   Future<OrderDetailsModel> getOrderDetails(String id) async {
-    final response = await apiConsumer.get(
-      Env.orderDetailsEndpoint.replaceAll('{id}', id),
+    if (Env.orderDetailsEndpoint.isEmpty) throw const NotFoundException();
+    final response = await apiConsumer.post(
+      Env.orderDetailsEndpoint,
+      body: {
+        'params': {'order_id': int.tryParse(id) ?? id},
+      },
     );
     final json = response as Map<String, dynamic>? ?? {};
-    if (json['success'] == false) {
-      throw BadRequestException(json['message'] as String?);
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    if (result['success'] != true) {
+      throw BadRequestException(result['error'] as String?);
     }
     return OrderDetailsModel.fromJson(
-      json['data'] as Map<String, dynamic>? ?? {},
+      result['order'] as Map<String, dynamic>? ?? {},
     );
   }
 }

@@ -19,7 +19,7 @@ class OrderProductModel {
 
   final String name;
 
-  /// e.g. "مشروبات".
+  /// e.g. "مشروبات". Empty when the server doesn't send one.
   final String category;
   final int quantity;
   final double unitPrice;
@@ -32,44 +32,52 @@ class OrderProductModel {
 
 /// Everything on "تفاصيل الطلب" (Figma Flow 03, current and past).
 ///
-/// NOTE: assumed payload until the API contract is shared: the list fields
-/// of `OrderModel` plus
+/// `ORDER_DETAILS_ENDPOINT` sends `result.order`: the `OrderModel` fields
+/// (with `customer` and `payment` objects) plus
 /// ```json
 /// {
-///   "products": [{"name": "مياه نوفا 330 مل", "category": "مشروبات",
-///                 "quantity": 2, "unit_price": 18.0, "image_url": null}],
-///   "subtotal": 330.0, "delivery_fee": 15.0,
-///   "national_address": "RRRD2929",
-///   "home_photo_url": null, "order_photo_url": null
+///   "products": [{"name": "[4080401/174/15] DIVA 1PC (-1.25, Amande)",
+///                 "quantity": 1.0, "unit_price": 80.0}],
+///   "customer": {..., "national_address": ""}
 /// }
 /// ```
+/// The order's `total_amount` already includes delivery and discounts, so
+/// there is no subtotal or delivery fee.
+///
+/// NOTE: not in the API yet: product `category` / `image_url` (the package
+/// placeholder shows), and the proof photos `home_photo_url` /
+/// `order_photo_url`.
 class OrderDetailsModel {
   const OrderDetailsModel({
     required this.order,
     required this.products,
-    required this.subtotal,
-    required this.deliveryFee,
     this.nationalAddress,
     this.homePhotoUrl,
     this.orderPhotoUrl,
   });
 
-  OrderDetailsModel.fromJson(Map<String, dynamic> json)
-    : order = OrderModel.fromJson(json),
-      products = [
-        for (final item in json['products'] as List<dynamic>? ?? <dynamic>[])
-          OrderProductModel.fromJson(item as Map<String, dynamic>),
-      ],
-      subtotal = (json['subtotal'] as num?)?.toDouble() ?? 0,
-      deliveryFee = (json['delivery_fee'] as num?)?.toDouble() ?? 0,
-      nationalAddress = json['national_address'] as String?,
-      homePhotoUrl = json['home_photo_url'] as String?,
-      orderPhotoUrl = json['order_photo_url'] as String?;
+  factory OrderDetailsModel.fromJson(Map<String, dynamic> json) {
+    final customer = json['customer'] as Map<String, dynamic>? ?? const {};
+    final products = [
+      for (final item in json['products'] as List<dynamic>? ?? <dynamic>[])
+        OrderProductModel.fromJson(item as Map<String, dynamic>),
+    ];
+    final nationalAddress =
+        customer['national_address'] as String? ??
+        json['national_address'] as String?;
+    return OrderDetailsModel(
+      order: OrderModel.fromJson(json),
+      products: products,
+      nationalAddress: nationalAddress == null || nationalAddress.isEmpty
+          ? null
+          : nationalAddress,
+      homePhotoUrl: json['home_photo_url'] as String?,
+      orderPhotoUrl: json['order_photo_url'] as String?,
+    );
+  }
 
   final OrderModel order;
   final List<OrderProductModel> products;
-  final double subtotal;
-  final double deliveryFee;
 
   /// Saudi short national address (e.g. `RRRD2929`).
   final String? nationalAddress;

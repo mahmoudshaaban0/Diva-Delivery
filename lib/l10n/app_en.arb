@@ -423,7 +423,7 @@
     }
   },
   "paymentCashOnDelivery": "Cash on delivery",
-  "paymentOnline": "Online payment",
+  "paymentBankTransfer": "Bank transfer",
   "paymentPaid": "Paid",
   "paymentCollectedCash": "Collected in cash",
   "paymentUnpaid": "Unpaid",
@@ -516,6 +516,14 @@
       }
     }
   },
+  "productQuantity": "Qty {quantity}",
+  "@productQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
   "productMeta": "{category} · Qty {quantity}",
   "@productMeta": {
     "placeholders": {
@@ -540,15 +548,6 @@
   "orderPayment": "Payment",
   "paymentMethod": "Payment method",
   "paymentStatus": "Payment status",
-  "orderSubtotal": "Subtotal ({items})",
-  "@orderSubtotal": {
-    "placeholders": {
-      "items": {
-        "type": "String"
-      }
-    }
-  },
-  "deliveryFee": "Delivery fee",
   "totalToCollect": "Total to collect",
   "totalCollected": "Amount collected",
   "orderTotal": "Total",
@@ -591,6 +590,174 @@
   "timeNow": "Now",
   "minutesAgo": "{count} min ago",
   "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deliveryKickerReady": "Ready for delivery",
+  "deliveryTitleReady": "Head to the customer",
+  "deliveryKickerOnTheWay": "On the way to the customer",
+  "deliveryTitleOnTheWay": "Keep navigating to the customer",
+  "deliveryKickerArrived": "You're at the customer",
+  "deliveryKickerArrivedAt": "You're at the customer · {time}",
+  "@deliveryKickerArrivedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryTitleArrived": "Hand over the order",
+  "distanceMeters": "{distance} m",
+  "@distanceMeters": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryStartNavigation": "Start navigation",
+  "deliveryStartHint": "The order changes to “On the way” when you start",
+  "deliverySwipeToArrive": "Swipe to confirm arrival",
+  "deliveryContinueNavigation": "Continue navigation",
+  "deliveryDelivered": "Delivered",
+  "deliveryFailed": "Couldn't deliver",
+  "deliveryToCollect": "To collect",
+  "deliveryNothingToCollect": "Nothing to collect",
+  "deliveryFailedTitle": "Why couldn't you deliver?",
+  "deliveryFailedText": "Pick the reason so the operations team knows.",
+  "deliveryReasonNoAnswer": "The customer didn't answer",
+  "deliveryReasonRejected": "The customer refused the order",
+  "deliveryFailedAction": "Confirm",
+  "deliveryDoneToast": "Order delivered",
+  "deliveryFailedToast": "Failed delivery recorded",
+  "deliveryUpdateFailed": "Couldn't update the order, try again",
+  "deliveryLoadError": "Couldn't load the order",
+  "messageCustomer": "Message the customer",
+  "whatsappFailed": "Couldn't open WhatsApp",
+  "recenterMap": "My location",
+  "back": "Back",
+  "handoverContinue": "Continue",
+  "handoverStepCollect": "Collection",
+  "handoverStepProof": "Proof",
+  "handoverStepConfirm": "Confirm",
+  "handoverCollectTitle": "Collect payment",
+  "handoverCollectSubtitle": "Unpaid · cash on delivery",
+  "handoverDueCollect": "Amount to collect",
+  "handoverDueTransfer": "Amount to transfer",
+  "handoverDueMeta": "{code} · {name}",
+  "@handoverDueMeta": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverHowPaid": "How did you receive the payment?",
+  "handoverCash": "Cash",
+  "handoverCashHint": "I received cash from the customer",
+  "handoverBankHint": "The customer transferred to the company account",
+  "handoverCashTitle": "Cash collection",
+  "handoverCashSubtitle": "Enter the amount you actually received",
+  "handoverReceivedAmount": "Amount received",
+  "handoverAmountMatch": "Matches the amount due",
+  "handoverAmountShort": "{amount} less than due",
+  "@handoverAmountShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverAmountOver": "{amount} more than due · return the change",
+  "@handoverAmountOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverDifferenceNotice": "The difference will show in your day summary when you hand the cash to the warehouse",
+  "handoverNoteLabel": "Note (optional)",
+  "handoverNoteHint": "Write the reason for the difference, if any…",
+  "handoverNoteCounter": "{count} / {max}",
+  "@handoverNoteCounter": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverContinueDifferent": "Continue with a different amount",
+  "handoverBankTitle": "Bank transfer",
+  "handoverBankSubtitle": "Photograph the transfer receipt on the customer's phone",
+  "handoverReceiptPhoto": "Transfer receipt photo",
+  "handoverProofTitle": "Proof of delivery",
+  "handoverProofSubtitleIndividual": "Individual customer · 2 photos required",
+  "handoverProofSubtitleBusiness": "Business customer · 2 photos required",
+  "handoverProofTipIndividual": "Photograph the order at handover, then the front of the house with its number clearly visible",
+  "handoverProofTipBusiness": "Photograph the storefront with its name visible, then the invoice signed by the receiver",
+  "handoverPhotoOrder": "Order photo",
+  "handoverPhotoHouse": "House photo",
+  "handoverPhotoStorefront": "Storefront",
+  "handoverPhotoInvoice": "Signed invoice",
+  "handoverTapToCapture": "Tap to take a photo",
+  "handoverPhotoRequired": "Required",
+  "handoverRetake": "Retake",
+  "handoverUploading": "Uploading {percent}%",
+  "@handoverUploading": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverDontClose": "Don't close the app",
+  "handoverUploadFailed": "Upload failed",
+  "handoverUploadLater": "You can continue, we'll upload the photos once you're back online",
+  "handoverConfirmTitle": "Confirm delivery",
+  "handoverConfirmSubtitle": "Review the details before closing the order",
+  "handoverSummary": "Delivery summary",
+  "handoverCustomer": "Customer",
+  "handoverCollected": "Amount collected",
+  "handoverPrepaid": "Paid in advance",
+  "handoverProofs": "Delivery proofs",
+  "handoverEdit": "Edit",
+  "handoverNoEditAfter": "You can't make changes after confirming",
+  "handoverSwipeToConfirm": "Swipe to confirm delivery",
+  "handoverSubmitFailed": "Couldn't confirm the delivery, try again",
+  "handoverDoneTitle": "Order delivered",
+  "handoverDoneCollected": "{code} · Collected",
+  "@handoverDoneCollected": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverDonePrepaid": "{code} · Paid in advance",
+  "@handoverDonePrepaid": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverNextOrder": "Your next order",
+  "handoverBackHome": "Back to home",
+  "handoverCameraTitle": "We need camera access",
+  "handoverCameraText": "Proof of delivery needs a photo taken on the spot. Turn on the camera in your phone's settings, then come back to continue.",
+  "handoverNotNow": "Not now",
+  "handoverPhotosRemaining": "{count, plural, =1{1 photo left} other{{count} photos left}}",
+  "@handoverPhotosRemaining": {
     "placeholders": {
       "count": {
         "type": "int"

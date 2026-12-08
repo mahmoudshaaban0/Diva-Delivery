@@ -9,7 +9,6 @@ import 'package:limitless_code_template/core/formatters/phone_formatter.dart';
 import 'package:limitless_code_template/core/networking/network_info.dart';
 import 'package:limitless_code_template/core/networking/result.dart';
 import 'package:limitless_code_template/core/services/call_service.dart';
-import 'package:limitless_code_template/core/services/directions_service.dart';
 import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
 import 'package:limitless_code_template/features/orders/data/models/orders_response_model.dart';
 import 'package:limitless_code_template/features/orders/data/repositories/orders_repository.dart';
@@ -20,7 +19,6 @@ class OrdersCubit extends Cubit<OrdersState> {
   OrdersCubit(
     this._ordersRepository,
     this._callService,
-    this._directionsService,
     NetworkInfo networkInfo,
   ) : super(const OrdersState()) {
     // Reload by itself when the connection is back ("سنحمّل طلباتك
@@ -28,12 +26,14 @@ class OrdersCubit extends Cubit<OrdersState> {
     _reconnected = networkInfo.onReconnected.listen((_) {
       if (state.isOffline) unawaited(load());
     });
+    // An order moved on (Flow 04 delivery step): refresh both tabs.
+    _ordersChanged = _ordersRepository.changes.listen((_) => unawaited(load()));
   }
 
   final OrdersRepository _ordersRepository;
   final CallService _callService;
-  final DirectionsService _directionsService;
   late final StreamSubscription<void> _reconnected;
+  late final StreamSubscription<void> _ordersChanged;
 
   /// Hides the green "عاد الاتصال" banner.
   Timer? _restoredTimer;
@@ -124,14 +124,11 @@ class OrdersCubit extends Cubit<OrdersState> {
   Future<bool> callCustomer(OrderModel order) =>
       _callService.call(PhoneFormatter.saudiDisplay(order.phone));
 
-  /// "متابعة الملاحة": opens the maps app. False when nothing could open it.
-  Future<bool> navigateTo(OrderModel order) => _directionsService
-      .openDirections(latitude: order.latitude, longitude: order.longitude);
-
   @override
   Future<void> close() async {
     _restoredTimer?.cancel();
     await _reconnected.cancel();
+    await _ordersChanged.cancel();
     await super.close();
   }
 }

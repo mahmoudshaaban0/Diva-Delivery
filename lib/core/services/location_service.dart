@@ -21,6 +21,21 @@ class LocationService {
     }
   }
 
+  /// The position while it changes (every [distanceFilter] meters). Errors
+  /// (location off, permission denied) end in silence: the screen just
+  /// keeps the last known position.
+  Stream<({double latitude, double longitude})> watchPosition({
+    int distanceFilter = 15,
+  }) =>
+      Geolocator.getPositionStream(
+            locationSettings: LocationSettings(distanceFilter: distanceFilter),
+          )
+          .handleError((Object _) {})
+          .map(
+            (position) =>
+                (latitude: position.latitude, longitude: position.longitude),
+          );
+
   /// Straight-line distance in meters between two points.
   double distanceInMeters({
     required double fromLatitude,

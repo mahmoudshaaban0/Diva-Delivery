@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:injectable/injectable.dart';
 import 'package:limitless_code_template/core/error/exceptions.dart';
 import 'package:limitless_code_template/core/networking/result.dart';
@@ -12,6 +14,14 @@ class OrdersRepository {
   OrdersRepository(this.ordersDataSource, this.ordersCacheDataSource);
   final OrdersDataSource ordersDataSource;
   final OrdersCacheDataSource ordersCacheDataSource;
+
+  final StreamController<void> _changes = StreamController<void>.broadcast();
+
+  /// Fires after an order changed on the server (e.g. a delivery status),
+  /// so open lists reload.
+  Stream<void> get changes => _changes.stream;
+
+  void notifyChanged() => _changes.add(null);
 
   /// Never throws: returns [Success] with the data or [Error] with the
   /// exception (a [ServerException] subclass).

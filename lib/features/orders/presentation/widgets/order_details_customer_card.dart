@@ -3,6 +3,7 @@ import 'package:limitless_code_template/core/constants/assets.dart';
 import 'package:limitless_code_template/core/design_system/atoms/app_tone_icon.dart';
 import 'package:limitless_code_template/core/design_system/molecules/app_info_card.dart';
 import 'package:limitless_code_template/core/design_system/molecules/app_info_row.dart';
+import 'package:limitless_code_template/core/formatters/address_formatter.dart';
 import 'package:limitless_code_template/core/formatters/ltr_formatter.dart';
 import 'package:limitless_code_template/core/formatters/phone_formatter.dart';
 import 'package:limitless_code_template/core/utility/extensions.dart';
@@ -53,7 +54,9 @@ class OrderDetailsCustomerCard extends StatelessWidget {
         ),
         AppInfoRow(
           label: context.localizations.customerLocation,
-          value: context.localizations.orderAddress(order.district, order.city),
+          value: order.address.isNotEmpty
+              ? AddressFormatter.compact(order.address)
+              : context.localizations.orderAddress(order.district, order.city),
         ),
         AppInfoRow(
           label: context.localizations.customerMap,

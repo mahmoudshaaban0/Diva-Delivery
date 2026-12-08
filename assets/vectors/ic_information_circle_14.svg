@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon / Information Circle" clip-path="url(#clip0_0_260)">
+<path id="Vector" d="M12.8333 7C12.8333 10.2217 10.2217 12.8333 7 12.8333C3.77834 12.8333 1.16667 10.2217 1.16667 7C1.16667 3.77834 3.77834 1.16667 7 1.16667C10.2217 1.16667 12.8333 3.77834 12.8333 7Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path id="Vector_2" d="M7 9.33333V7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path id="Vector_3" d="M7.07292 4.8125H7M7.14583 4.8125C7.14583 4.73196 7.08056 4.66667 7 4.66667C6.91944 4.66667 6.85417 4.73196 6.85417 4.8125C6.85417 4.89304 6.91944 4.95833 7 4.95833C7.08056 4.95833 7.14583 4.89304 7.14583 4.8125Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+</g>
+<defs>
+<clipPath id="clip0_0_260">
+<rect width="14" height="14" fill="white"/>
+</clipPath>
+</defs>
+</svg>

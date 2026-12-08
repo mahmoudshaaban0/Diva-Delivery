@@ -10,8 +10,7 @@ import 'package:limitless_code_template/features/orders/data/models/orders_respo
 ///
 /// - Every call checks the real connection first (offline → toast).
 /// - Set [_hasCurrentOrders] to false to see "أنهيت طلبات اليوم".
-/// - Every order opens the same 5 products (Figma `#ORD-10234`); the
-///   subtotal follows the order's own total.
+/// - Every order opens the same 5 products (Figma `#ORD-10234`).
 class FakeOrdersDataSource implements OrdersDataSource {
   FakeOrdersDataSource(this.networkInfo);
 
@@ -19,7 +18,6 @@ class FakeOrdersDataSource implements OrdersDataSource {
 
   static const _latency = Duration(milliseconds: 700);
   static const _hasCurrentOrders = true;
-  static const _deliveryFee = 15.0;
 
   @override
   Never get apiConsumer =>
@@ -66,7 +64,7 @@ class FakeOrdersDataSource implements OrdersDataSource {
       assignedAt: _today(8, 30),
       itemsCount: 12,
       total: 1280,
-      paymentMethod: PaymentMethod.prepaid,
+      paymentMethod: PaymentMethod.bankTransfer,
       isPaid: true,
     ),
     OrderModel(
@@ -101,7 +99,7 @@ class FakeOrdersDataSource implements OrdersDataSource {
       assignedAt: _today(8, 40),
       itemsCount: 6,
       total: 560,
-      paymentMethod: PaymentMethod.prepaid,
+      paymentMethod: PaymentMethod.bankTransfer,
       isPaid: true,
     ),
     OrderModel(
@@ -191,7 +189,7 @@ class FakeOrdersDataSource implements OrdersDataSource {
       closedAt: _daysAgo(2, 11, 5),
       itemsCount: 4,
       total: 310,
-      paymentMethod: PaymentMethod.prepaid,
+      paymentMethod: PaymentMethod.bankTransfer,
       isPaid: true,
     ),
   ];
@@ -256,8 +254,6 @@ class FakeOrdersDataSource implements OrdersDataSource {
     return OrderDetailsModel(
       order: order,
       products: _products,
-      subtotal: order.total - _deliveryFee,
-      deliveryFee: _deliveryFee,
       nationalAddress: 'RRRD2929',
     );
   }

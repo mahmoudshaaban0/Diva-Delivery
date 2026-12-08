@@ -76,6 +76,15 @@ class Assets {
   static const String vectorsIcArrowRight22 =
       "assets/vectors/ic_arrow_right_22.svg";
 
+  /// Assets for vectorsIcBank22
+  /// assets/vectors/ic_bank_22.svg
+  static const String vectorsIcBank22 = "assets/vectors/ic_bank_22.svg";
+
+  /// Assets for vectorsIcBubbleChat22
+  /// assets/vectors/ic_bubble_chat_22.svg
+  static const String vectorsIcBubbleChat22 =
+      "assets/vectors/ic_bubble_chat_22.svg";
+
   /// Assets for vectorsIcCalendar16
   /// assets/vectors/ic_calendar_16.svg
   static const String vectorsIcCalendar16 = "assets/vectors/ic_calendar_16.svg";
@@ -92,9 +101,17 @@ class Assets {
   /// assets/vectors/ic_camera_15.svg
   static const String vectorsIcCamera15 = "assets/vectors/ic_camera_15.svg";
 
+  /// Assets for vectorsIcCamera18
+  /// assets/vectors/ic_camera_18.svg
+  static const String vectorsIcCamera18 = "assets/vectors/ic_camera_18.svg";
+
   /// Assets for vectorsIcCamera20
   /// assets/vectors/ic_camera_20.svg
   static const String vectorsIcCamera20 = "assets/vectors/ic_camera_20.svg";
+
+  /// Assets for vectorsIcCamera22
+  /// assets/vectors/ic_camera_22.svg
+  static const String vectorsIcCamera22 = "assets/vectors/ic_camera_22.svg";
 
   /// Assets for vectorsIcCamera36
   /// assets/vectors/ic_camera_36.svg
@@ -162,6 +179,11 @@ class Assets {
   /// assets/vectors/ic_image_20.svg
   static const String vectorsIcImage20 = "assets/vectors/ic_image_20.svg";
 
+  /// Assets for vectorsIcInformationCircle14
+  /// assets/vectors/ic_information_circle_14.svg
+  static const String vectorsIcInformationCircle14 =
+      "assets/vectors/ic_information_circle_14.svg";
+
   /// Assets for vectorsIcInformationCircle16
   /// assets/vectors/ic_information_circle_16.svg
   static const String vectorsIcInformationCircle16 =
@@ -197,6 +219,10 @@ class Assets {
   /// Assets for vectorsIcLocation20
   /// assets/vectors/ic_location_20.svg
   static const String vectorsIcLocation20 = "assets/vectors/ic_location_20.svg";
+
+  /// Assets for vectorsIcLocation22
+  /// assets/vectors/ic_location_22.svg
+  static const String vectorsIcLocation22 = "assets/vectors/ic_location_22.svg";
 
   /// Assets for vectorsIcLocation26
   /// assets/vectors/ic_location_26.svg
@@ -240,6 +266,10 @@ class Assets {
   /// Assets for vectorsIcMail28
   /// assets/vectors/ic_mail_28.svg
   static const String vectorsIcMail28 = "assets/vectors/ic_mail_28.svg";
+
+  /// Assets for vectorsIcMoney22
+  /// assets/vectors/ic_money_22.svg
+  static const String vectorsIcMoney22 = "assets/vectors/ic_money_22.svg";
 
   /// Assets for vectorsIcMoon20
   /// assets/vectors/ic_moon_20.svg
@@ -299,6 +329,10 @@ class Assets {
   static const String vectorsIcPackageSolid24 =
       "assets/vectors/ic_package_solid_24.svg";
 
+  /// Assets for vectorsIcRefresh14
+  /// assets/vectors/ic_refresh_14.svg
+  static const String vectorsIcRefresh14 = "assets/vectors/ic_refresh_14.svg";
+
   /// Assets for vectorsIcRiyal
   /// assets/vectors/ic_riyal.svg
   static const String vectorsIcRiyal = "assets/vectors/ic_riyal.svg";
@@ -338,6 +372,10 @@ class Assets {
   /// assets/vectors/ic_sorting_22.svg
   static const String vectorsIcSorting22 = "assets/vectors/ic_sorting_22.svg";
 
+  /// Assets for vectorsIcTick14
+  /// assets/vectors/ic_tick_14.svg
+  static const String vectorsIcTick14 = "assets/vectors/ic_tick_14.svg";
+
   /// Assets for vectorsIcTick16
   /// assets/vectors/ic_tick_16.svg
   static const String vectorsIcTick16 = "assets/vectors/ic_tick_16.svg";
@@ -345,6 +383,10 @@ class Assets {
   /// Assets for vectorsIcTick20
   /// assets/vectors/ic_tick_20.svg
   static const String vectorsIcTick20 = "assets/vectors/ic_tick_20.svg";
+
+  /// Assets for vectorsIcTick22
+  /// assets/vectors/ic_tick_22.svg
+  static const String vectorsIcTick22 = "assets/vectors/ic_tick_22.svg";
 
   /// Assets for vectorsIcTick26
   /// assets/vectors/ic_tick_26.svg
@@ -376,6 +418,10 @@ class Assets {
   /// assets/vectors/ic_wallet_16.svg
   static const String vectorsIcWallet16 = "assets/vectors/ic_wallet_16.svg";
 
+  /// Assets for vectorsIcWallet18
+  /// assets/vectors/ic_wallet_18.svg
+  static const String vectorsIcWallet18 = "assets/vectors/ic_wallet_18.svg";
+
   /// Assets for vectorsIcWallet20
   /// assets/vectors/ic_wallet_20.svg
   static const String vectorsIcWallet20 = "assets/vectors/ic_wallet_20.svg";
@@ -396,4 +442,12 @@ class Assets {
   /// Assets for vectorsIcWifiOff26
   /// assets/vectors/ic_wifi_off_26.svg
   static const String vectorsIcWifiOff26 = "assets/vectors/ic_wifi_off_26.svg";
+
+  /// Assets for vectorsMapYou
+  /// assets/vectors/map_you.svg
+  static const String vectorsMapYou = "assets/vectors/map_you.svg";
+
+  /// Assets for vectorsMapYouHalo
+  /// assets/vectors/map_you_halo.svg
+  static const String vectorsMapYouHalo = "assets/vectors/map_you_halo.svg";
 }

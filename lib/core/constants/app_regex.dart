@@ -15,4 +15,10 @@ abstract final class AppRegex {
 
   /// Any character that isn't an ASCII digit (strips spaces, `+`, dashes).
   static final nonDigits = RegExp(r'\D');
+
+  /// A money amount while it's typed: up to 6 digits and 2 decimals.
+  static final amountInput = RegExp(r'^\d{0,6}(\.\d{0,2})?$');
+
+  /// The comma between address parts, Latin or Arabic (`,` / `،`).
+  static final addressSeparator = RegExp('[,،]');
 }

@@ -15,13 +15,11 @@ class OrderDetailsPaymentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final toCollect = order.needsCollection;
-
     return AppInfoCard(
       title: context.localizations.orderPayment,
       icon: AppToneIcon(
         iconAsset: Assets.vectorsIcWallet16,
-        tone: toCollect ? AppTone.yellow : AppTone.green,
+        tone: order.isPaid ? AppTone.green : AppTone.yellow,
       ),
       rows: [
         AppInfoRow(
@@ -29,19 +27,20 @@ class OrderDetailsPaymentCard extends StatelessWidget {
           value: switch (order.paymentMethod) {
             PaymentMethod.cashOnDelivery =>
               context.localizations.paymentCashOnDelivery,
-            PaymentMethod.prepaid => context.localizations.paymentOnline,
+            PaymentMethod.bankTransfer =>
+              context.localizations.paymentBankTransfer,
           },
         ),
         AppInfoRow(
           label: context.localizations.paymentStatus,
-          value: toCollect
+          value: !order.isPaid
               ? context.localizations.paymentUnpaid
-              : order.paymentMethod == PaymentMethod.prepaid
+              : order.paymentMethod == PaymentMethod.bankTransfer
               ? context.localizations.paymentPaid
               : context.localizations.paymentCollectedCash,
-          valueColor: toCollect
-              ? context.colors.systemYellowText
-              : context.colors.systemGreenText,
+          valueColor: order.isPaid
+              ? context.colors.systemGreenText
+              : context.colors.systemYellowText,
         ),
       ],
     );

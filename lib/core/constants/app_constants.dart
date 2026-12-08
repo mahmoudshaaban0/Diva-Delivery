@@ -3,7 +3,7 @@ class AppConstants {
   static const String appName = 'Diva Courier';
 
   /// Shown on the splash footer.
-  static const String appVersion = '1.0';
+  static const String appVersion = '1.0.0';
   static const String contentType = 'Content-Type';
   static const String applicationJson = 'application/json';
   static const String accept = 'Accept';

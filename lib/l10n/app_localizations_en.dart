@@ -793,7 +793,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paymentCashOnDelivery => 'Cash on delivery';
 
   @override
-  String get paymentOnline => 'Online payment';
+  String get paymentBankTransfer => 'Bank transfer';
 
   @override
   String get paymentPaid => 'Paid';
@@ -903,6 +903,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String productQuantity(int quantity) {
+    return 'Qty $quantity';
+  }
+
+  @override
   String productMeta(String category, int quantity) {
     return '$category · Qty $quantity';
   }
@@ -926,14 +931,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentStatus => 'Payment status';
-
-  @override
-  String orderSubtotal(String items) {
-    return 'Subtotal ($items)';
-  }
-
-  @override
-  String get deliveryFee => 'Delivery fee';
 
   @override
   String get totalToCollect => 'Total to collect';
@@ -1031,5 +1028,320 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String minutesAgo(int count) {
     return '$count min ago';
+  }
+
+  @override
+  String get deliveryKickerReady => 'Ready for delivery';
+
+  @override
+  String get deliveryTitleReady => 'Head to the customer';
+
+  @override
+  String get deliveryKickerOnTheWay => 'On the way to the customer';
+
+  @override
+  String get deliveryTitleOnTheWay => 'Keep navigating to the customer';
+
+  @override
+  String get deliveryKickerArrived => 'You\'re at the customer';
+
+  @override
+  String deliveryKickerArrivedAt(String time) {
+    return 'You\'re at the customer · $time';
+  }
+
+  @override
+  String get deliveryTitleArrived => 'Hand over the order';
+
+  @override
+  String distanceMeters(String distance) {
+    return '$distance m';
+  }
+
+  @override
+  String get deliveryStartNavigation => 'Start navigation';
+
+  @override
+  String get deliveryStartHint =>
+      'The order changes to “On the way” when you start';
+
+  @override
+  String get deliverySwipeToArrive => 'Swipe to confirm arrival';
+
+  @override
+  String get deliveryContinueNavigation => 'Continue navigation';
+
+  @override
+  String get deliveryDelivered => 'Delivered';
+
+  @override
+  String get deliveryFailed => 'Couldn\'t deliver';
+
+  @override
+  String get deliveryToCollect => 'To collect';
+
+  @override
+  String get deliveryNothingToCollect => 'Nothing to collect';
+
+  @override
+  String get deliveryFailedTitle => 'Why couldn\'t you deliver?';
+
+  @override
+  String get deliveryFailedText =>
+      'Pick the reason so the operations team knows.';
+
+  @override
+  String get deliveryReasonNoAnswer => 'The customer didn\'t answer';
+
+  @override
+  String get deliveryReasonRejected => 'The customer refused the order';
+
+  @override
+  String get deliveryFailedAction => 'Confirm';
+
+  @override
+  String get deliveryDoneToast => 'Order delivered';
+
+  @override
+  String get deliveryFailedToast => 'Failed delivery recorded';
+
+  @override
+  String get deliveryUpdateFailed => 'Couldn\'t update the order, try again';
+
+  @override
+  String get deliveryLoadError => 'Couldn\'t load the order';
+
+  @override
+  String get messageCustomer => 'Message the customer';
+
+  @override
+  String get whatsappFailed => 'Couldn\'t open WhatsApp';
+
+  @override
+  String get recenterMap => 'My location';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get handoverContinue => 'Continue';
+
+  @override
+  String get handoverStepCollect => 'Collection';
+
+  @override
+  String get handoverStepProof => 'Proof';
+
+  @override
+  String get handoverStepConfirm => 'Confirm';
+
+  @override
+  String get handoverCollectTitle => 'Collect payment';
+
+  @override
+  String get handoverCollectSubtitle => 'Unpaid · cash on delivery';
+
+  @override
+  String get handoverDueCollect => 'Amount to collect';
+
+  @override
+  String get handoverDueTransfer => 'Amount to transfer';
+
+  @override
+  String handoverDueMeta(String code, String name) {
+    return '$code · $name';
+  }
+
+  @override
+  String get handoverHowPaid => 'How did you receive the payment?';
+
+  @override
+  String get handoverCash => 'Cash';
+
+  @override
+  String get handoverCashHint => 'I received cash from the customer';
+
+  @override
+  String get handoverBankHint =>
+      'The customer transferred to the company account';
+
+  @override
+  String get handoverCashTitle => 'Cash collection';
+
+  @override
+  String get handoverCashSubtitle => 'Enter the amount you actually received';
+
+  @override
+  String get handoverReceivedAmount => 'Amount received';
+
+  @override
+  String get handoverAmountMatch => 'Matches the amount due';
+
+  @override
+  String handoverAmountShort(String amount) {
+    return '$amount less than due';
+  }
+
+  @override
+  String handoverAmountOver(String amount) {
+    return '$amount more than due · return the change';
+  }
+
+  @override
+  String get handoverDifferenceNotice =>
+      'The difference will show in your day summary when you hand the cash to the warehouse';
+
+  @override
+  String get handoverNoteLabel => 'Note (optional)';
+
+  @override
+  String get handoverNoteHint => 'Write the reason for the difference, if any…';
+
+  @override
+  String handoverNoteCounter(String count, String max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get handoverContinueDifferent => 'Continue with a different amount';
+
+  @override
+  String get handoverBankTitle => 'Bank transfer';
+
+  @override
+  String get handoverBankSubtitle =>
+      'Photograph the transfer receipt on the customer\'s phone';
+
+  @override
+  String get handoverReceiptPhoto => 'Transfer receipt photo';
+
+  @override
+  String get handoverProofTitle => 'Proof of delivery';
+
+  @override
+  String get handoverProofSubtitleIndividual =>
+      'Individual customer · 2 photos required';
+
+  @override
+  String get handoverProofSubtitleBusiness =>
+      'Business customer · 2 photos required';
+
+  @override
+  String get handoverProofTipIndividual =>
+      'Photograph the order at handover, then the front of the house with its number clearly visible';
+
+  @override
+  String get handoverProofTipBusiness =>
+      'Photograph the storefront with its name visible, then the invoice signed by the receiver';
+
+  @override
+  String get handoverPhotoOrder => 'Order photo';
+
+  @override
+  String get handoverPhotoHouse => 'House photo';
+
+  @override
+  String get handoverPhotoStorefront => 'Storefront';
+
+  @override
+  String get handoverPhotoInvoice => 'Signed invoice';
+
+  @override
+  String get handoverTapToCapture => 'Tap to take a photo';
+
+  @override
+  String get handoverPhotoRequired => 'Required';
+
+  @override
+  String get handoverRetake => 'Retake';
+
+  @override
+  String handoverUploading(String percent) {
+    return 'Uploading $percent%';
+  }
+
+  @override
+  String get handoverDontClose => 'Don\'t close the app';
+
+  @override
+  String get handoverUploadFailed => 'Upload failed';
+
+  @override
+  String get handoverUploadLater =>
+      'You can continue, we\'ll upload the photos once you\'re back online';
+
+  @override
+  String get handoverConfirmTitle => 'Confirm delivery';
+
+  @override
+  String get handoverConfirmSubtitle =>
+      'Review the details before closing the order';
+
+  @override
+  String get handoverSummary => 'Delivery summary';
+
+  @override
+  String get handoverCustomer => 'Customer';
+
+  @override
+  String get handoverCollected => 'Amount collected';
+
+  @override
+  String get handoverPrepaid => 'Paid in advance';
+
+  @override
+  String get handoverProofs => 'Delivery proofs';
+
+  @override
+  String get handoverEdit => 'Edit';
+
+  @override
+  String get handoverNoEditAfter => 'You can\'t make changes after confirming';
+
+  @override
+  String get handoverSwipeToConfirm => 'Swipe to confirm delivery';
+
+  @override
+  String get handoverSubmitFailed =>
+      'Couldn\'t confirm the delivery, try again';
+
+  @override
+  String get handoverDoneTitle => 'Order delivered';
+
+  @override
+  String handoverDoneCollected(String code) {
+    return '$code · Collected';
+  }
+
+  @override
+  String handoverDonePrepaid(String code) {
+    return '$code · Paid in advance';
+  }
+
+  @override
+  String get handoverNextOrder => 'Your next order';
+
+  @override
+  String get handoverBackHome => 'Back to home';
+
+  @override
+  String get handoverCameraTitle => 'We need camera access';
+
+  @override
+  String get handoverCameraText =>
+      'Proof of delivery needs a photo taken on the spot. Turn on the camera in your phone\'s settings, then come back to continue.';
+
+  @override
+  String get handoverNotNow => 'Not now';
+
+  @override
+  String handoverPhotosRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos left',
+      one: '1 photo left',
+    );
+    return '$_temp0';
   }
 }

@@ -70,12 +70,14 @@ class DioConsumer implements ApiConsumer {
     String path, {
     Map<String, dynamic>? body,
     Map<String, dynamic>? queryParameters,
+    void Function(int sent, int total)? onSendProgress,
   }) async {
     try {
       final response = await client.post<dynamic>(
         path,
         queryParameters: queryParameters,
         data: body,
+        onSendProgress: onSendProgress,
       );
       return _handleResponseAsJson(response);
     } on DioException catch (error) {

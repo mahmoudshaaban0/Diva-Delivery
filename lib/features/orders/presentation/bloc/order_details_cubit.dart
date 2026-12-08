@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:limitless_code_template/core/cubit/base_state.dart';
 import 'package:limitless_code_template/core/error/exceptions.dart';
+import 'package:limitless_code_template/core/formatters/address_formatter.dart';
 import 'package:limitless_code_template/core/formatters/phone_formatter.dart';
 import 'package:limitless_code_template/core/networking/result.dart';
 import 'package:limitless_code_template/core/services/call_service.dart';
@@ -46,6 +47,11 @@ class OrderDetailsCubit extends Cubit<OrderDetailsState> {
       _callService.call(PhoneFormatter.saudiDisplay(order.phone));
 
   /// "الذهاب للعميل" / "فتح الخريطة". False when nothing could open it.
-  Future<bool> navigateTo(OrderModel order) => _directionsService
-      .openDirections(latitude: order.latitude, longitude: order.longitude);
+  /// Without coordinates from the server, searches the address instead.
+  Future<bool> navigateTo(OrderModel order) => order.hasLocation
+      ? _directionsService.openDirections(
+          latitude: order.latitude,
+          longitude: order.longitude,
+        )
+      : _directionsService.searchPlace(AddressFormatter.compact(order.address));
 }
