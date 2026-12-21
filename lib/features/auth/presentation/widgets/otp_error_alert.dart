@@ -1,7 +1,7 @@
+import 'package:diva_driver/core/design_system/molecules/app_inline_alert.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/auth/presentation/bloc/otp_state.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/molecules/app_inline_alert.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/auth/presentation/bloc/otp_state.dart';
 
 /// Error banner for a failed verify/resend. A rejected code shows the
 /// "attempts left" message when the server reports a count.

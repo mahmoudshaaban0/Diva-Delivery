@@ -1,13 +1,13 @@
 import 'dart:async';
 
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/result.dart';
+import 'package:diva_driver/features/notifications/data/models/notification_model.dart';
+import 'package:diva_driver/features/notifications/data/repositories/notifications_repository.dart';
+import 'package:diva_driver/features/notifications/presentation/bloc/notifications_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/result.dart';
-import 'package:limitless_code_template/features/notifications/data/models/notification_model.dart';
-import 'package:limitless_code_template/features/notifications/data/repositories/notifications_repository.dart';
-import 'package:limitless_code_template/features/notifications/presentation/bloc/notifications_state.dart';
 
 /// One instance for the whole signed-in app (provided by `MainShell`): the
 /// home bell's dot, the "الإشعارات" screen and the in-app banner all read

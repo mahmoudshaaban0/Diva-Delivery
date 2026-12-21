@@ -28,11 +28,15 @@ abstract class ApiConsumer {
     Map<String, String>? headers,
   });
 
+  /// Sends [body] as `multipart/form-data`, with the file at [filePath]
+  /// under the form field [fileField].
   Future<dynamic> multipart(
     String path, {
     Map<String, dynamic>? body,
-    String? imgPath,
+    String? filePath,
+    String fileField = 'file',
     Map<String, String>? headers,
+    void Function(int sent, int total)? onSendProgress,
   });
 
   Future<dynamic> patch(

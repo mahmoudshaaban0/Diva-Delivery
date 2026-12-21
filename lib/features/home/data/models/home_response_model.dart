@@ -1,5 +1,5 @@
-import 'package:limitless_code_template/features/home/data/models/announcement_model.dart';
-import 'package:limitless_code_template/features/home/data/models/warehouse_model.dart';
+import 'package:diva_driver/features/home/data/models/announcement_model.dart';
+import 'package:diva_driver/features/home/data/models/warehouse_model.dart';
 
 /// Courier home summary: the JSON-RPC `result` of `POST /api/courier/home`.
 /// ```json

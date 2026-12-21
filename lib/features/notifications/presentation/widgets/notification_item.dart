@@ -1,13 +1,13 @@
+import 'package:diva_driver/core/design_system/atoms/app_dot.dart';
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/design_system/tokens/app_radius.dart';
+import 'package:diva_driver/core/formatters/date_formatter.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/notifications/data/models/notification_model.dart';
+import 'package:diva_driver/features/notifications/presentation/widgets/notification_icon_box.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_dot.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_radius.dart';
-import 'package:limitless_code_template/core/formatters/date_formatter.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/notifications/data/models/notification_model.dart';
-import 'package:limitless_code_template/features/notifications/presentation/widgets/notification_icon_box.dart';
 
 /// A notification row (Figma `Courier/Notification Item`): icon box, title,
 /// text, the time and, while unread, a dot in the item's tone.

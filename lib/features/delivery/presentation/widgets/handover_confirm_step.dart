@@ -1,9 +1,9 @@
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/features/delivery/presentation/bloc/handover_state.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/handover_proof_thumbs.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/handover_summary_card.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/features/delivery/presentation/bloc/handover_state.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/handover_proof_thumbs.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/handover_summary_card.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
 
 /// Figma Flow 05 "تأكيد التسليم" (without the location check): the
 /// summary and the photos, before the swipe in the footer.

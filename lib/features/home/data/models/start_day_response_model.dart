@@ -1,7 +1,9 @@
 /// Result of a successful "start day".
 ///
-/// Assumed payload:
-/// `{"started_at": "2026-11-15T05:42:00Z", "orders_count": 18}`.
+/// Payload (`result` of `/api/courier/start-day`):
+/// `{"success": true, "moved": 2}`, where `moved` is the number of orders
+/// handed to the courier. The server sends no start time, so it falls back
+/// to now (the home reload right after brings `day_started_at`).
 class StartDayResponseModel {
   const StartDayResponseModel({
     required this.startedAt,
@@ -12,7 +14,7 @@ class StartDayResponseModel {
     : startedAt =
           DateTime.tryParse(json['started_at'] as String? ?? '')?.toLocal() ??
           DateTime.now(),
-      ordersCount = (json['orders_count'] as num?)?.toInt() ?? 0;
+      ordersCount = (json['moved'] as num?)?.toInt() ?? 0;
 
   final DateTime startedAt;
 
@@ -21,6 +23,6 @@ class StartDayResponseModel {
 
   Map<String, dynamic> toJson() => {
     'started_at': startedAt.toUtc().toIso8601String(),
-    'orders_count': ordersCount,
+    'moved': ordersCount,
   };
 }

@@ -1,5 +1,5 @@
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_details_model.dart';
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/features/orders/data/models/order_details_model.dart';
 
 class OrderDetailsState extends BaseState<OrderDetailsState> {
   const OrderDetailsState({

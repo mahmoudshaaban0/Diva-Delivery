@@ -1,16 +1,16 @@
 import 'dart:async';
 
+import 'package:diva_driver/core/constants/app_constants.dart';
+import 'package:diva_driver/core/design_system/atoms/app_logo.dart';
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/design_system/tokens/app_spacing.dart';
+import 'package:diva_driver/core/routing/app_routes.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/splash/presentation/widgets/splash_loading_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:limitless_code_template/core/constants/app_constants.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_logo.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_spacing.dart';
-import 'package:limitless_code_template/core/routing/app_routes.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/splash/presentation/widgets/splash_loading_bar.dart';
 
 /// Figma: Flow 01 · "شاشة البداية" (node 34135:369).
 class SplashScreen extends StatefulWidget {

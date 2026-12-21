@@ -1,15 +1,15 @@
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/constants/env.dart';
+import 'package:diva_driver/core/design_system/atoms/app_circle_icon_button.dart';
+import 'package:diva_driver/core/design_system/atoms/app_svg_icon.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/delivery/presentation/bloc/delivery_state.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/delivery_courier_marker.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/delivery_customer_pin.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/constants/env.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_circle_icon_button.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_svg_icon.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/delivery/presentation/bloc/delivery_state.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/delivery_courier_marker.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/delivery_customer_pin.dart';
 
 /// Figma `Courier/Map`: the courier and the customer only, no route (the
 /// route is in Google / Apple Maps), with "Back" and "Recenter" on top.

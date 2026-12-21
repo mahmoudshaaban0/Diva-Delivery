@@ -41,7 +41,7 @@ void run(HookContext context) {
   // ---- AppRouter ------------------------------------------------------
   var router = routerFile.readAsStringSync();
   final importLine =
-      "import 'package:limitless_code_template/features/$feature/presentation/screens/${snake}_screen.dart';";
+      "import 'package:diva_driver/features/$feature/presentation/screens/${snake}_screen.dart';";
   final closing = RegExp(r'\n    \],\n  \);');
   if (!closing.hasMatch(router)) {
     logger.warn('Could not find routes list in AppRouter - add GoRoute manually.');

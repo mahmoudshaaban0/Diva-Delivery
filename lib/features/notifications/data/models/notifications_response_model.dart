@@ -1,4 +1,4 @@
-import 'package:limitless_code_template/features/notifications/data/models/notification_model.dart';
+import 'package:diva_driver/features/notifications/data/models/notification_model.dart';
 
 /// The notifications list, newest first.
 ///

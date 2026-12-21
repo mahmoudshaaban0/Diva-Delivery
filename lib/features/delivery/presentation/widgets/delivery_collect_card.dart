@@ -1,13 +1,13 @@
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/design_system/atoms/app_price.dart';
+import 'package:diva_driver/core/design_system/atoms/app_svg_icon.dart';
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/design_system/tokens/app_radius.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_price.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_svg_icon.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_radius.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
 
 /// Figma Flow 04 "Collect": the amount and how it's paid. Yellow "المطلوب
 /// تحصيله" while cash is due; green "لا يوجد تحصيل" for a bank transfer or

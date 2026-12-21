@@ -1,63 +1,38 @@
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
 
-/// The "Diva COURIER" wordmark (Figma `Brand/Logo`, temporary brand).
+/// The "Diva Driver" logo (`assets/rasters/brand_logo.png`, rendered from the
+/// brand's vector PDF).
 ///
-/// Everything is derived from [size], the font size of "Diva", using the
-/// Figma proportions so the logo can be drawn at any scale.
+/// The artwork is a single-color mask, tinted with [color] so it works on
+/// both the dark splash and light screens. [size] is the logo's width; the
+/// height follows the artwork's aspect ratio.
 class AppLogo extends StatelessWidget {
   const AppLogo({required this.size, required this.color, super.key});
 
-  /// Splash hero size (Figma: 98.964).
-  const AppLogo.hero({required this.color, super.key}) : size = 98.964;
+  /// Splash hero size. Matches the native splash logo (~200 logical px) so
+  /// the handoff from the native splash doesn't jump.
+  const AppLogo.hero({required this.color, super.key}) : size = 200;
 
-  /// Header size used on the login screen (Figma: 33.12).
-  const AppLogo.small({required this.color, super.key}) : size = 33.12;
+  /// Header size used on the login screen.
+  const AppLogo.small({required this.color, super.key}) : size = 96;
 
   final double size;
   final Color color;
 
-  static const _fontFamily = 'PlayfairDisplay';
+  /// Width / height of the cropped artwork.
+  static const _aspectRatio = 2.1955;
 
   @override
   Widget build(BuildContext context) {
-    final diva = size.r;
-    final courier = diva * 0.1522;
-
-    // The wordmark is Latin brand art: keep its layout LTR in Arabic too.
-    return Directionality(
-      textDirection: TextDirection.ltr,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Diva',
-            textScaler: TextScaler.noScaling,
-            style: TextStyle(
-              fontFamily: _fontFamily,
-              fontVariations: const [FontVariation.weight(400)],
-              fontSize: diva,
-              height: 1,
-              letterSpacing: -0.02 * diva,
-              color: color,
-            ),
-          ),
-          SizedBox(height: diva * 0.0652),
-          Text(
-            'COURIER',
-            textScaler: TextScaler.noScaling,
-            style: TextStyle(
-              fontFamily: _fontFamily,
-              fontVariations: const [FontVariation.weight(500)],
-              fontSize: courier,
-              height: 1,
-              letterSpacing: 0.48 * courier,
-              color: color,
-            ),
-          ),
-        ],
-      ),
+    final width = size.r;
+    return Image.asset(
+      Assets.rastersBrandLogo,
+      width: width,
+      height: width / _aspectRatio,
+      color: color,
+      excludeFromSemantics: true,
     );
   }
 }

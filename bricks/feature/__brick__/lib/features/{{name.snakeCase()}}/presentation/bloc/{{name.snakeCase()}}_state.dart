@@ -1,5 +1,5 @@
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/features/{{name.snakeCase()}}/data/models/{{name.snakeCase()}}_response_model.dart';
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/features/{{name.snakeCase()}}/data/models/{{name.snakeCase()}}_response_model.dart';
 
 class {{name.pascalCase()}}State extends BaseState<{{name.pascalCase()}}State> {
   const {{name.pascalCase()}}State({

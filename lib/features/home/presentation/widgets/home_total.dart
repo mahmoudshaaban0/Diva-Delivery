@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_svg_icon.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/home/presentation/widgets/home_totals_card.dart'
+import 'package:diva_driver/core/design_system/atoms/app_svg_icon.dart';
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/home/presentation/widgets/home_totals_card.dart'
     show HomeTotalsCard;
+import 'package:flutter/material.dart';
 
 /// One labeled value in [HomeTotalsCard].
 class HomeTotal extends StatelessWidget {

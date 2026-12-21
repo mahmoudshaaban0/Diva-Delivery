@@ -1,26 +1,26 @@
 import 'dart:async';
 
+import 'package:diva_driver/core/config/di/injectable.dart';
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/design_system/atoms/app_filled_button.dart';
+import 'package:diva_driver/core/design_system/atoms/app_icon_badge.dart';
+import 'package:diva_driver/core/design_system/molecules/app_info_note.dart';
+import 'package:diva_driver/core/design_system/molecules/app_step_indicator.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/design_system/tokens/app_radius.dart';
+import 'package:diva_driver/core/design_system/tokens/app_spacing.dart';
+import 'package:diva_driver/core/routing/app_routes.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/permissions/presentation/bloc/location_permission_cubit.dart';
+import 'package:diva_driver/features/permissions/presentation/bloc/location_permission_state.dart';
+import 'package:diva_driver/features/permissions/presentation/widgets/location_benefits_card.dart';
+import 'package:diva_driver/features/permissions/presentation/widgets/location_denied_steps_card.dart';
+import 'package:diva_driver/features/permissions/presentation/widgets/permission_footer.dart';
+import 'package:diva_driver/features/permissions/presentation/widgets/permission_heading.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:limitless_code_template/core/config/di/injectable.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_filled_button.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_icon_badge.dart';
-import 'package:limitless_code_template/core/design_system/molecules/app_info_note.dart';
-import 'package:limitless_code_template/core/design_system/molecules/app_step_indicator.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_radius.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_spacing.dart';
-import 'package:limitless_code_template/core/routing/app_routes.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/permissions/presentation/bloc/location_permission_cubit.dart';
-import 'package:limitless_code_template/features/permissions/presentation/bloc/location_permission_state.dart';
-import 'package:limitless_code_template/features/permissions/presentation/widgets/location_benefits_card.dart';
-import 'package:limitless_code_template/features/permissions/presentation/widgets/location_denied_steps_card.dart';
-import 'package:limitless_code_template/features/permissions/presentation/widgets/permission_footer.dart';
-import 'package:limitless_code_template/features/permissions/presentation/widgets/permission_heading.dart';
 
 /// Figma: Flow 01 · "إذن الموقع" (34135:946) and "إذن الموقع · مرفوض"
 /// (34144:1149). One screen: the request switches to the denied state when

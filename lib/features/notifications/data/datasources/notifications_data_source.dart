@@ -1,8 +1,8 @@
-import 'package:limitless_code_template/core/constants/env.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/api_consumer.dart';
-import 'package:limitless_code_template/features/notifications/data/models/notification_model.dart';
-import 'package:limitless_code_template/features/notifications/data/models/notifications_response_model.dart';
+import 'package:diva_driver/core/constants/env.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/api_consumer.dart';
+import 'package:diva_driver/features/notifications/data/models/notification_model.dart';
+import 'package:diva_driver/features/notifications/data/models/notifications_response_model.dart';
 
 /// Courier notifications API. Endpoints come from `env/<flavor>.json`.
 ///

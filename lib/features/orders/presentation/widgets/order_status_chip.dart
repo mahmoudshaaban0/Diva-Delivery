@@ -1,8 +1,8 @@
+import 'package:diva_driver/core/design_system/atoms/app_tone_icon.dart';
+import 'package:diva_driver/core/design_system/molecules/app_status_chip.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_tone_icon.dart';
-import 'package:limitless_code_template/core/design_system/molecules/app_status_chip.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
 
 /// `AppStatusChip` for an [OrderStatus]: neutral "مع الكابتن", blue "في
 /// الطريق" / "تم الوصول", green "تم التسليم", yellow "لم يتم الرد", red

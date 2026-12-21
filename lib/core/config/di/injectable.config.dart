@@ -87,6 +87,8 @@ import '../../services/permission_service.dart' as _i496;
 import '../../services/whatsapp_service.dart' as _i668;
 import '../../storage/auth_token_storage.dart' as _i106;
 import '../../storage/key_value_storage.dart' as _i291;
+import '../../uploads/upload_data_source.dart' as _i910;
+import '../../uploads/upload_module.dart' as _i77;
 import 'register_module.dart' as _i292;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -98,12 +100,13 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final coreInjectableModule = _$CoreInjectableModule();
     final authModule = _$AuthModule();
-    final deliveryModule = _$DeliveryModule();
     final homeModule = _$HomeModule();
     final notificationsModule = _$NotificationsModule();
     final ordersModule = _$OrdersModule();
-    final profileModule = _$ProfileModule();
+    final uploadModule = _$UploadModule();
     final deliModule = _$DeliModule();
+    final deliveryModule = _$DeliveryModule();
+    final profileModule = _$ProfileModule();
     gh.factory<String>(() => coreInjectableModule.envBaseUrl);
     await gh.factoryAsync<_i460.SharedPreferences>(
       () => coreInjectableModule.prefs(),
@@ -171,12 +174,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i421.NetworkInfo>(),
       ),
     );
-    gh.lazySingleton<_i902.DeliveryDataSource>(
-      () => deliveryModule.deliveryDataSource(
-        gh<_i685.ApiConsumer>(),
-        gh<_i421.NetworkInfo>(),
-      ),
-    );
     gh.lazySingleton<_i607.HomeDataSource>(
       () => homeModule.homeDataSource(
         gh<_i685.ApiConsumer>(),
@@ -195,20 +192,31 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i421.NetworkInfo>(),
       ),
     );
-    gh.lazySingleton<_i431.ProfileDataSource>(
-      () => profileModule.profileDataSource(
-        gh<_i685.ApiConsumer>(),
-        gh<_i421.NetworkInfo>(),
-      ),
-    );
     gh.lazySingleton<_i670.OrdersRepository>(
       () => _i670.OrdersRepository(
         gh<_i58.OrdersDataSource>(),
         gh<_i298.OrdersCacheDataSource>(),
       ),
     );
+    gh.lazySingleton<_i910.UploadDataSource>(
+      () => uploadModule.uploadDataSource(gh<_i685.ApiConsumer>()),
+    );
     gh.lazySingleton<_i893.DeliDataSource>(
       () => deliModule.deliDataSource(gh<_i685.ApiConsumer>()),
+    );
+    gh.lazySingleton<_i902.DeliveryDataSource>(
+      () => deliveryModule.deliveryDataSource(
+        gh<_i685.ApiConsumer>(),
+        gh<_i910.UploadDataSource>(),
+        gh<_i421.NetworkInfo>(),
+      ),
+    );
+    gh.lazySingleton<_i431.ProfileDataSource>(
+      () => profileModule.profileDataSource(
+        gh<_i685.ApiConsumer>(),
+        gh<_i910.UploadDataSource>(),
+        gh<_i421.NetworkInfo>(),
+      ),
     );
     gh.factory<_i410.OrderDetailsCubit>(
       () => _i410.OrderDetailsCubit(
@@ -240,16 +248,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i618.LoginCubit>(
       () => _i618.LoginCubit(gh<_i960.AuthRepository>()),
-    );
-    gh.factory<_i627.HandoverCubit>(
-      () => _i627.HandoverCubit(
-        gh<_i774.DeliveryRepository>(),
-        gh<_i670.OrdersRepository>(),
-        gh<_i496.PermissionService>(),
-        gh<_i928.ImagePickerService>(),
-        gh<_i421.NetworkInfo>(),
-        gh<_i277.CallService>(),
-      ),
     );
     gh.lazySingleton<_i127.HomeRepository>(
       () => _i127.HomeRepository(gh<_i607.HomeDataSource>()),
@@ -294,6 +292,16 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1022.LanguageCubit>(
       () => _i1022.LanguageCubit(gh<_i549.ProfileRepository>()),
     );
+    gh.factory<_i627.HandoverCubit>(
+      () => _i627.HandoverCubit(
+        gh<_i774.DeliveryRepository>(),
+        gh<_i670.OrdersRepository>(),
+        gh<_i496.PermissionService>(),
+        gh<_i928.ImagePickerService>(),
+        gh<_i537.LocationService>(),
+        gh<_i277.CallService>(),
+      ),
+    );
     gh.factory<_i619.DeliveryCubit>(
       () => _i619.DeliveryCubit(
         gh<_i774.DeliveryRepository>(),
@@ -302,6 +310,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i277.CallService>(),
         gh<_i668.WhatsAppService>(),
         gh<_i567.DirectionsService>(),
+        gh<_i496.PermissionService>(),
+        gh<_i928.ImagePickerService>(),
       ),
     );
     return this;
@@ -312,14 +322,16 @@ class _$CoreInjectableModule extends _i292.CoreInjectableModule {}
 
 class _$AuthModule extends _i124.AuthModule {}
 
-class _$DeliveryModule extends _i1073.DeliveryModule {}
-
 class _$HomeModule extends _i860.HomeModule {}
 
 class _$NotificationsModule extends _i102.NotificationsModule {}
 
 class _$OrdersModule extends _i342.OrdersModule {}
 
-class _$ProfileModule extends _i337.ProfileModule {}
+class _$UploadModule extends _i77.UploadModule {}
 
 class _$DeliModule extends _i492.DeliModule {}
+
+class _$DeliveryModule extends _i1073.DeliveryModule {}
+
+class _$ProfileModule extends _i337.ProfileModule {}

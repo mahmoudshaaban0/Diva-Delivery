@@ -1,12 +1,12 @@
+import 'package:diva_driver/core/design_system/atoms/app_filled_button.dart';
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/molecules/app_swipe_button.dart';
+import 'package:diva_driver/core/design_system/organisms/app_footer_bar.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/delivery/data/models/proof_photo_model.dart';
+import 'package:diva_driver/features/delivery/presentation/bloc/handover_state.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_filled_button.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/molecules/app_swipe_button.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_footer_bar.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/delivery/data/models/proof_photo_model.dart';
-import 'package:limitless_code_template/features/delivery/presentation/bloc/handover_state.dart';
 
 /// The pinned footer of each Flow 05 page: "متابعة" (yellow "متابعة بمبلغ
 /// مختلف" for a different cash amount, disabled until the page is
@@ -40,12 +40,8 @@ class HandoverFooter extends StatelessWidget {
         canContinue &&
         state.cashDifference != 0;
     final caption = switch (state.step) {
-      HandoverStep.proof when state.hasFailedUploads =>
-        context.localizations.handoverUploadLater,
       HandoverStep.proof when state.remainingPhotos > 0 =>
         context.localizations.handoverPhotosRemaining(state.remainingPhotos),
-      HandoverStep.bank when state.hasFailedUploads =>
-        context.localizations.handoverUploadLater,
       HandoverStep.confirm => context.localizations.handoverNoEditAfter,
       _ => null,
     };

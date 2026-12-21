@@ -1,11 +1,11 @@
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/handover_due_card.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/handover_option_card.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/handover_due_card.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/handover_option_card.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
 
 /// Figma Flow 05 "طريقة الدفع": the amount due and how the customer paid
 /// (cash or bank transfer).

@@ -1,0 +1,17 @@
+# Launcher icons for this flavor. Regenerate with:
+#   fvm dart run flutter_launcher_icons
+# Sources (rendered from the vector "Diva Driver" logo):
+#   app_icon.png             1024×1024, white background (iOS + legacy Android)
+#   app_icon_foreground.png  1024×1024, transparent, logo inside the 66% safe
+#                            zone of Android adaptive icons
+flutter_launcher_icons:
+  image_path: "assets/launcher/app_icon.png"
+  android: "ic_launcher"
+  min_sdk_android: 21
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/launcher/app_icon_foreground.png"
+  # The foreground PNG already keeps the logo in the safe zone: no extra inset.
+  adaptive_icon_foreground_inset: 0
+  ios: true
+  remove_alpha_ios: true
+  background_color_ios: "#FFFFFF"

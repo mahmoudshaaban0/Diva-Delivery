@@ -1,4 +1,4 @@
-import 'package:limitless_code_template/core/constants/app_regex.dart';
+import 'package:diva_driver/core/constants/app_regex.dart';
 
 /// Display formatting for one-line addresses from the server.
 abstract final class AddressFormatter {

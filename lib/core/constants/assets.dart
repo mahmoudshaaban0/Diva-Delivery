@@ -37,6 +37,10 @@ class Assets {
   static const String fontsPlayfairDisplayVariable =
       "assets/fonts/PlayfairDisplay-Variable.ttf";
 
+  /// Assets for rastersBrandLogo
+  /// assets/rasters/brand_logo.png
+  static const String rastersBrandLogo = "assets/rasters/brand_logo.png";
+
   /// Assets for rastersGeofenceWarehouseZone
   /// assets/rasters/geofence_warehouse_zone.png
   static const String rastersGeofenceWarehouseZone =

@@ -1,8 +1,8 @@
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/design_system/atoms/app_icon_badge.dart';
+import 'package:diva_driver/core/design_system/organisms/app_status_sheet.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_icon_badge.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_status_sheet.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
 
 /// Figma Flow 05 camera denied: "نحتاج الوصول للكاميرا" with "فتح
 /// الإعدادات" / "ليس الآن".

@@ -1,15 +1,15 @@
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/design_system/atoms/app_filled_button.dart';
+import 'package:diva_driver/core/design_system/atoms/app_icon_badge.dart';
+import 'package:diva_driver/core/design_system/atoms/app_price.dart';
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/formatters/ltr_formatter.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/handover_next_order_card.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_filled_button.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_icon_badge.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_price.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/formatters/ltr_formatter.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/handover_next_order_card.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
 
 /// Figma Flow 05 "تم التسليم": success, what was collected, the next order
 /// (when there is one) and "العودة للرئيسية".

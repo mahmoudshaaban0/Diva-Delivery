@@ -1,4 +1,4 @@
-import 'package:limitless_code_template/core/cubit/base_state.dart';
+import 'package:diva_driver/core/cubit/base_state.dart';
 
 enum LoginMethod { phone, email }
 

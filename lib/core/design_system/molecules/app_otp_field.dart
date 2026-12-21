@@ -1,11 +1,11 @@
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/design_system/tokens/app_spacing.dart';
+import 'package:diva_driver/core/formatters/western_digits_formatter.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/core/utility/sms_code_retriever.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_spacing.dart';
-import 'package:limitless_code_template/core/formatters/western_digits_formatter.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/core/utility/sms_code_retriever.dart';
 import 'package:pinput/pinput.dart';
 
 /// Row of round OTP cells (Figma `Courier/OTP Cell`: Empty · Focused ·

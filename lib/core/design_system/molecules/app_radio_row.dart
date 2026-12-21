@@ -1,8 +1,8 @@
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/design_system/tokens/app_radius.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_radius.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
 
 /// Single-choice pill (Figma `Courier/Radio Row`, Selected · Default): the
 /// label at the start, the radio at the end. The border and the radio

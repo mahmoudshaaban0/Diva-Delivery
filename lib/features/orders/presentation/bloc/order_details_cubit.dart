@@ -1,15 +1,15 @@
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/formatters/address_formatter.dart';
+import 'package:diva_driver/core/formatters/phone_formatter.dart';
+import 'package:diva_driver/core/networking/result.dart';
+import 'package:diva_driver/core/services/call_service.dart';
+import 'package:diva_driver/core/services/directions_service.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
+import 'package:diva_driver/features/orders/data/repositories/orders_repository.dart';
+import 'package:diva_driver/features/orders/presentation/bloc/order_details_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/formatters/address_formatter.dart';
-import 'package:limitless_code_template/core/formatters/phone_formatter.dart';
-import 'package:limitless_code_template/core/networking/result.dart';
-import 'package:limitless_code_template/core/services/call_service.dart';
-import 'package:limitless_code_template/core/services/directions_service.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
-import 'package:limitless_code_template/features/orders/data/repositories/orders_repository.dart';
-import 'package:limitless_code_template/features/orders/presentation/bloc/order_details_state.dart';
 
 @injectable
 class OrderDetailsCubit extends Cubit<OrderDetailsState> {

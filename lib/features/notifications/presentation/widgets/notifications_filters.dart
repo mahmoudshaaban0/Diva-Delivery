@@ -1,8 +1,8 @@
+import 'package:diva_driver/core/design_system/molecules/app_chip.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/notifications/presentation/bloc/notifications_state.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/molecules/app_chip.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/notifications/presentation/bloc/notifications_state.dart';
 
 /// "الكل · الطلبات · التحصيل · التنبيهات" chips; scrolls sideways when
 /// they don't fit (long English labels).

@@ -1,16 +1,16 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
+import 'package:diva_driver/core/constants/env.dart';
+import 'package:diva_driver/core/cubit/locale_cubit.dart';
+import 'package:diva_driver/core/cubit/theme_cubit.dart';
+import 'package:diva_driver/core/networking/app_intercepters.dart';
+import 'package:diva_driver/core/networking/network_info.dart';
+import 'package:diva_driver/core/storage/auth_token_storage.dart';
+import 'package:diva_driver/core/storage/key_value_storage.dart';
+import 'package:diva_driver/core/storage/shared_pref_storage.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/constants/env.dart';
-import 'package:limitless_code_template/core/cubit/locale_cubit.dart';
-import 'package:limitless_code_template/core/cubit/theme_cubit.dart';
-import 'package:limitless_code_template/core/networking/app_intercepters.dart';
-import 'package:limitless_code_template/core/networking/network_info.dart';
-import 'package:limitless_code_template/core/storage/auth_token_storage.dart';
-import 'package:limitless_code_template/core/storage/key_value_storage.dart';
-import 'package:limitless_code_template/core/storage/shared_pref_storage.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

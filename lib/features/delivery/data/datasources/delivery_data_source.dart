@@ -1,36 +1,57 @@
-import 'dart:convert';
-import 'dart:io';
-
-import 'package:limitless_code_template/core/constants/env.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/api_consumer.dart';
-import 'package:limitless_code_template/features/delivery/data/models/delivery_response_model.dart';
-import 'package:limitless_code_template/features/delivery/data/models/handover_request_model.dart';
-import 'package:limitless_code_template/features/delivery/data/models/proof_photo_model.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
+import 'package:diva_driver/core/constants/env.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/api_consumer.dart';
+import 'package:diva_driver/core/uploads/upload_data_source.dart';
+import 'package:diva_driver/features/delivery/data/models/delivery_response_model.dart';
+import 'package:diva_driver/features/delivery/data/models/failure_reason_model.dart';
+import 'package:diva_driver/features/delivery/data/models/proof_photo_model.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
 
 /// Delivery API (Odoo JSON-RPC, bearer token). Endpoints come from
-/// `env/<flavor>.json`.
+/// `env/<flavor>.json`. Photos are uploaded first ([UploadDataSource]) and
+/// sent as their `attachment_id`.
 ///
-/// NOTE: contract not shared yet. Assumed request
-/// `{"params": {"order_id": 2, "status": "arrived"}}`; the reply is read like
-/// the other Odoo routes (`result.success`, `result.order`).
+/// NOTE: only the requests are shared so far. Each reply is read like the
+/// other Odoo routes (`result.success`); the new status is set by the app.
+/// `geo_information` is left out when the position is unknown.
 class DeliveryDataSource {
-  DeliveryDataSource(this.apiConsumer);
+  DeliveryDataSource(this.apiConsumer, this.uploadDataSource);
   final ApiConsumer apiConsumer;
+  final UploadDataSource uploadDataSource;
 
-  /// `ORDER_STATUS_ENDPOINT`. [status] is `on_the_way`, `arrived`,
-  /// `delivered`, `no_answer` or `rejected`.
-  Future<DeliveryResponseModel> updateStatus({
+  /// `ORDER_REASONS_ENDPOINT`: `{"params": {}}` →
+  /// `{"result": {"success": true, "reasons": [{"id": 1, "name": "…"}]}}`.
+  Future<List<FailureReasonModel>> getReasons() async {
+    final response = await apiConsumer.post(
+      Env.orderReasonsEndpoint,
+      body: {'params': <String, dynamic>{}},
+    );
+    final json = response as Map<String, dynamic>? ?? {};
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    if (result['success'] != true) {
+      throw BadRequestException(result['error'] as String?);
+    }
+    return [
+      for (final item in result['reasons'] as List<dynamic>? ?? [])
+        if (item is Map<String, dynamic>) FailureReasonModel.fromJson(item),
+    ];
+  }
+
+  /// `GO_TO_CUSTOMER_ENDPOINT` ("ابدأ الملاحة"):
+  /// `{"params": {"order_id": 1, "geo_information": {...}}}`. Like every
+  /// delivery route, `geo_information` goes inside `params`.
+  Future<DeliveryResponseModel> goToCustomer({
     required String orderId,
-    required OrderStatus status,
+    double? latitude,
+    double? longitude,
   }) async {
     final response = await apiConsumer.post(
-      Env.orderStatusEndpoint,
+      Env.goToCustomerEndpoint,
       body: {
         'params': {
           'order_id': int.tryParse(orderId) ?? orderId,
-          'status': status.toJson(),
+          if (latitude != null && longitude != null)
+            'geo_information': {'latitude': latitude, 'longitude': longitude},
         },
       },
     );
@@ -39,63 +60,147 @@ class DeliveryDataSource {
     if (result['success'] != true) {
       throw BadRequestException(result['error'] as String?);
     }
-    final order = result['order'] as Map<String, dynamic>?;
-    return order == null
-        ? DeliveryResponseModel(orderId: orderId, status: status)
-        : DeliveryResponseModel.fromJson(order);
+    return DeliveryResponseModel(
+      orderId: orderId,
+      status: OrderStatus.onTheWay,
+    );
   }
 
-  /// `PROOF_PHOTO_ENDPOINT`: one proof photo, sent right after it's taken
-  /// as `{"params": {"order_id": 2, "type": "house", "photo": "<base64>"}}`
-  /// (like the profile photo). [onProgress] goes from 0 to 1.
-  Future<ProofPhotoModel> uploadProofPhoto({
+  /// `ARRIVED_ENDPOINT` ("اسحب لتأكيد الوصول"): same body as
+  /// [goToCustomer].
+  Future<DeliveryResponseModel> arrived({
     required String orderId,
-    required ProofPhotoKind kind,
-    required String imagePath,
+    double? latitude,
+    double? longitude,
+  }) async {
+    final response = await apiConsumer.post(
+      Env.arrivedEndpoint,
+      body: {
+        'params': {
+          'order_id': int.tryParse(orderId) ?? orderId,
+          if (latitude != null && longitude != null)
+            'geo_information': {'latitude': latitude, 'longitude': longitude},
+        },
+      },
+    );
+    final json = response as Map<String, dynamic>? ?? {};
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    if (result['success'] != true) {
+      throw BadRequestException(result['error'] as String?);
+    }
+    return DeliveryResponseModel(orderId: orderId, status: OrderStatus.arrived);
+  }
+
+  /// `NO_ANSWER_ENDPOINT` or `REFUSED_ENDPOINT` (by
+  /// [FailureReasonModel.isRefusal]): `order_id`, `reason_id`,
+  /// `geo_information` and `photos` (the uploaded photos' attachment ids).
+  Future<DeliveryResponseModel> reportFailure({
+    required String orderId,
+    required FailureReasonModel reason,
+    List<String> photoPaths = const [],
+    double? latitude,
+    double? longitude,
+  }) async {
+    final photos = [
+      for (final path in photoPaths) (await uploadDataSource.upload(path)).id,
+    ];
+    final response = await apiConsumer.post(
+      reason.isRefusal ? Env.refusedEndpoint : Env.noAnswerEndpoint,
+      body: {
+        'params': {
+          'order_id': int.tryParse(orderId) ?? orderId,
+          'reason_id': reason.id,
+          if (latitude != null && longitude != null)
+            'geo_information': {'latitude': latitude, 'longitude': longitude},
+          'photos': photos,
+        },
+      },
+    );
+    final json = response as Map<String, dynamic>? ?? {};
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    if (result['success'] != true) {
+      throw BadRequestException(result['error'] as String?);
+    }
+    return DeliveryResponseModel(
+      orderId: orderId,
+      status: reason.isRefusal ? OrderStatus.rejected : OrderStatus.noAnswer,
+    );
+  }
+
+  /// `COLLECT_PAYMENT_ENDPOINT`: `order_id`, `payment_type`
+  /// (`bank_transfer`) and `receipt` (the uploaded receipt's attachment
+  /// id). Cash is sent as
+  /// `payment_type: "cod"` without a receipt.
+  Future<void> collectPayment({
+    required String orderId,
+    required PaymentMethod method,
+    String? receiptPath,
+  }) async {
+    final receipt = receiptPath == null
+        ? null
+        : (await uploadDataSource.upload(receiptPath)).id;
+    final response = await apiConsumer.post(
+      Env.collectPaymentEndpoint,
+      body: {
+        'params': {
+          'order_id': int.tryParse(orderId) ?? orderId,
+          'payment_type': method.toJson(),
+          'receipt': ?receipt,
+        },
+      },
+    );
+    final json = response as Map<String, dynamic>? ?? {};
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    if (result['success'] != true) {
+      throw BadRequestException(result['error'] as String?);
+    }
+  }
+
+  /// `DELIVERED_ENDPOINT`: closes the order with its proof photos, keyed by
+  /// [ProofPhotoKind.toJson] (individual: `shipment` + `residence`;
+  /// business: `shipment` + `invoice` + `branch`), each value the uploaded
+  /// photo's attachment id. [onProgress] goes from 0 to 1 while the photos
+  /// are uploaded, one after the other.
+  Future<DeliveryResponseModel> delivered({
+    required String orderId,
+    required Map<ProofPhotoKind, String> photoPaths,
+    double? latitude,
+    double? longitude,
     void Function(double progress)? onProgress,
   }) async {
-    final bytes = await File(imagePath).readAsBytes();
+    final photos = <String, int>{};
+    for (final (index, entry) in photoPaths.entries.indexed) {
+      final attachment = await uploadDataSource.upload(
+        entry.value,
+        onSendProgress: onProgress == null
+            ? null
+            : (sent, total) {
+                if (total > 0) {
+                  onProgress((index + sent / total) / photoPaths.length);
+                }
+              },
+      );
+      photos[entry.key.toJson()] = attachment.id;
+    }
     final response = await apiConsumer.post(
-      Env.proofPhotoEndpoint,
+      Env.deliveredEndpoint,
       body: {
         'params': {
           'order_id': int.tryParse(orderId) ?? orderId,
-          'type': kind.toJson(),
-          'photo': base64Encode(bytes),
+          if (latitude != null && longitude != null)
+            'geo_information': {'latitude': latitude, 'longitude': longitude},
+          'photos': photos,
         },
       },
-      onSendProgress: onProgress == null
-          ? null
-          : (sent, total) {
-              if (total > 0) onProgress(sent / total);
-            },
     );
     final json = response as Map<String, dynamic>? ?? {};
     final result = json['result'] as Map<String, dynamic>? ?? {};
     if (result['success'] != true) {
       throw BadRequestException(result['error'] as String?);
     }
-    return ProofPhotoModel.fromJson(result);
-  }
-
-  /// `DELIVER_ORDER_ENDPOINT`: closes the order with the collection and the
-  /// proof photo ids (see [HandoverRequestModel]).
-  Future<DeliveryResponseModel> deliver(HandoverRequestModel request) async {
-    final response = await apiConsumer.post(
-      Env.deliverOrderEndpoint,
-      body: {'params': request.toJson()},
+    return DeliveryResponseModel(
+      orderId: orderId,
+      status: OrderStatus.delivered,
     );
-    final json = response as Map<String, dynamic>? ?? {};
-    final result = json['result'] as Map<String, dynamic>? ?? {};
-    if (result['success'] != true) {
-      throw BadRequestException(result['error'] as String?);
-    }
-    final order = result['order'] as Map<String, dynamic>?;
-    return order == null
-        ? DeliveryResponseModel(
-            orderId: request.orderId,
-            status: OrderStatus.delivered,
-          )
-        : DeliveryResponseModel.fromJson(order);
   }
 }

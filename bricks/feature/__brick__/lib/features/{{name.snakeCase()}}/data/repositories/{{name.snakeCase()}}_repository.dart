@@ -1,9 +1,9 @@
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/result.dart';
-import 'package:limitless_code_template/core/utility/logger.dart';
-import 'package:limitless_code_template/features/{{name.snakeCase()}}/data/datasources/{{name.snakeCase()}}_data_source.dart';
-import 'package:limitless_code_template/features/{{name.snakeCase()}}/data/models/{{name.snakeCase()}}_response_model.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/result.dart';
+import 'package:diva_driver/core/utility/logger.dart';
+import 'package:diva_driver/features/{{name.snakeCase()}}/data/datasources/{{name.snakeCase()}}_data_source.dart';
+import 'package:diva_driver/features/{{name.snakeCase()}}/data/models/{{name.snakeCase()}}_response_model.dart';
 
 /// Rules: never throws, and no private helpers; each method has its own
 /// `try` / `on ServerException` / `on FormatException` / `on Exception`.

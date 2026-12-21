@@ -1,12 +1,12 @@
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/result.dart';
+import 'package:diva_driver/core/services/directions_service.dart';
+import 'package:diva_driver/core/services/location_service.dart';
+import 'package:diva_driver/features/home/data/repositories/home_repository.dart';
+import 'package:diva_driver/features/home/presentation/bloc/home_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/result.dart';
-import 'package:limitless_code_template/core/services/directions_service.dart';
-import 'package:limitless_code_template/core/services/location_service.dart';
-import 'package:limitless_code_template/features/home/data/repositories/home_repository.dart';
-import 'package:limitless_code_template/features/home/presentation/bloc/home_state.dart';
 
 @injectable
 class HomeCubit extends Cubit<HomeState> {

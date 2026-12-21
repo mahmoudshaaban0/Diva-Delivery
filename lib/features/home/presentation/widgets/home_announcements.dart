@@ -1,9 +1,9 @@
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/home/data/models/announcement_model.dart';
+import 'package:diva_driver/features/home/presentation/widgets/home_announcement_banner.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/home/data/models/announcement_model.dart';
-import 'package:limitless_code_template/features/home/presentation/widgets/home_announcement_banner.dart';
 
 /// "Management announcements" title with a "1 of 3" counter and a swipeable
 /// carousel that peeks the next banner (Figma "Announcements Section").

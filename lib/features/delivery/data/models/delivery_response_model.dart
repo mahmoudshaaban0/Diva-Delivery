@@ -1,4 +1,4 @@
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
 
 /// The order after a status change.
 ///

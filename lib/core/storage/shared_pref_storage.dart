@@ -1,4 +1,4 @@
-import 'package:limitless_code_template/core/storage/key_value_storage.dart';
+import 'package:diva_driver/core/storage/key_value_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// A [KeyValueStorage] backed by `shared_preferences`.

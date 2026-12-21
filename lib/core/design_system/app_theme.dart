@@ -1,6 +1,6 @@
+import 'package:diva_driver/core/design_system/tokens/app_colors.dart';
+import 'package:diva_driver/core/design_system/tokens/app_typography.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_colors.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_typography.dart';
 
 abstract final class AppTheme {
   static ThemeData get light => _build(

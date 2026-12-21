@@ -1,5 +1,5 @@
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/features/notifications/data/models/notification_model.dart';
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/features/notifications/data/models/notification_model.dart';
 
 /// "الكل · الطلبات · التحصيل · التنبيهات".
 enum NotificationsFilter { all, orders, collection, alerts }

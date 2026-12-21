@@ -3,13 +3,13 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
+import 'package:diva_driver/core/constants/app_constants.dart';
+import 'package:diva_driver/core/constants/env.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/api_consumer.dart';
+import 'package:diva_driver/core/networking/status_code.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/constants/app_constants.dart';
-import 'package:limitless_code_template/core/constants/env.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/api_consumer.dart';
-import 'package:limitless_code_template/core/networking/status_code.dart';
 
 /// One instance for the app: the shared [Dio] gets its interceptors
 /// (`AppInterceptors`, `PrettyDioLogger` in debug) once, in
@@ -145,24 +145,26 @@ class DioConsumer implements ApiConsumer {
   Future<dynamic> multipart(
     String path, {
     Map<String, dynamic>? body,
-    String? imgPath,
+    String? filePath,
+    String fileField = 'file',
     Map<String, String>? headers,
+    void Function(int sent, int total)? onSendProgress,
   }) async {
     try {
       final formData = FormData.fromMap({
         ...?body,
-        if (imgPath != null)
-          'image': await MultipartFile.fromFile(
-            imgPath,
-            filename: imgPath.split('/').last,
+        if (filePath != null)
+          fileField: await MultipartFile.fromFile(
+            filePath,
+            filename: filePath.split('/').last,
           ),
       });
+      // Dio sets `multipart/form-data; boundary=...` itself for FormData.
       final response = await client.post<dynamic>(
         path,
         data: formData,
-        options: Options(
-          headers: {'Content-Type': 'multipart/form-data', ...?headers},
-        ),
+        options: Options(headers: headers),
+        onSendProgress: onSendProgress,
       );
       return _handleResponseAsJson(response);
     } on DioException catch (error) {

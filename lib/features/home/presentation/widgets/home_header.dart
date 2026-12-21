@@ -1,12 +1,12 @@
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/design_system/atoms/app_svg_icon.dart';
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/design_system/tokens/app_radius.dart';
+import 'package:diva_driver/core/formatters/name_formatter.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/home/presentation/widgets/home_notifications_button.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_svg_icon.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_radius.dart';
-import 'package:limitless_code_template/core/formatters/name_formatter.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/home/presentation/widgets/home_notifications_button.dart';
 
 /// Avatar, name and area, with the notifications button (Figma "Header").
 class HomeHeader extends StatelessWidget {

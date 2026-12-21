@@ -1,11 +1,11 @@
+import 'package:diva_driver/core/design_system/organisms/app_next_order_card.dart';
+import 'package:diva_driver/core/formatters/address_formatter.dart';
+import 'package:diva_driver/core/formatters/amount_formatter.dart';
+import 'package:diva_driver/core/formatters/ltr_formatter.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
+import 'package:diva_driver/features/orders/presentation/widgets/order_status_chip.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_next_order_card.dart';
-import 'package:limitless_code_template/core/formatters/address_formatter.dart';
-import 'package:limitless_code_template/core/formatters/amount_formatter.dart';
-import 'package:limitless_code_template/core/formatters/ltr_formatter.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
-import 'package:limitless_code_template/features/orders/presentation/widgets/order_status_chip.dart';
 
 /// The order being delivered now, pinned above the list (Figma
 /// `Courier/Next Order Card`): who, where, the cash to collect, and direct

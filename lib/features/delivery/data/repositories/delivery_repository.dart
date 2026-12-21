@@ -1,31 +1,53 @@
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/result.dart';
+import 'package:diva_driver/core/utility/logger.dart';
+import 'package:diva_driver/features/delivery/data/datasources/delivery_data_source.dart';
+import 'package:diva_driver/features/delivery/data/models/delivery_response_model.dart';
+import 'package:diva_driver/features/delivery/data/models/failure_reason_model.dart';
+import 'package:diva_driver/features/delivery/data/models/proof_photo_model.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
+import 'package:diva_driver/features/orders/data/repositories/orders_repository.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/result.dart';
-import 'package:limitless_code_template/core/utility/logger.dart';
-import 'package:limitless_code_template/features/delivery/data/datasources/delivery_data_source.dart';
-import 'package:limitless_code_template/features/delivery/data/models/delivery_response_model.dart';
-import 'package:limitless_code_template/features/delivery/data/models/handover_request_model.dart';
-import 'package:limitless_code_template/features/delivery/data/models/proof_photo_model.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
-import 'package:limitless_code_template/features/orders/data/repositories/orders_repository.dart';
 
+/// Every method never throws: [Success] or [Error] with the exception (a
+/// [ServerException] subclass). After a step that changes an order, the
+/// orders lists are told to reload (`OrdersRepository.changes`).
 @lazySingleton
 class DeliveryRepository {
   DeliveryRepository(this.deliveryDataSource, this.ordersRepository);
   final DeliveryDataSource deliveryDataSource;
   final OrdersRepository ordersRepository;
 
-  /// Never throws: returns [Success] with the new status or [Error] with
-  /// the exception (a [ServerException] subclass). On success the orders
-  /// lists are told to reload (`OrdersRepository.changes`).
-  Future<Result<DeliveryResponseModel>> updateStatus({
+  /// The "تعذّر التسليم" reasons.
+  Future<Result<List<FailureReasonModel>>> getReasons() async {
+    try {
+      final data = await deliveryDataSource.getReasons();
+      return Success(data);
+    } on ServerException catch (e, st) {
+      AppLogger.instance.logError('$e\n$st');
+      return Error(e);
+    } on FormatException catch (e, st) {
+      AppLogger.instance.logError('$e\n$st');
+      return const Error(
+        BadRequestException('Invalid data received from server.'),
+      );
+    } on Exception catch (e, st) {
+      AppLogger.instance.logError('$e\n$st');
+      return Error(ServerException(e.toString()));
+    }
+  }
+
+  /// "ابدأ الملاحة": the order is now on the way.
+  Future<Result<DeliveryResponseModel>> goToCustomer({
     required String orderId,
-    required OrderStatus status,
+    double? latitude,
+    double? longitude,
   }) async {
     try {
-      final data = await deliveryDataSource.updateStatus(
+      final data = await deliveryDataSource.goToCustomer(
         orderId: orderId,
-        status: status,
+        latitude: latitude,
+        longitude: longitude,
       );
       ordersRepository.notifyChanged();
       return Success(data);
@@ -43,20 +65,19 @@ class DeliveryRepository {
     }
   }
 
-  /// Never throws: [Success] with the server's photo id, or [Error].
-  Future<Result<ProofPhotoModel>> uploadProofPhoto({
+  /// "اسحب لتأكيد الوصول".
+  Future<Result<DeliveryResponseModel>> arrived({
     required String orderId,
-    required ProofPhotoKind kind,
-    required String imagePath,
-    void Function(double progress)? onProgress,
+    double? latitude,
+    double? longitude,
   }) async {
     try {
-      final data = await deliveryDataSource.uploadProofPhoto(
+      final data = await deliveryDataSource.arrived(
         orderId: orderId,
-        kind: kind,
-        imagePath: imagePath,
-        onProgress: onProgress,
+        latitude: latitude,
+        longitude: longitude,
       );
+      ordersRepository.notifyChanged();
       return Success(data);
     } on ServerException catch (e, st) {
       AppLogger.instance.logError('$e\n$st');
@@ -72,13 +93,81 @@ class DeliveryRepository {
     }
   }
 
-  /// Never throws: closes the order ([Success] with `delivered`) or
-  /// returns [Error]. On success the orders lists are told to reload.
-  Future<Result<DeliveryResponseModel>> deliver(
-    HandoverRequestModel request,
-  ) async {
+  /// "تعذّر التسليم" with the picked [reason] (no answer or refused).
+  Future<Result<DeliveryResponseModel>> reportFailure({
+    required String orderId,
+    required FailureReasonModel reason,
+    List<String> photoPaths = const [],
+    double? latitude,
+    double? longitude,
+  }) async {
     try {
-      final data = await deliveryDataSource.deliver(request);
+      final data = await deliveryDataSource.reportFailure(
+        orderId: orderId,
+        reason: reason,
+        photoPaths: photoPaths,
+        latitude: latitude,
+        longitude: longitude,
+      );
+      ordersRepository.notifyChanged();
+      return Success(data);
+    } on ServerException catch (e, st) {
+      AppLogger.instance.logError('$e\n$st');
+      return Error(e);
+    } on FormatException catch (e, st) {
+      AppLogger.instance.logError('$e\n$st');
+      return const Error(
+        BadRequestException('Invalid data received from server.'),
+      );
+    } on Exception catch (e, st) {
+      AppLogger.instance.logError('$e\n$st');
+      return Error(ServerException(e.toString()));
+    }
+  }
+
+  /// Records the collection (cash, or a transfer with its receipt).
+  Future<Result<void>> collectPayment({
+    required String orderId,
+    required PaymentMethod method,
+    String? receiptPath,
+  }) async {
+    try {
+      await deliveryDataSource.collectPayment(
+        orderId: orderId,
+        method: method,
+        receiptPath: receiptPath,
+      );
+      return const Success(null);
+    } on ServerException catch (e, st) {
+      AppLogger.instance.logError('$e\n$st');
+      return Error(e);
+    } on FormatException catch (e, st) {
+      AppLogger.instance.logError('$e\n$st');
+      return const Error(
+        BadRequestException('Invalid data received from server.'),
+      );
+    } on Exception catch (e, st) {
+      AppLogger.instance.logError('$e\n$st');
+      return Error(ServerException(e.toString()));
+    }
+  }
+
+  /// Closes the order with its proof photos.
+  Future<Result<DeliveryResponseModel>> delivered({
+    required String orderId,
+    required Map<ProofPhotoKind, String> photoPaths,
+    double? latitude,
+    double? longitude,
+    void Function(double progress)? onProgress,
+  }) async {
+    try {
+      final data = await deliveryDataSource.delivered(
+        orderId: orderId,
+        photoPaths: photoPaths,
+        latitude: latitude,
+        longitude: longitude,
+        onProgress: onProgress,
+      );
       ordersRepository.notifyChanged();
       return Success(data);
     } on ServerException catch (e, st) {

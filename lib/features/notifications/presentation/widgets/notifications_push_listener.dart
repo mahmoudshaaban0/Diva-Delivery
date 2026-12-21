@@ -1,14 +1,14 @@
 import 'dart:async';
 
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/design_system/organisms/app_push_banner.dart';
+import 'package:diva_driver/core/routing/app_routes.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/notifications/presentation/bloc/notifications_cubit.dart';
+import 'package:diva_driver/features/notifications/presentation/bloc/notifications_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_push_banner.dart';
-import 'package:limitless_code_template/core/routing/app_routes.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/notifications/presentation/bloc/notifications_cubit.dart';
-import 'package:limitless_code_template/features/notifications/presentation/bloc/notifications_state.dart';
 
 /// Loads the notifications for the home bell's dot and shows each one that
 /// arrives while the app is open as the in-app banner (Figma "إشعار داخل

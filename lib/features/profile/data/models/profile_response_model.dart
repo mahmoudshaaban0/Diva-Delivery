@@ -1,5 +1,5 @@
-import 'package:limitless_code_template/core/formatters/phone_formatter.dart';
-import 'package:limitless_code_template/features/profile/data/models/vehicle_model.dart';
+import 'package:diva_driver/core/formatters/phone_formatter.dart';
+import 'package:diva_driver/features/profile/data/models/vehicle_model.dart';
 
 /// The courier's profile (Figma Flow 07 "الملف الشخصي" / "المعلومات
 /// الشخصية").

@@ -1,5 +1,5 @@
+import 'package:diva_driver/features/profile/data/models/profile_response_model.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:limitless_code_template/features/profile/data/models/profile_response_model.dart';
 
 void main() {
   test('parses the staging profile payload', () {

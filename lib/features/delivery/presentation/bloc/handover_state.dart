@@ -1,53 +1,25 @@
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/features/delivery/data/models/proof_photo_model.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
 import 'package:equatable/equatable.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/features/delivery/data/models/proof_photo_model.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
 
 /// The pages of Flow 05 "التسليم والتحصيل", in order. The collection
 /// pages ([method], [cash], [bank]) only show for unpaid cash-on-delivery
 /// orders.
 enum HandoverStep { method, cash, bank, proof, confirm, done }
 
-enum ProofUploadStatus { uploading, uploaded, failed }
-
-/// A photo the courier took, and how its upload is going.
+/// A photo the courier took. It stays on the device until the handover
+/// sends it (`/orders/delivered`, or the receipt with `/collect-payment`).
 class ProofPhoto extends Equatable {
-  const ProofPhoto({
-    required this.kind,
-    required this.path,
-    this.status = ProofUploadStatus.uploading,
-    this.progress = 0,
-    this.id = '',
-  });
+  const ProofPhoto({required this.kind, required this.path});
 
   final ProofPhotoKind kind;
 
-  /// The file on the device (shown right away, before the upload ends).
+  /// The file on the device.
   final String path;
-  final ProofUploadStatus status;
-
-  /// 0 to 1 while [status] is uploading.
-  final double progress;
-
-  /// The server's id once uploaded.
-  final String id;
-
-  ProofPhoto copyWith({
-    ProofUploadStatus? status,
-    double? progress,
-    String? id,
-  }) {
-    return ProofPhoto(
-      kind: kind,
-      path: path,
-      status: status ?? this.status,
-      progress: progress ?? this.progress,
-      id: id ?? this.id,
-    );
-  }
 
   @override
-  List<Object?> get props => [kind, path, status, progress, id];
+  List<Object?> get props => [kind, path];
 }
 
 /// Flow 05. [status] is loading the order (only when the screen was opened
@@ -65,6 +37,7 @@ class HandoverState extends BaseState<HandoverState> {
     this.submitStatus = AppStatus.initial,
     this.isOffline = false,
     this.nextOrder,
+    this.isPaymentCollected = false,
   });
 
   final OrderModel? order;
@@ -87,16 +60,25 @@ class HandoverState extends BaseState<HandoverState> {
   /// The courier's next current order, for the "طلبك التالي" card.
   final OrderModel? nextOrder;
 
+  /// `/collect-payment` went through, so a retried handover skips it.
+  final bool isPaymentCollected;
+
   /// Unpaid cash-on-delivery: the collection step comes first.
   bool get needsCollection => order?.needsCollection ?? false;
 
   bool get isBankTransfer =>
       needsCollection && method == PaymentMethod.bankTransfer;
 
-  /// The two proof photos for this customer type.
+  /// The proof photos for this customer type: the order and the house
+  /// (individual), or the order, the storefront and the signed invoice
+  /// (business).
   List<ProofPhotoKind> get proofKinds =>
       order?.customerType == CustomerType.business
-      ? const [ProofPhotoKind.storefront, ProofPhotoKind.signedInvoice]
+      ? const [
+          ProofPhotoKind.order,
+          ProofPhotoKind.storefront,
+          ProofPhotoKind.signedInvoice,
+        ]
       : const [ProofPhotoKind.order, ProofPhotoKind.house];
 
   /// Every photo the handover sends (with the receipt for a transfer).
@@ -127,15 +109,8 @@ class HandoverState extends BaseState<HandoverState> {
   int get remainingPhotos =>
       proofKinds.where((kind) => !photos.containsKey(kind)).length;
 
-  bool get hasFailedUploads =>
-      photos.values.any((photo) => photo.status == ProofUploadStatus.failed);
-
-  /// Every photo is taken and none is still uploading (failed ones are
-  /// sent again before the handover).
-  bool hasPhotos(List<ProofPhotoKind> kinds) => kinds.every((kind) {
-    final photo = photos[kind];
-    return photo != null && photo.status != ProofUploadStatus.uploading;
-  });
+  /// Every photo of [kinds] is taken.
+  bool hasPhotos(List<ProofPhotoKind> kinds) => kinds.every(photos.containsKey);
 
   bool get isSubmitting => submitStatus == AppStatus.loading;
 
@@ -162,6 +137,7 @@ class HandoverState extends BaseState<HandoverState> {
     AppStatus? submitStatus,
     bool? isOffline,
     OrderModel? nextOrder,
+    bool? isPaymentCollected,
   }) {
     return HandoverState(
       status: status ?? this.status,
@@ -175,6 +151,7 @@ class HandoverState extends BaseState<HandoverState> {
       submitStatus: submitStatus ?? this.submitStatus,
       isOffline: isOffline ?? this.isOffline,
       nextOrder: nextOrder ?? this.nextOrder,
+      isPaymentCollected: isPaymentCollected ?? this.isPaymentCollected,
     );
   }
 
@@ -190,5 +167,6 @@ class HandoverState extends BaseState<HandoverState> {
     submitStatus,
     isOffline,
     nextOrder,
+    isPaymentCollected,
   ];
 }

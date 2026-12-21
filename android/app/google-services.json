@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "171752295766",
+    "project_id": "rose-delivery-9fdc3",
+    "storage_bucket": "rose-delivery-9fdc3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:171752295766:android:953cb0461fe7951d93daf7",
+        "android_client_info": {
+          "package_name": "com.roseholding.divacourier"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwqE9-eXPqUpTKcyumpw5VPhBoyum7dfA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

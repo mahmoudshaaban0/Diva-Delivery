@@ -1,12 +1,12 @@
 import 'dart:async';
 
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/result.dart';
+import 'package:diva_driver/features/auth/data/repositories/auth_repository.dart';
+import 'package:diva_driver/features/auth/presentation/bloc/forgot_password_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/result.dart';
-import 'package:limitless_code_template/features/auth/data/repositories/auth_repository.dart';
-import 'package:limitless_code_template/features/auth/presentation/bloc/forgot_password_state.dart';
 
 @injectable
 class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {

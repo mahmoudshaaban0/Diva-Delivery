@@ -1,15 +1,15 @@
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/design_system/atoms/app_skeleton.dart';
+import 'package:diva_driver/core/design_system/atoms/app_skeleton_box.dart';
+import 'package:diva_driver/core/design_system/atoms/app_svg_icon.dart';
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/formatters/name_formatter.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_skeleton.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_skeleton_box.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_svg_icon.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/formatters/name_formatter.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
 
 /// The courier's photo, or their initials on a tint circle, with the camera
 /// badge for changing it (Figma `Courier/Avatar`). Shimmers while

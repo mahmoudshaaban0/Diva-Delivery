@@ -28,6 +28,12 @@ class AppConstants {
     'token_invalid',
   };
 
+  /// "تعذّر التسليم" reason ids that mean the customer refused the order
+  /// (sent to `/orders/refused`; the others go to `/orders/no-answer`).
+  /// NOTE: stand-in until `/orders/reasons` says which route each reason
+  /// belongs to.
+  static const Set<int> refusedReasonIds = {4};
+
   /// Odoo language codes for the app's languages (`lang` in the API).
   static const String apiLangArabic = 'ar_001';
   static const String apiLangEnglish = 'en_US';

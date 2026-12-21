@@ -1,11 +1,9 @@
-import 'dart:convert';
-import 'dart:io';
-
-import 'package:limitless_code_template/core/constants/app_constants.dart';
-import 'package:limitless_code_template/core/constants/env.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/api_consumer.dart';
-import 'package:limitless_code_template/features/profile/data/models/profile_response_model.dart';
+import 'package:diva_driver/core/constants/app_constants.dart';
+import 'package:diva_driver/core/constants/env.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/api_consumer.dart';
+import 'package:diva_driver/core/uploads/upload_data_source.dart';
+import 'package:diva_driver/features/profile/data/models/profile_response_model.dart';
 
 /// Courier profile API (Odoo JSON-RPC, bearer token). Endpoints come from
 /// `env/<flavor>.json`.
@@ -14,8 +12,9 @@ import 'package:limitless_code_template/features/profile/data/models/profile_res
 /// and answers `{"result": {"success": bool, ...}}` with HTTP 200; a refused
 /// call has `"result": {"success": false, "error": "<code>"}`.
 class ProfileDataSource {
-  ProfileDataSource(this.apiConsumer);
+  ProfileDataSource(this.apiConsumer, this.uploadDataSource);
   final ApiConsumer apiConsumer;
+  final UploadDataSource uploadDataSource;
 
   /// `{"params": {}}` → `{"result": {"success": true, "profile": {...}}}`.
   Future<ProfileResponseModel> getProfile() async {
@@ -33,18 +32,18 @@ class ProfileDataSource {
     );
   }
 
-  /// Sends the photo at [imagePath] base64-encoded:
-  /// `{"params": {"photo": "<base64>"}}`.
+  /// Uploads the photo at [imagePath] ([UploadDataSource]), then sets it
+  /// by its attachment id: `{"params": {"photo": 318215}}`.
   ///
   /// Returns the new `photo_url` when the API sends one, otherwise
   /// [imagePath] so the new photo shows right away (the Odoo image URL
   /// doesn't change after an upload).
   Future<String> updatePhoto(String imagePath) async {
-    final bytes = await File(imagePath).readAsBytes();
+    final attachment = await uploadDataSource.upload(imagePath);
     final response = await apiConsumer.post(
       Env.profilePhotoEndpoint,
       body: {
-        'params': {'photo': base64Encode(bytes)},
+        'params': {'photo': attachment.id},
       },
     );
     final json = response as Map<String, dynamic>? ?? {};

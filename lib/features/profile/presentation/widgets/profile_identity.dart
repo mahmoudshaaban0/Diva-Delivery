@@ -1,12 +1,12 @@
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/molecules/app_status_pill.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/formatters/ltr_formatter.dart';
+import 'package:diva_driver/core/formatters/name_formatter.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/profile/data/models/profile_response_model.dart';
+import 'package:diva_driver/features/profile/presentation/widgets/profile_avatar.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/molecules/app_status_pill.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/formatters/ltr_formatter.dart';
-import 'package:limitless_code_template/core/formatters/name_formatter.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/profile/data/models/profile_response_model.dart';
-import 'package:limitless_code_template/features/profile/presentation/widgets/profile_avatar.dart';
 
 /// Avatar, name, "كابتن توصيل · #DRV-0142" and the duty pill (Figma
 /// "Identity").

@@ -1,5 +1,5 @@
+import 'package:diva_driver/core/constants/app_constants.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:limitless_code_template/core/constants/app_constants.dart';
 
 /// The signed-in courier's session, kept in secure storage (Keychain /
 /// encrypted prefs).

@@ -1,5 +1,5 @@
+import 'package:diva_driver/core/design_system/responsive.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
 import 'package:vector_graphics/vector_graphics.dart';
 
 /// A single-color SVG icon from `assets/vectors/`, tinted at runtime so it

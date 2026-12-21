@@ -1,15 +1,15 @@
+import 'package:diva_driver/core/config/di/injectable.dart';
+import 'package:diva_driver/core/constants/app_constants.dart';
+import 'package:diva_driver/core/cubit/locale_cubit.dart';
+import 'package:diva_driver/core/cubit/theme_cubit.dart';
+import 'package:diva_driver/core/design_system/app_theme.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/routing/app_router.dart';
+import 'package:diva_driver/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart';
-import 'package:limitless_code_template/core/config/di/injectable.dart';
-import 'package:limitless_code_template/core/constants/app_constants.dart';
-import 'package:limitless_code_template/core/cubit/locale_cubit.dart';
-import 'package:limitless_code_template/core/cubit/theme_cubit.dart';
-import 'package:limitless_code_template/core/design_system/app_theme.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/routing/app_router.dart';
-import 'package:limitless_code_template/l10n/app_localizations.dart';
 
 class AppTemplate extends StatelessWidget {
   const AppTemplate({super.key});

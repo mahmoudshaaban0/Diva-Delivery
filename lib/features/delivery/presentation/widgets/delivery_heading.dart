@@ -1,11 +1,11 @@
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/formatters/amount_formatter.dart';
+import 'package:diva_driver/core/formatters/date_formatter.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
+import 'package:diva_driver/features/orders/presentation/widgets/order_status_chip.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/formatters/amount_formatter.dart';
-import 'package:limitless_code_template/core/formatters/date_formatter.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
-import 'package:limitless_code_template/features/orders/presentation/widgets/order_status_chip.dart';
 
 /// Figma Flow 04 "Status Row": a small kicker and a big title at the start,
 /// the status chip at the end.

@@ -2,15 +2,15 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:limitless_code_template/core/config/di/injectable.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_load_error_view.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_page_header.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_toast.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/{{name.snakeCase()}}/presentation/bloc/{{name.snakeCase()}}_cubit.dart';
-import 'package:limitless_code_template/features/{{name.snakeCase()}}/presentation/bloc/{{name.snakeCase()}}_state.dart';
-import 'package:limitless_code_template/features/{{name.snakeCase()}}/presentation/widgets/{{name.snakeCase()}}_skeleton.dart';
+import 'package:diva_driver/core/config/di/injectable.dart';
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/design_system/organisms/app_load_error_view.dart';
+import 'package:diva_driver/core/design_system/organisms/app_page_header.dart';
+import 'package:diva_driver/core/design_system/organisms/app_toast.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/{{name.snakeCase()}}/presentation/bloc/{{name.snakeCase()}}_cubit.dart';
+import 'package:diva_driver/features/{{name.snakeCase()}}/presentation/bloc/{{name.snakeCase()}}_state.dart';
+import 'package:diva_driver/features/{{name.snakeCase()}}/presentation/widgets/{{name.snakeCase()}}_skeleton.dart';
 
 /// {{name.titleCase()}}.
 ///

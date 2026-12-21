@@ -1,5 +1,6 @@
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/features/delivery/data/models/failure_reason_model.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
 
 /// A point on the map.
 typedef MapPoint = ({double latitude, double longitude});
@@ -18,6 +19,9 @@ class DeliveryState extends BaseState<DeliveryState> {
     this.distanceMeters,
     this.arrivedAt,
     this.isOffline = false,
+    this.reasons = const [],
+    this.reasonsStatus = AppStatus.initial,
+    this.failurePhotos = const {},
   });
 
   /// The tapped order first, then the full details. Null until either is
@@ -41,6 +45,14 @@ class DeliveryState extends BaseState<DeliveryState> {
   /// The last failure was a missing connection.
   final bool isOffline;
 
+  /// "تعذّر التسليم" reasons from the server, loaded when the sheet opens.
+  final List<FailureReasonModel> reasons;
+  final AppStatus reasonsStatus;
+
+  /// "تعذّر التسليم" photo files by slot (0 = the door or place, required;
+  /// 1 = extra, optional).
+  final Map<int, String> failurePhotos;
+
   bool get isUpdating => updateStatus == AppStatus.loading;
 
   @override
@@ -54,6 +66,9 @@ class DeliveryState extends BaseState<DeliveryState> {
     double? distanceMeters,
     DateTime? arrivedAt,
     bool? isOffline,
+    List<FailureReasonModel>? reasons,
+    AppStatus? reasonsStatus,
+    Map<int, String>? failurePhotos,
   }) {
     return DeliveryState(
       status: status ?? this.status,
@@ -65,6 +80,9 @@ class DeliveryState extends BaseState<DeliveryState> {
       distanceMeters: distanceMeters ?? this.distanceMeters,
       arrivedAt: arrivedAt ?? this.arrivedAt,
       isOffline: isOffline ?? this.isOffline,
+      reasons: reasons ?? this.reasons,
+      reasonsStatus: reasonsStatus ?? this.reasonsStatus,
+      failurePhotos: failurePhotos ?? this.failurePhotos,
     );
   }
 
@@ -78,5 +96,8 @@ class DeliveryState extends BaseState<DeliveryState> {
     distanceMeters,
     arrivedAt,
     isOffline,
+    reasons,
+    reasonsStatus,
+    failurePhotos,
   ];
 }

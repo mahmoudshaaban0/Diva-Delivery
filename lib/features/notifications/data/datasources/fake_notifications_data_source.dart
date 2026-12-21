@@ -1,8 +1,8 @@
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/network_info.dart';
-import 'package:limitless_code_template/features/notifications/data/datasources/notifications_data_source.dart';
-import 'package:limitless_code_template/features/notifications/data/models/notification_model.dart';
-import 'package:limitless_code_template/features/notifications/data/models/notifications_response_model.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/network_info.dart';
+import 'package:diva_driver/features/notifications/data/datasources/notifications_data_source.dart';
+import 'package:diva_driver/features/notifications/data/models/notification_model.dart';
+import 'package:diva_driver/features/notifications/data/models/notifications_response_model.dart';
 
 /// Offline stand-in used while there is no backend (`BASE_URL` empty), with
 /// the Figma sample notifications. See `NotificationsModule`.

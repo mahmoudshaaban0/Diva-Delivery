@@ -1,10 +1,10 @@
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/result.dart';
+import 'package:diva_driver/features/profile/data/repositories/profile_repository.dart';
+import 'package:diva_driver/features/profile/presentation/bloc/language_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/result.dart';
-import 'package:limitless_code_template/features/profile/data/repositories/profile_repository.dart';
-import 'package:limitless_code_template/features/profile/presentation/bloc/language_state.dart';
 
 /// Saves the picked language on the server ("اللغة" screen). On success the
 /// screen switches the app with `LocaleCubit` and goes back.

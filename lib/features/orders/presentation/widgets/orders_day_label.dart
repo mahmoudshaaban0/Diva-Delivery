@@ -1,7 +1,7 @@
+import 'package:diva_driver/core/formatters/date_formatter.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/orders/presentation/widgets/orders_section_label.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/formatters/date_formatter.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/orders/presentation/widgets/orders_section_label.dart';
 
 /// Title of a day of past orders: "اليوم · 15 نوفمبر", "أمس · 14 نوفمبر",
 /// or just "13 نوفمبر".

@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// The application title
   ///
   /// In en, this message translates to:
-  /// **'Limitless Code'**
+  /// **'Diva Driver'**
   String get appTitle;
 
   /// No description provided for @hello.
@@ -1886,17 +1886,41 @@ abstract class AppLocalizations {
   /// **'Pick the reason so the operations team knows.'**
   String get deliveryFailedText;
 
-  /// No description provided for @deliveryReasonNoAnswer.
+  /// No description provided for @deliveryReasonsLoadError.
   ///
   /// In en, this message translates to:
-  /// **'The customer didn\'t answer'**
-  String get deliveryReasonNoAnswer;
+  /// **'Couldn\'t load the reasons. Try again.'**
+  String get deliveryReasonsLoadError;
 
-  /// No description provided for @deliveryReasonRejected.
+  /// No description provided for @photoOptional.
   ///
   /// In en, this message translates to:
-  /// **'The customer refused the order'**
-  String get deliveryReasonRejected;
+  /// **'Optional'**
+  String get photoOptional;
+
+  /// No description provided for @deliveryFailedPhotosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo proof'**
+  String get deliveryFailedPhotosTitle;
+
+  /// No description provided for @deliveryFailedPhotosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Take at least one photo of the door or the place'**
+  String get deliveryFailedPhotosHint;
+
+  /// No description provided for @deliveryFailedPhotoPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Door or place'**
+  String get deliveryFailedPhotoPlace;
+
+  /// No description provided for @deliveryFailedPhotoExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra photo'**
+  String get deliveryFailedPhotoExtra;
 
   /// No description provided for @deliveryFailedAction.
   ///
@@ -2141,7 +2165,7 @@ abstract class AppLocalizations {
   /// No description provided for @handoverProofTipBusiness.
   ///
   /// In en, this message translates to:
-  /// **'Photograph the storefront with its name visible, then the invoice signed by the receiver'**
+  /// **'Photograph the order at handover, then the storefront with its name visible, then the invoice signed by the receiver'**
   String get handoverProofTipBusiness;
 
   /// No description provided for @handoverPhotoOrder.
@@ -2185,30 +2209,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retake'**
   String get handoverRetake;
-
-  /// No description provided for @handoverUploading.
-  ///
-  /// In en, this message translates to:
-  /// **'Uploading {percent}%'**
-  String handoverUploading(String percent);
-
-  /// No description provided for @handoverDontClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Don\'t close the app'**
-  String get handoverDontClose;
-
-  /// No description provided for @handoverUploadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload failed'**
-  String get handoverUploadFailed;
-
-  /// No description provided for @handoverUploadLater.
-  ///
-  /// In en, this message translates to:
-  /// **'You can continue, we\'ll upload the photos once you\'re back online'**
-  String get handoverUploadLater;
 
   /// No description provided for @handoverConfirmTitle.
   ///

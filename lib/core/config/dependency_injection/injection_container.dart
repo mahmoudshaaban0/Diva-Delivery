@@ -1,5 +1,5 @@
 // import 'package:get_it/get_it.dart';
-// import 'package:limitless_code_template/core/config/di/injectable.dart';
+// import 'package:diva_driver/core/config/di/injectable.dart';
 
 // import 'package:get_it/get_it.dart';
 

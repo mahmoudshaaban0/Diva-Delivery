@@ -1,31 +1,28 @@
-import 'dart:async';
-
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/formatters/amount_formatter.dart';
+import 'package:diva_driver/core/formatters/phone_formatter.dart';
+import 'package:diva_driver/core/networking/result.dart';
+import 'package:diva_driver/core/services/call_service.dart';
+import 'package:diva_driver/core/services/image_picker_service.dart';
+import 'package:diva_driver/core/services/location_service.dart';
+import 'package:diva_driver/core/services/permission_service.dart';
+import 'package:diva_driver/features/delivery/data/models/proof_photo_model.dart';
+import 'package:diva_driver/features/delivery/data/repositories/delivery_repository.dart';
+import 'package:diva_driver/features/delivery/presentation/bloc/handover_state.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
+import 'package:diva_driver/features/orders/data/models/orders_response_model.dart';
+import 'package:diva_driver/features/orders/data/repositories/orders_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/formatters/amount_formatter.dart';
-import 'package:limitless_code_template/core/formatters/phone_formatter.dart';
-import 'package:limitless_code_template/core/networking/network_info.dart';
-import 'package:limitless_code_template/core/networking/result.dart';
-import 'package:limitless_code_template/core/services/call_service.dart';
-import 'package:limitless_code_template/core/services/image_picker_service.dart';
-import 'package:limitless_code_template/core/services/permission_service.dart';
-import 'package:limitless_code_template/features/delivery/data/models/handover_request_model.dart';
-import 'package:limitless_code_template/features/delivery/data/models/proof_photo_model.dart';
-import 'package:limitless_code_template/features/delivery/data/repositories/delivery_repository.dart';
-import 'package:limitless_code_template/features/delivery/presentation/bloc/handover_state.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
-import 'package:limitless_code_template/features/orders/data/models/orders_response_model.dart';
-import 'package:limitless_code_template/features/orders/data/repositories/orders_repository.dart';
 
 /// What happened when the courier tapped a photo slot.
 enum HandoverCapture { captured, cancelled, cameraDenied }
 
 /// Flow 05 "التسليم والتحصيل": collection (unpaid cash on delivery only) →
-/// proof photos → confirm → done. Each photo uploads as soon as it's
-/// taken; failed ones are sent again when the connection comes back and
-/// before the handover.
+/// proof photos → confirm → done. The photos stay on the device until the
+/// final swipe, which sends the collection (`/collect-payment`) and then
+/// the handover with the photos (`/delivered`).
 @injectable
 class HandoverCubit extends Cubit<HandoverState> {
   HandoverCubit(
@@ -33,7 +30,7 @@ class HandoverCubit extends Cubit<HandoverState> {
     this._ordersRepository,
     this._permissionService,
     this._imagePickerService,
-    this._networkInfo,
+    this._locationService,
     this._callService,
   ) : super(const HandoverState());
 
@@ -41,16 +38,12 @@ class HandoverCubit extends Cubit<HandoverState> {
   final OrdersRepository _ordersRepository;
   final PermissionService _permissionService;
   final ImagePickerService _imagePickerService;
-  final NetworkInfo _networkInfo;
+  final LocationService _locationService;
   final CallService _callService;
-  StreamSubscription<void>? _reconnected;
 
   /// Starts on the collection step for unpaid cash orders, otherwise on
   /// the photos. Without [order] (opened from a link), loads it first.
   Future<void> start(String id, OrderModel? order) async {
-    _reconnected = _networkInfo.onReconnected.listen(
-      (_) => unawaited(retryFailedUploads()),
-    );
     if (order != null) {
       emit(
         state.copyWith(
@@ -135,7 +128,7 @@ class HandoverCubit extends Cubit<HandoverState> {
   }
 
   /// Opens the rear camera (camera only: proof must be taken on the spot)
-  /// and starts uploading the photo. Taking a photo again replaces it.
+  /// and keeps the photo. Taking a photo again replaces it.
   Future<HandoverCapture> capture(ProofPhotoKind kind) async {
     if (!await _permissionService.requestCamera()) {
       return HandoverCapture.cameraDenied;
@@ -153,119 +146,54 @@ class HandoverCubit extends Cubit<HandoverState> {
         },
       ),
     );
-    unawaited(uploadPhoto(kind));
     return HandoverCapture.captured;
   }
 
   /// The app's page in the system settings (camera turned off).
   Future<bool> openSettings() => _permissionService.openSettings();
 
-  /// Uploads the photo of [kind] (again, after a failure). Progress and the
-  /// result are dropped when the photo was retaken meanwhile.
-  Future<void> uploadPhoto(ProofPhotoKind kind) async {
-    final order = state.order;
-    final photo = state.photos[kind];
-    if (order == null || photo == null) return;
-    emit(
-      state.copyWith(
-        isOffline: false,
-        photos: {
-          ...state.photos,
-          kind: photo.copyWith(
-            status: ProofUploadStatus.uploading,
-            progress: 0,
-          ),
-        },
-      ),
-    );
-    final result = await _deliveryRepository.uploadProofPhoto(
-      orderId: order.id,
-      kind: kind,
-      imagePath: photo.path,
-      onProgress: (progress) {
-        final current = state.photos[kind];
-        if (isClosed || current == null || current.path != photo.path) return;
-        emit(
-          state.copyWith(
-            photos: {
-              ...state.photos,
-              kind: current.copyWith(progress: progress),
-            },
-          ),
-        );
-      },
-    );
-    final current = state.photos[kind];
-    if (isClosed || current == null || current.path != photo.path) return;
-    switch (result) {
-      case Success(:final data):
-        emit(
-          state.copyWith(
-            photos: {
-              ...state.photos,
-              kind: current.copyWith(
-                status: ProofUploadStatus.uploaded,
-                progress: 1,
-                id: data.id,
-              ),
-            },
-          ),
-        );
-      case Error(:final exception):
-        emit(
-          state.copyWith(
-            isOffline: exception is NoInternetConnectionException,
-            errorMessage: exception is ServerException
-                ? exception.message
-                : exception.toString(),
-            photos: {
-              ...state.photos,
-              kind: current.copyWith(status: ProofUploadStatus.failed),
-            },
-          ),
-        );
-    }
-  }
-
-  /// Sends every failed photo again (connection back, or before the
-  /// handover).
-  Future<void> retryFailedUploads() async {
-    final failed = [
-      for (final photo in state.photos.values)
-        if (photo.status == ProofUploadStatus.failed) photo.kind,
-    ];
-    await Future.wait([for (final kind in failed) uploadPhoto(kind)]);
-  }
-
-  /// "اسحب لتأكيد التسليم": makes sure every photo is uploaded, then
-  /// closes the order and looks up the next one.
+  /// "اسحب لتأكيد التسليم": records the collection (once, so a retry
+  /// skips it), then closes the order with the photos and looks up the
+  /// next one.
   Future<void> submit() async {
     final order = state.order;
     if (order == null || state.isSubmitting) return;
     emit(state.copyWith(submitStatus: AppStatus.loading, isOffline: false));
-    await retryFailedUploads();
-    if (isClosed) return;
-    final kinds = state.requiredKinds;
-    final missing = kinds.any(
-      (kind) => state.photos[kind]?.status != ProofUploadStatus.uploaded,
-    );
-    if (missing) {
-      emit(
-        state.copyWith(
-          submitStatus: AppStatus.failure,
-          isOffline: !await _networkInfo.isConnected,
-        ),
-      );
-      return;
-    }
-    final result = await _deliveryRepository.deliver(
-      HandoverRequestModel(
+    if (state.needsCollection && !state.isPaymentCollected) {
+      final collected = await _deliveryRepository.collectPayment(
         orderId: order.id,
-        collectionMethod: state.needsCollection ? state.method : null,
-        collectedAmount: state.collectedAmount,
-        note: state.isBankTransfer ? '' : state.note,
-        photoIds: {for (final kind in kinds) kind: state.photos[kind]!.id},
-      ),
+        method: state.method,
+        receiptPath: state.isBankTransfer
+            ? state.photos[ProofPhotoKind.transferReceipt]?.path
+            : null,
+      );
+      if (isClosed) return;
+      switch (collected) {
+        case Success():
+          emit(state.copyWith(isPaymentCollected: true));
+        case Error(:final exception):
+          emit(
+            state.copyWith(
+              submitStatus: AppStatus.failure,
+              isOffline: exception is NoInternetConnectionException,
+              errorMessage: exception is ServerException
+                  ? exception.message
+                  : exception.toString(),
+            ),
+          );
+          return;
+      }
+    }
+    final position = await _locationService.currentPosition();
+    if (isClosed) return;
+    final result = await _deliveryRepository.delivered(
+      orderId: order.id,
+      photoPaths: {
+        for (final kind in state.proofKinds)
+          if (state.photos[kind] case final photo?) kind: photo.path,
+      },
+      latitude: position?.latitude,
+      longitude: position?.longitude,
     );
     if (isClosed) return;
     switch (result) {
@@ -306,10 +234,4 @@ class HandoverCubit extends Cubit<HandoverState> {
   /// Calls the next order's customer. False when no app could call.
   Future<bool> callCustomer(OrderModel order) =>
       _callService.call(PhoneFormatter.saudiDisplay(order.phone));
-
-  @override
-  Future<void> close() async {
-    await _reconnected?.cancel();
-    await super.close();
-  }
 }

@@ -1,34 +1,34 @@
 import 'dart:async';
 
+import 'package:diva_driver/core/config/di/injectable.dart';
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/design_system/organisms/app_bottom_sheet.dart';
+import 'package:diva_driver/core/design_system/organisms/app_load_error_view.dart';
+import 'package:diva_driver/core/design_system/organisms/app_page_header.dart';
+import 'package:diva_driver/core/design_system/organisms/app_toast.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/routing/app_routes.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/delivery/data/models/proof_photo_model.dart';
+import 'package:diva_driver/features/delivery/presentation/bloc/handover_cubit.dart';
+import 'package:diva_driver/features/delivery/presentation/bloc/handover_state.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/handover_bank_step.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/handover_camera_sheet.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/handover_cash_step.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/handover_confirm_step.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/handover_done_view.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/handover_footer.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/handover_header.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/handover_method_step.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/handover_proof_step.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/handover_skeleton.dart';
+import 'package:diva_driver/features/delivery/presentation/widgets/handover_stepper.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:limitless_code_template/core/config/di/injectable.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_bottom_sheet.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_load_error_view.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_page_header.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_toast.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/routing/app_routes.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/delivery/data/models/proof_photo_model.dart';
-import 'package:limitless_code_template/features/delivery/presentation/bloc/handover_cubit.dart';
-import 'package:limitless_code_template/features/delivery/presentation/bloc/handover_state.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/handover_bank_step.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/handover_camera_sheet.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/handover_cash_step.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/handover_confirm_step.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/handover_done_view.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/handover_footer.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/handover_header.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/handover_method_step.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/handover_proof_step.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/handover_skeleton.dart';
-import 'package:limitless_code_template/features/delivery/presentation/widgets/handover_stepper.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
 
 /// Figma: Flow 05 · "التسليم والتحصيل" (without the location check).
 /// Opened from "تم التسليم" on the delivery screen. One screen walks
@@ -126,18 +126,6 @@ class _HandoverScreenState extends State<HandoverScreen> {
     }
   }
 
-  void _onUploadFailed(BuildContext context, HandoverState state) {
-    context.showToast(
-      message: state.isOffline
-          ? context.localizations.noInternetConnection
-          : context.localizations.handoverUploadFailed,
-      iconAsset: state.isOffline ? Assets.vectorsIcWifiOff20 : null,
-      actionLabel: context.localizations.retry,
-      onAction: () => unawaited(_cubit.retryFailedUploads()),
-      bottomMargin: AppToast.aboveFooterMargin,
-    );
-  }
-
   void _onSubmitFailed(BuildContext context, HandoverState state) {
     context.showToast(
       message: state.isOffline
@@ -160,17 +148,6 @@ class _HandoverScreenState extends State<HandoverScreen> {
             listenWhen: (previous, current) =>
                 previous.cashText != current.cashText,
             listener: _onStateChanged,
-          ),
-          BlocListener<HandoverCubit, HandoverState>(
-            listenWhen: (previous, current) =>
-                current.photos.values.any(
-                  (photo) =>
-                      photo.status == ProofUploadStatus.failed &&
-                      previous.photos[photo.kind]?.status !=
-                          ProofUploadStatus.failed,
-                ) &&
-                !current.isSubmitting,
-            listener: _onUploadFailed,
           ),
           BlocListener<HandoverCubit, HandoverState>(
             listenWhen: (previous, current) =>
@@ -291,11 +268,6 @@ class _HandoverScreenState extends State<HandoverScreen> {
                                             ProofPhotoKind.transferReceipt,
                                           ),
                                         ),
-                                        onRetry: () => unawaited(
-                                          _cubit.uploadPhoto(
-                                            ProofPhotoKind.transferReceipt,
-                                          ),
-                                        ),
                                       ),
                                       HandoverStep.proof => HandoverProofStep(
                                         kinds: state.proofKinds,
@@ -305,8 +277,6 @@ class _HandoverScreenState extends State<HandoverScreen> {
                                             CustomerType.business,
                                         onCapture: (kind) =>
                                             unawaited(_onCapture(kind)),
-                                        onRetry: (kind) =>
-                                            unawaited(_cubit.uploadPhoto(kind)),
                                       ),
                                       HandoverStep.confirm ||
                                       HandoverStep.done => HandoverConfirmStep(

@@ -1,10 +1,10 @@
+import 'package:diva_driver/core/design_system/atoms/app_skeleton.dart';
+import 'package:diva_driver/core/design_system/atoms/app_skeleton_box.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/design_system/tokens/app_radius.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_skeleton.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_skeleton_box.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_radius.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
 
 /// One order-card placeholder (Figma `Courier/Skeleton` › Order Card):
 /// name and code bars with the status chip, two meta bars and the footer.

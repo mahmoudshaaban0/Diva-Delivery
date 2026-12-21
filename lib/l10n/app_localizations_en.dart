@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Limitless Code';
+  String get appTitle => 'Diva Driver';
 
   @override
   String get hello => 'Hello';
@@ -1091,10 +1091,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'Pick the reason so the operations team knows.';
 
   @override
-  String get deliveryReasonNoAnswer => 'The customer didn\'t answer';
+  String get deliveryReasonsLoadError =>
+      'Couldn\'t load the reasons. Try again.';
 
   @override
-  String get deliveryReasonRejected => 'The customer refused the order';
+  String get photoOptional => 'Optional';
+
+  @override
+  String get deliveryFailedPhotosTitle => 'Photo proof';
+
+  @override
+  String get deliveryFailedPhotosHint =>
+      'Take at least one photo of the door or the place';
+
+  @override
+  String get deliveryFailedPhotoPlace => 'Door or place';
+
+  @override
+  String get deliveryFailedPhotoExtra => 'Extra photo';
 
   @override
   String get deliveryFailedAction => 'Confirm';
@@ -1232,7 +1246,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get handoverProofTipBusiness =>
-      'Photograph the storefront with its name visible, then the invoice signed by the receiver';
+      'Photograph the order at handover, then the storefront with its name visible, then the invoice signed by the receiver';
 
   @override
   String get handoverPhotoOrder => 'Order photo';
@@ -1254,21 +1268,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get handoverRetake => 'Retake';
-
-  @override
-  String handoverUploading(String percent) {
-    return 'Uploading $percent%';
-  }
-
-  @override
-  String get handoverDontClose => 'Don\'t close the app';
-
-  @override
-  String get handoverUploadFailed => 'Upload failed';
-
-  @override
-  String get handoverUploadLater =>
-      'You can continue, we\'ll upload the photos once you\'re back online';
 
   @override
   String get handoverConfirmTitle => 'Confirm delivery';

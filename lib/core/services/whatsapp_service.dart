@@ -1,5 +1,5 @@
+import 'package:diva_driver/core/formatters/phone_formatter.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/formatters/phone_formatter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Opens a WhatsApp chat (the app if installed, else the web page).

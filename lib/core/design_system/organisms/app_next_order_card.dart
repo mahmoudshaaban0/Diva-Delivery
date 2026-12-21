@@ -1,14 +1,14 @@
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/design_system/atoms/app_circle_icon_button.dart';
+import 'package:diva_driver/core/design_system/atoms/app_filled_button.dart';
+import 'package:diva_driver/core/design_system/atoms/app_price.dart';
+import 'package:diva_driver/core/design_system/atoms/app_svg_icon.dart';
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/design_system/tokens/app_radius.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_circle_icon_button.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_filled_button.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_price.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_svg_icon.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_radius.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
 
 /// Figma `Courier/Next Order Card`: the current or next order on a dark
 /// card — kicker, customer, meta line, the cash to collect, and direct

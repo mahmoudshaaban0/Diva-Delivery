@@ -1,6 +1,6 @@
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/design_system/tokens/app_spacing.dart';
 import 'package:flutter/widgets.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_spacing.dart';
 
 abstract final class AppInsets {
   static const EdgeInsets zero = EdgeInsets.zero;

@@ -1,11 +1,11 @@
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/network_info.dart';
+import 'package:diva_driver/features/home/data/datasources/home_data_source.dart';
+import 'package:diva_driver/features/home/data/models/announcement_model.dart';
+import 'package:diva_driver/features/home/data/models/home_response_model.dart';
+import 'package:diva_driver/features/home/data/models/start_day_response_model.dart';
+import 'package:diva_driver/features/home/data/models/warehouse_model.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/network_info.dart';
-import 'package:limitless_code_template/features/home/data/datasources/home_data_source.dart';
-import 'package:limitless_code_template/features/home/data/models/announcement_model.dart';
-import 'package:limitless_code_template/features/home/data/models/home_response_model.dart';
-import 'package:limitless_code_template/features/home/data/models/start_day_response_model.dart';
-import 'package:limitless_code_template/features/home/data/models/warehouse_model.dart';
 
 /// Offline stand-in used while there is no backend (`BASE_URL` empty), with
 /// the Figma sample data. See `HomeModule`.

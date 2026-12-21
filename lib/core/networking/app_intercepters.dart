@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:limitless_code_template/core/constants/app_constants.dart';
-import 'package:limitless_code_template/core/routing/app_router.dart';
-import 'package:limitless_code_template/core/routing/app_routes.dart';
-import 'package:limitless_code_template/core/storage/auth_token_storage.dart';
+import 'package:diva_driver/core/constants/app_constants.dart';
+import 'package:diva_driver/core/routing/app_router.dart';
+import 'package:diva_driver/core/routing/app_routes.dart';
+import 'package:diva_driver/core/storage/auth_token_storage.dart';
 
 class AppInterceptors extends Interceptor {
   AppInterceptors(this._tokenStorage);
@@ -14,7 +14,10 @@ class AppInterceptors extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     options.headers[AppConstants.accept] = AppConstants.applicationJson;
-    options.headers[AppConstants.contentType] = AppConstants.applicationJson;
+    // Uploads (FormData) keep the multipart content type Dio gives them.
+    if (options.data is! FormData) {
+      options.headers[AppConstants.contentType] = AppConstants.applicationJson;
+    }
     final token = _tokenStorage.token;
     if (token != null &&
         token.isNotEmpty &&

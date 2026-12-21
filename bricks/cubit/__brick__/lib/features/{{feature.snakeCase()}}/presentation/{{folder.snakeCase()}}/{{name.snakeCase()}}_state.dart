@@ -1,4 +1,4 @@
-import 'package:limitless_code_template/core/cubit/base_state.dart';
+import 'package:diva_driver/core/cubit/base_state.dart';
 
 class {{name.pascalCase()}}State extends BaseState<{{name.pascalCase()}}State> {
   const {{name.pascalCase()}}State({super.status, super.errorMessage});

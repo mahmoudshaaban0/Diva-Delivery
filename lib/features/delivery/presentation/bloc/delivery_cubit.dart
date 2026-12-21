@@ -1,23 +1,28 @@
 import 'dart:async';
 
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/formatters/address_formatter.dart';
+import 'package:diva_driver/core/formatters/phone_formatter.dart';
+import 'package:diva_driver/core/networking/result.dart';
+import 'package:diva_driver/core/services/call_service.dart';
+import 'package:diva_driver/core/services/directions_service.dart';
+import 'package:diva_driver/core/services/image_picker_service.dart';
+import 'package:diva_driver/core/services/location_service.dart';
+import 'package:diva_driver/core/services/permission_service.dart';
+import 'package:diva_driver/core/services/whatsapp_service.dart';
+import 'package:diva_driver/features/delivery/data/models/failure_reason_model.dart';
+import 'package:diva_driver/features/delivery/data/repositories/delivery_repository.dart';
+import 'package:diva_driver/features/delivery/presentation/bloc/delivery_state.dart';
+import 'package:diva_driver/features/delivery/presentation/bloc/handover_cubit.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
+import 'package:diva_driver/features/orders/data/repositories/orders_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/formatters/address_formatter.dart';
-import 'package:limitless_code_template/core/formatters/phone_formatter.dart';
-import 'package:limitless_code_template/core/networking/result.dart';
-import 'package:limitless_code_template/core/services/call_service.dart';
-import 'package:limitless_code_template/core/services/directions_service.dart';
-import 'package:limitless_code_template/core/services/location_service.dart';
-import 'package:limitless_code_template/core/services/whatsapp_service.dart';
-import 'package:limitless_code_template/features/delivery/data/repositories/delivery_repository.dart';
-import 'package:limitless_code_template/features/delivery/presentation/bloc/delivery_state.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
-import 'package:limitless_code_template/features/orders/data/repositories/orders_repository.dart';
 
 /// Flow 04: مع الكابتن → في الطريق → تم الوصول → تم التسليم / تعذّر.
-/// No location check: the courier sends each step himself.
+/// No location check: the courier sends each step, with his position when
+/// it's known.
 @injectable
 class DeliveryCubit extends Cubit<DeliveryState> {
   DeliveryCubit(
@@ -27,6 +32,8 @@ class DeliveryCubit extends Cubit<DeliveryState> {
     this._callService,
     this._whatsAppService,
     this._directionsService,
+    this._permissionService,
+    this._imagePickerService,
   ) : super(const DeliveryState());
 
   final DeliveryRepository _deliveryRepository;
@@ -35,6 +42,8 @@ class DeliveryCubit extends Cubit<DeliveryState> {
   final CallService _callService;
   final WhatsAppService _whatsAppService;
   final DirectionsService _directionsService;
+  final PermissionService _permissionService;
+  final ImagePickerService _imagePickerService;
   StreamSubscription<MapPoint>? _position;
 
   /// Shows [order] (the tapped list item) right away, loads the full
@@ -80,7 +89,26 @@ class DeliveryCubit extends Cubit<DeliveryState> {
     }
   }
 
-  /// Sends one delivery step. Ignored while another one runs.
+  /// The "تعذّر التسليم" reasons. Loaded once; skipped while loading or
+  /// after a success.
+  Future<void> loadReasons() async {
+    if (state.reasonsStatus == AppStatus.loading ||
+        state.reasonsStatus == AppStatus.success) {
+      return;
+    }
+    emit(state.copyWith(reasonsStatus: AppStatus.loading));
+    final result = await _deliveryRepository.getReasons();
+    switch (result) {
+      case Success(:final data):
+        emit(state.copyWith(reasonsStatus: AppStatus.success, reasons: data));
+      case Error():
+        emit(state.copyWith(reasonsStatus: AppStatus.failure));
+    }
+  }
+
+  /// Sends "ابدأ الملاحة" ([OrderStatus.onTheWay]) or "تم الوصول"
+  /// ([OrderStatus.arrived]) with the courier's position. Ignored while
+  /// another step runs.
   Future<void> updateStatus(OrderStatus status) async {
     final order = state.order;
     if (order == null || state.isUpdating) return;
@@ -91,10 +119,18 @@ class DeliveryCubit extends Cubit<DeliveryState> {
         isOffline: false,
       ),
     );
-    final result = await _deliveryRepository.updateStatus(
-      orderId: order.id,
-      status: status,
-    );
+    final position = state.courier ?? await _locationService.currentPosition();
+    final result = status == OrderStatus.onTheWay
+        ? await _deliveryRepository.goToCustomer(
+            orderId: order.id,
+            latitude: position?.latitude,
+            longitude: position?.longitude,
+          )
+        : await _deliveryRepository.arrived(
+            orderId: order.id,
+            latitude: position?.latitude,
+            longitude: position?.longitude,
+          );
     switch (result) {
       case Success(:final data):
         emit(
@@ -104,6 +140,70 @@ class DeliveryCubit extends Cubit<DeliveryState> {
             arrivedAt: data.status == OrderStatus.arrived
                 ? DateTime.now()
                 : null,
+          ),
+        );
+      case Error(:final exception):
+        emit(
+          state.copyWith(
+            updateStatus: AppStatus.failure,
+            isOffline: exception is NoInternetConnectionException,
+            errorMessage: exception is ServerException
+                ? exception.message
+                : exception.toString(),
+          ),
+        );
+    }
+  }
+
+  /// "تعذّر التسليم" photo for [slot]: opens the rear camera (camera only,
+  /// proof must be taken on the spot). Taking it again replaces it.
+  Future<HandoverCapture> captureFailurePhoto(int slot) async {
+    if (!await _permissionService.requestCamera()) {
+      return HandoverCapture.cameraDenied;
+    }
+    final path = await _imagePickerService.pick(
+      ImagePickSource.camera,
+      rearCamera: true,
+    );
+    if (path == null || isClosed) return HandoverCapture.cancelled;
+    emit(state.copyWith(failurePhotos: {...state.failurePhotos, slot: path}));
+    return HandoverCapture.captured;
+  }
+
+  /// The app's page in the system settings (camera turned off).
+  Future<bool> openSettings() => _permissionService.openSettings();
+
+  /// "تعذّر التسليم" with the picked [reason] (no answer or refused) and
+  /// the photos taken. Ignored while another step runs.
+  Future<void> reportFailure(FailureReasonModel reason) async {
+    final order = state.order;
+    if (order == null || state.isUpdating) return;
+    emit(
+      state.copyWith(
+        updateStatus: AppStatus.loading,
+        pendingStatus: reason.isRefusal
+            ? OrderStatus.rejected
+            : OrderStatus.noAnswer,
+        isOffline: false,
+      ),
+    );
+    final position = state.courier ?? await _locationService.currentPosition();
+    final result = await _deliveryRepository.reportFailure(
+      orderId: order.id,
+      reason: reason,
+      photoPaths: [
+        for (final slot in state.failurePhotos.keys.toList()..sort())
+          state.failurePhotos[slot]!,
+      ],
+      latitude: position?.latitude,
+      longitude: position?.longitude,
+    );
+    switch (result) {
+      case Success(:final data):
+        emit(
+          state.copyWith(
+            updateStatus: AppStatus.success,
+            order: order.copyWith(status: data.status),
           ),
         );
       case Error(:final exception):

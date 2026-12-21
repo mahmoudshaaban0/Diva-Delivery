@@ -10,7 +10,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'ليمتلس كود';
+  String get appTitle => 'ديفا درايفر';
 
   @override
   String get hello => 'مرحباً';
@@ -847,7 +847,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ordersCollect => 'تحصيل';
 
   @override
-  String get ordersContinueNavigation => 'متابعة الملاحة';
+  String get ordersContinueNavigation => 'تابع على الخريطة';
 
   @override
   String get callCustomer => 'اتصال بالعميل';
@@ -1054,7 +1054,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deliveryKickerOnTheWay => 'في الطريق إلى العميل';
 
   @override
-  String get deliveryTitleOnTheWay => 'تابع الملاحة إلى العميل';
+  String get deliveryTitleOnTheWay => 'اتبع الخريطة إلى العميل';
 
   @override
   String get deliveryKickerArrived => 'وصلت لموقع العميل';
@@ -1073,7 +1073,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get deliveryStartNavigation => 'ابدأ الملاحة';
+  String get deliveryStartNavigation => 'افتح الخريطة';
 
   @override
   String get deliveryStartHint => 'يتحوّل الطلب إلى «في الطريق» عند البدء';
@@ -1082,7 +1082,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deliverySwipeToArrive => 'اسحب لتأكيد الوصول';
 
   @override
-  String get deliveryContinueNavigation => 'متابعة الملاحة';
+  String get deliveryContinueNavigation => 'تابع على الخريطة';
 
   @override
   String get deliveryDelivered => 'تم التسليم';
@@ -1103,10 +1103,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deliveryFailedText => 'اختر السبب ليصل لفريق العمليات.';
 
   @override
-  String get deliveryReasonNoAnswer => 'العميل لم يرد';
+  String get deliveryReasonsLoadError => 'تعذّر تحميل الأسباب. حاول مرة أخرى.';
 
   @override
-  String get deliveryReasonRejected => 'العميل رفض الطلب';
+  String get photoOptional => 'اختيارية';
+
+  @override
+  String get deliveryFailedPhotosTitle => 'إثبات المحاولة';
+
+  @override
+  String get deliveryFailedPhotosHint =>
+      'التقط صورة واحدة على الأقل للباب أو المكان';
+
+  @override
+  String get deliveryFailedPhotoPlace => 'الباب أو المكان';
+
+  @override
+  String get deliveryFailedPhotoExtra => 'صورة إضافية';
 
   @override
   String get deliveryFailedAction => 'تأكيد';
@@ -1240,7 +1253,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get handoverProofTipBusiness =>
-      'صوّر واجهة المحل بحيث يظهر اسمه، ثم الفاتورة بعد توقيع المستلم';
+      'صوّر الطلب عند التسليم، ثم واجهة المحل بحيث يظهر اسمه، ثم الفاتورة بعد توقيع المستلم';
 
   @override
   String get handoverPhotoOrder => 'صورة الطلب';
@@ -1262,21 +1275,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get handoverRetake => 'إعادة';
-
-  @override
-  String handoverUploading(String percent) {
-    return 'جارٍ الرفع $percent%';
-  }
-
-  @override
-  String get handoverDontClose => 'لا تغلق التطبيق';
-
-  @override
-  String get handoverUploadFailed => 'فشل الرفع';
-
-  @override
-  String get handoverUploadLater =>
-      'يمكنك المتابعة، وسنرفع الصور فور عودة الاتصال';
 
   @override
   String get handoverConfirmTitle => 'تأكيد التسليم';

@@ -1,7 +1,7 @@
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_connection_banner.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
-import 'package:limitless_code_template/features/orders/data/models/orders_response_model.dart';
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/design_system/organisms/app_connection_banner.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
+import 'package:diva_driver/features/orders/data/models/orders_response_model.dart';
 
 /// "ترتيب الطلبات" options (current orders only).
 enum OrdersSort {

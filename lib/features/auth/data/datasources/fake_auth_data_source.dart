@@ -1,9 +1,9 @@
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/network_info.dart';
-import 'package:limitless_code_template/features/auth/data/datasources/auth_data_source.dart';
-import 'package:limitless_code_template/features/auth/data/models/auth_response_model.dart';
-import 'package:limitless_code_template/features/auth/data/models/otp_sent_model.dart';
-import 'package:limitless_code_template/features/auth/data/models/reset_link_sent_model.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/network_info.dart';
+import 'package:diva_driver/features/auth/data/datasources/auth_data_source.dart';
+import 'package:diva_driver/features/auth/data/models/auth_response_model.dart';
+import 'package:diva_driver/features/auth/data/models/otp_sent_model.dart';
+import 'package:diva_driver/features/auth/data/models/reset_link_sent_model.dart';
 
 /// Offline stand-in used while there is no backend (`BASE_URL` empty), so the
 /// auth flows can be clicked through. See `AuthModule`.

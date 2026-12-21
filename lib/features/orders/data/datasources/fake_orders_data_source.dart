@@ -1,9 +1,9 @@
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/network_info.dart';
-import 'package:limitless_code_template/features/orders/data/datasources/orders_data_source.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_details_model.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
-import 'package:limitless_code_template/features/orders/data/models/orders_response_model.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/network_info.dart';
+import 'package:diva_driver/features/orders/data/datasources/orders_data_source.dart';
+import 'package:diva_driver/features/orders/data/models/order_details_model.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
+import 'package:diva_driver/features/orders/data/models/orders_response_model.dart';
 
 /// Offline stand-in used while there is no backend (`BASE_URL` empty), with
 /// the Figma sample orders. See `OrdersModule`.

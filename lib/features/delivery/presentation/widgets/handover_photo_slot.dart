@@ -1,44 +1,43 @@
 import 'dart:io';
 
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/design_system/atoms/app_dashed_border.dart';
+import 'package:diva_driver/core/design_system/atoms/app_svg_icon.dart';
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/design_system/tokens/app_radius.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_dashed_border.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_svg_icon.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_radius.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/delivery/presentation/bloc/handover_state.dart';
 
-/// Figma `Courier/Photo Slot`: Empty (مطلوبة) · Uploading (progress) ·
-/// Captured (tick + "إعادة") · Failed ("فشل الرفع" + "إعادة المحاولة").
+/// Figma `Courier/Photo Slot`: Empty (مطلوبة) · Captured (tick +
+/// "إعادة"). Photos are sent with the final request (handover, or a
+/// failed delivery), so the slot has no upload states.
 class HandoverPhotoSlot extends StatelessWidget {
   const HandoverPhotoSlot({
     required this.label,
-    required this.photo,
+    required this.path,
     required this.onCapture,
-    required this.onRetry,
+    this.isRequired = true,
     super.key,
   });
 
   final String label;
 
-  /// Null until the courier takes it.
-  final ProofPhoto? photo;
+  /// The photo file on the device; null until the courier takes it.
+  final String? path;
+
+  /// The empty slot's caption: "مطلوبة" or "اختيارية".
+  final bool isRequired;
 
   /// Opens the camera (empty slot, or "إعادة" to retake).
   final VoidCallback onCapture;
-
-  /// Uploads a failed photo again.
-  final VoidCallback onRetry;
 
   static const double _height = 132;
 
   @override
   Widget build(BuildContext context) {
-    final current = photo;
-    final status = current?.status;
+    final current = path;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -94,108 +93,45 @@ class HandoverPhotoSlot extends StatelessWidget {
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               borderRadius: AppRadius.r20,
-              border: status == ProofUploadStatus.failed
-                  ? Border.all(color: context.colors.systemRed, width: 2)
-                  : Border.all(color: context.colors.surfaceStroke),
+              border: Border.all(color: context.colors.surfaceStroke),
             ),
             child: Stack(
               fit: StackFit.expand,
               children: [
                 Image.file(
-                  File(current.path),
+                  File(current),
                   fit: BoxFit.cover,
                   cacheWidth: 600,
                   errorBuilder: (_, _, _) =>
                       ColoredBox(color: context.colors.brandPrimaryTint),
                 ),
-                if (status == ProofUploadStatus.uploading)
-                  ColoredBox(
-                    color: Colors.black.withValues(alpha: 0.45),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      spacing: 8.h,
-                      children: [
-                        SizedBox(
-                          width: 92.w,
-                          child: ClipRRect(
-                            borderRadius: AppRadius.rfull,
-                            child: LinearProgressIndicator(
-                              value: current.progress,
-                              minHeight: 4,
-                              color: context.colors.textAlwaysWhite,
-                              backgroundColor: context
-                                  .colors
-                                  .textAlwaysWhiteMeta
-                                  .withValues(alpha: 0.35),
-                            ),
-                          ),
-                        ),
-                        AppText(
-                          context.localizations.handoverUploading(
-                            '${(current.progress * 100).round()}',
-                          ),
-                          style: context.typography.subtitleXS,
-                          color: context.colors.textAlwaysWhite,
-                        ),
-                      ],
-                    ),
-                  ),
-                if (status == ProofUploadStatus.uploaded)
-                  PositionedDirectional(
-                    top: 9,
-                    start: 9,
-                    child: Container(
-                      width: 26,
-                      height: 26,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: context.colors.buttonGreen.fill,
-                        border: Border.all(
-                          color: context.colors.surfaceCard,
-                          width: 2,
-                        ),
-                      ),
-                      child: AppSvgIcon(
-                        Assets.vectorsIcTick14,
-                        size: 14,
-                        color: context.colors.textAlwaysWhite,
+                PositionedDirectional(
+                  top: 9,
+                  start: 9,
+                  child: Container(
+                    width: 26,
+                    height: 26,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: context.colors.buttonGreen.fill,
+                      border: Border.all(
+                        color: context.colors.surfaceCard,
+                        width: 2,
                       ),
                     ),
-                  ),
-                if (status == ProofUploadStatus.failed)
-                  PositionedDirectional(
-                    top: 8,
-                    end: 8,
-                    child: Container(
-                      padding: AppInsets.symmetric(horizontal: 8, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: context.colors.systemRedBg,
-                        borderRadius: AppRadius.rfull,
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        spacing: 4.w,
-                        children: [
-                          AppSvgIcon(
-                            Assets.vectorsIcInformationCircle14,
-                            size: 14,
-                            color: context.colors.systemRedText,
-                          ),
-                          AppText(
-                            context.localizations.handoverUploadFailed,
-                            style: context.typography.subtitleXS,
-                            color: context.colors.systemRedText,
-                          ),
-                        ],
-                      ),
+                    child: AppSvgIcon(
+                      Assets.vectorsIcTick14,
+                      size: 14,
+                      color: context.colors.textAlwaysWhite,
                     ),
                   ),
+                ),
               ],
             ),
           ),
         // Label at the start, status or action at the end; each gets up to
-        // half the width so "إعادة المحاولة" never hides the label.
+        // half the width so "إعادة" never hides the label.
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           spacing: 4.w,
@@ -211,53 +147,40 @@ class HandoverPhotoSlot extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerEnd,
-                child: switch (status) {
-                  null => AppText(
-                    context.localizations.handoverPhotoRequired,
-                    style: context.typography.bodyXS,
-                    color: context.colors.textCaption,
-                  ),
-                  ProofUploadStatus.uploading => AppText(
-                    context.localizations.handoverDontClose,
-                    style: context.typography.bodyXS,
-                    color: context.colors.textCaption,
-                  ),
-                  ProofUploadStatus.uploaded ||
-                  ProofUploadStatus.failed => Semantics(
-                    button: true,
-                    child: GestureDetector(
-                      onTap: status == ProofUploadStatus.failed
-                          ? onRetry
-                          : onCapture,
-                      behavior: HitTestBehavior.opaque,
-                      child: Padding(
-                        padding: AppInsets.symmetric(vertical: 4),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          spacing: 4.w,
-                          children: [
-                            AppSvgIcon(
-                              Assets.vectorsIcRefresh14,
-                              size: 14,
-                              color: status == ProofUploadStatus.failed
-                                  ? context.colors.systemRedText
-                                  : context.colors.brandPrimary,
+                child: current == null
+                    ? AppText(
+                        isRequired
+                            ? context.localizations.handoverPhotoRequired
+                            : context.localizations.photoOptional,
+                        style: context.typography.bodyXS,
+                        color: context.colors.textCaption,
+                      )
+                    : Semantics(
+                        button: true,
+                        child: GestureDetector(
+                          onTap: onCapture,
+                          behavior: HitTestBehavior.opaque,
+                          child: Padding(
+                            padding: AppInsets.symmetric(vertical: 4),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              spacing: 4.w,
+                              children: [
+                                AppSvgIcon(
+                                  Assets.vectorsIcRefresh14,
+                                  size: 14,
+                                  color: context.colors.brandPrimary,
+                                ),
+                                AppText(
+                                  context.localizations.handoverRetake,
+                                  style: context.typography.subtitleXS,
+                                  color: context.colors.brandPrimary,
+                                ),
+                              ],
                             ),
-                            AppText(
-                              status == ProofUploadStatus.failed
-                                  ? context.localizations.retry
-                                  : context.localizations.handoverRetake,
-                              style: context.typography.subtitleXS,
-                              color: status == ProofUploadStatus.failed
-                                  ? context.colors.systemRedText
-                                  : context.colors.brandPrimary,
-                            ),
-                          ],
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                },
               ),
             ),
           ],

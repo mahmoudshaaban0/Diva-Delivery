@@ -1,20 +1,20 @@
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/design_system/atoms/app_price.dart';
+import 'package:diva_driver/core/design_system/atoms/app_svg_icon.dart';
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/design_system/tokens/app_radius.dart';
+import 'package:diva_driver/core/formatters/address_formatter.dart';
+import 'package:diva_driver/core/formatters/amount_formatter.dart';
+import 'package:diva_driver/core/formatters/date_formatter.dart';
+import 'package:diva_driver/core/formatters/ltr_formatter.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
+import 'package:diva_driver/features/orders/presentation/widgets/order_customer_type_tag.dart';
+import 'package:diva_driver/features/orders/presentation/widgets/order_meta_item.dart';
+import 'package:diva_driver/features/orders/presentation/widgets/order_status_chip.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_price.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_svg_icon.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_radius.dart';
-import 'package:limitless_code_template/core/formatters/address_formatter.dart';
-import 'package:limitless_code_template/core/formatters/amount_formatter.dart';
-import 'package:limitless_code_template/core/formatters/date_formatter.dart';
-import 'package:limitless_code_template/core/formatters/ltr_formatter.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
-import 'package:limitless_code_template/features/orders/presentation/widgets/order_customer_type_tag.dart';
-import 'package:limitless_code_template/features/orders/presentation/widgets/order_meta_item.dart';
-import 'package:limitless_code_template/features/orders/presentation/widgets/order_status_chip.dart';
 
 /// An order in the list (Figma `Courier/Order Card`).
 ///

@@ -1,5 +1,5 @@
 name: feature
-description: Creates a feature (data, repository, model, cubit, state, screen) following the limitless_code_template structure (BaseState, Result, ApiConsumer).
+description: Creates a feature (data, repository, model, cubit, state, screen) following the diva_driver structure (BaseState, Result, ApiConsumer).
 version: 0.2.0+1
 
 environment:

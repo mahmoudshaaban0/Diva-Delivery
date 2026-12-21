@@ -1,12 +1,12 @@
+import 'package:diva_driver/core/constants/app_regex.dart';
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/design_system/atoms/app_svg_icon.dart';
+import 'package:diva_driver/core/design_system/atoms/app_textfield.dart';
+import 'package:diva_driver/core/formatters/western_digits_formatter.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/auth/presentation/widgets/login_country_code.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:limitless_code_template/core/constants/app_regex.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_svg_icon.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_textfield.dart';
-import 'package:limitless_code_template/core/formatters/western_digits_formatter.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/auth/presentation/widgets/login_country_code.dart';
 
 /// Saudi mobile number field: `+966` always on the left, 9 digits typed LTR
 /// (Figma `Courier/Input Field` · Phone).

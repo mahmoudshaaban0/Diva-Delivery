@@ -1,7 +1,7 @@
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
 
 /// The design system's app bar. Pass it to a template's `appBar` slot instead
 /// of using Flutter's [AppBar] in screens.

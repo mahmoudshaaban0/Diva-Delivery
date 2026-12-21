@@ -1,9 +1,9 @@
+import 'package:diva_driver/core/design_system/atoms/app_skeleton.dart';
+import 'package:diva_driver/core/design_system/atoms/app_skeleton_box.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/design_system/tokens/app_radius.dart';
+import 'package:diva_driver/core/design_system/tokens/app_spacing.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_skeleton.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_skeleton_box.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_radius.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_spacing.dart';
 
 /// Loading placeholder that mirrors the profile tab: avatar, name, caption,
 /// duty pill, the two settings groups and the version line.

@@ -1,8 +1,9 @@
-import 'package:limitless_code_template/core/formatters/phone_formatter.dart';
+import 'package:diva_driver/core/formatters/phone_formatter.dart';
 
 /// The courier-facing order status (Figma `Courier/Status Chip`).
 enum OrderStatus {
-  /// "مع الكابتن": assigned (API `new`), not started yet.
+  /// "مع الكابتن": assigned (API `with_courier`, earlier `new`), not
+  /// started yet.
   withCourier,
 
   /// "في الطريق": being delivered now.
@@ -27,7 +28,7 @@ enum OrderStatus {
   };
 
   String toJson() => switch (this) {
-    withCourier => 'new',
+    withCourier => 'with_courier',
     onTheWay => 'on_the_way',
     arrived => 'arrived',
     delivered => 'delivered',
@@ -35,9 +36,11 @@ enum OrderStatus {
     rejected => 'rejected',
   };
 
-  /// NOTE: only `new` is confirmed by the API so far; the other values are
-  /// assumed. Unknown values fall back to [withCourier].
+  /// NOTE: only `with_courier` (and the older `new`) and `arrived` are
+  /// confirmed by the API so far; the other values are assumed. Unknown
+  /// values fall back to [withCourier].
   static OrderStatus fromJson(String? value) => switch (value) {
+    'with_courier' || 'new' => withCourier,
     'on_the_way' => onTheWay,
     'arrived' => arrived,
     'delivered' => delivered,
@@ -80,19 +83,21 @@ enum PaymentMethod {
 /// ```json
 /// {
 ///   "id": 2, "number": "S101471", "date": "2026-12-08 11:14:37",
-///   "status": "new", "customer_name": "محلات زكي للبصريات",
+///   "status": "arrived", "customer_name": "محلات زكي للبصريات",
 ///   "address": "0, الشوقية , مكة المكرمة , Saudi Arabia",
-///   "delivered_at": null
+///   "delivered_at": null, "closed_at": null, "total_amount": 45.52,
+///   "payment": {"method": "cod", "status": "unpaid"},
+///   "customer_type": "b2b", "mobile": "", "latitude": 0.0,
+///   "longitude": 0.0, "items_count": 1
 /// }
 /// ```
-/// `ORDER_DETAILS_ENDPOINT` nests the customer and payment instead:
-/// `"customer": {"name", "type": "b2b", "mobile", "address"}`,
-/// `"payment": {"method": "cod", "status": "unpaid"}`, `"total_amount"`.
-/// Both shapes are read here; [toJson] writes the flat one.
+/// `ORDER_DETAILS_ENDPOINT` nests the customer instead:
+/// `"customer": {"name", "type", "mobile", "address", "latitude",
+/// "longitude"}`. Both shapes are read here; [toJson] writes the flat one
+/// (offline cache).
 ///
 /// NOTE: not in the API yet, so they keep their defaults: `district`,
-/// `city`, `latitude`, `longitude`, `distance_km`, `items_count` (and in
-/// the list: customer type, phone, total, payment).
+/// `city`, `distance_km`.
 class OrderModel {
   const OrderModel({
     required this.id,
@@ -127,19 +132,27 @@ class OrderModel {
         customer['type'] as String? ?? json['customer_type'] as String?,
       ),
       phone: PhoneFormatter.saudiNational(
-        customer['mobile'] as String? ?? json['phone'] as String? ?? '',
+        customer['mobile'] as String? ??
+            json['mobile'] as String? ??
+            json['phone'] as String? ??
+            '',
       ),
       district: json['district'] as String? ?? '',
       city: json['city'] as String? ?? '',
       address:
           customer['address'] as String? ?? json['address'] as String? ?? '',
-      latitude: (json['latitude'] as num?)?.toDouble() ?? 0,
-      longitude: (json['longitude'] as num?)?.toDouble() ?? 0,
+      latitude:
+          ((customer['latitude'] ?? json['latitude']) as num?)?.toDouble() ?? 0,
+      longitude:
+          ((customer['longitude'] ?? json['longitude']) as num?)?.toDouble() ??
+          0,
       distanceKm: (json['distance_km'] as num?)?.toDouble(),
       status: OrderStatus.fromJson(json['status'] as String?),
       assignedAt:
           DateTime.tryParse(json['date'] as String? ?? '') ?? DateTime.now(),
-      closedAt: DateTime.tryParse(json['delivered_at'] as String? ?? ''),
+      closedAt: DateTime.tryParse(
+        (json['delivered_at'] ?? json['closed_at']) as String? ?? '',
+      ),
       itemsCount: (json['items_count'] as num?)?.toInt() ?? 0,
       total:
           (json['total_amount'] as num?)?.toDouble() ??
@@ -182,7 +195,8 @@ class OrderModel {
   /// When the order was given to the courier (API `date`, current cards).
   final DateTime assignedAt;
 
-  /// Delivered / last attempt / refused at (API `delivered_at`, past cards).
+  /// Delivered / last attempt / refused at (API `delivered_at`, else
+  /// `closed_at`; past cards).
   final DateTime? closedAt;
   final int itemsCount;
 

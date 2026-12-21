@@ -1,26 +1,26 @@
 import 'dart:async';
 
+import 'package:diva_driver/core/config/di/injectable.dart';
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/design_system/molecules/app_inline_alert.dart';
+import 'package:diva_driver/core/design_system/organisms/app_toast.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/design_system/tokens/app_spacing.dart';
+import 'package:diva_driver/core/routing/app_routes.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/auth/presentation/bloc/login_cubit.dart';
+import 'package:diva_driver/features/auth/presentation/bloc/login_state.dart';
+import 'package:diva_driver/features/auth/presentation/widgets/login_card.dart';
+import 'package:diva_driver/features/auth/presentation/widgets/login_email_field.dart';
+import 'package:diva_driver/features/auth/presentation/widgets/login_footer.dart';
+import 'package:diva_driver/features/auth/presentation/widgets/login_header.dart';
+import 'package:diva_driver/features/auth/presentation/widgets/login_password_field.dart';
+import 'package:diva_driver/features/auth/presentation/widgets/login_phone_field.dart';
+import 'package:diva_driver/features/auth/presentation/widgets/login_trust_note.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:limitless_code_template/core/config/di/injectable.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/design_system/molecules/app_inline_alert.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_toast.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_spacing.dart';
-import 'package:limitless_code_template/core/routing/app_routes.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/auth/presentation/bloc/login_cubit.dart';
-import 'package:limitless_code_template/features/auth/presentation/bloc/login_state.dart';
-import 'package:limitless_code_template/features/auth/presentation/widgets/login_card.dart';
-import 'package:limitless_code_template/features/auth/presentation/widgets/login_email_field.dart';
-import 'package:limitless_code_template/features/auth/presentation/widgets/login_footer.dart';
-import 'package:limitless_code_template/features/auth/presentation/widgets/login_header.dart';
-import 'package:limitless_code_template/features/auth/presentation/widgets/login_password_field.dart';
-import 'package:limitless_code_template/features/auth/presentation/widgets/login_phone_field.dart';
-import 'package:limitless_code_template/features/auth/presentation/widgets/login_trust_note.dart';
 
 /// Figma: Flow 01 · "تسجيل الدخول – الجوال" (34135:438) and
 /// "تسجيل الدخول – البريد" (34135:627). One screen, switched by the

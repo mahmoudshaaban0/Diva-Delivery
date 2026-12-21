@@ -1,11 +1,11 @@
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/design_system/atoms/app_tone_icon.dart';
+import 'package:diva_driver/core/design_system/molecules/app_info_card.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/orders/data/models/order_details_model.dart';
+import 'package:diva_driver/features/orders/presentation/widgets/order_proof_photo.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_tone_icon.dart';
-import 'package:limitless_code_template/core/design_system/molecules/app_info_card.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/orders/data/models/order_details_model.dart';
-import 'package:limitless_code_template/features/orders/presentation/widgets/order_proof_photo.dart';
 
 /// "إثبات التسليم" (delivered orders): the home and order photos taken at
 /// delivery.

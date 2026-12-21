@@ -1,8 +1,8 @@
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/services/permission_service.dart';
+import 'package:diva_driver/features/permissions/presentation/bloc/camera_permission_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/services/permission_service.dart';
-import 'package:limitless_code_template/features/permissions/presentation/bloc/camera_permission_state.dart';
 
 /// Success = done with this optional step (granted, refused or "Later").
 /// Proof-of-delivery screens ask again when the camera is actually needed.

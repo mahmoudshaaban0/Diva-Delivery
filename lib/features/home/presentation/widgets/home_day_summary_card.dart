@@ -1,11 +1,11 @@
+import 'package:diva_driver/core/design_system/atoms/app_horizontal_divider.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/design_system/tokens/app_radius.dart';
+import 'package:diva_driver/core/formatters/date_formatter.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/home/presentation/widgets/home_day_summary_row.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_horizontal_divider.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_radius.dart';
-import 'package:limitless_code_template/core/formatters/date_formatter.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/home/presentation/widgets/home_day_summary_row.dart';
 
 /// Warehouse · start time · orders (Figma `Sheet Content/Day Summary`).
 class HomeDaySummaryCard extends StatelessWidget {

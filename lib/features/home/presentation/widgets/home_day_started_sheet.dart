@@ -1,10 +1,10 @@
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/design_system/atoms/app_icon_badge.dart';
+import 'package:diva_driver/core/design_system/organisms/app_status_sheet.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/home/data/models/start_day_response_model.dart';
+import 'package:diva_driver/features/home/presentation/widgets/home_day_summary_card.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_icon_badge.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_status_sheet.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/home/data/models/start_day_response_model.dart';
-import 'package:limitless_code_template/features/home/presentation/widgets/home_day_summary_card.dart';
 
 /// "Your day has started" sheet with the day summary (Figma "بدء اليوم –
 /// تم بنجاح").

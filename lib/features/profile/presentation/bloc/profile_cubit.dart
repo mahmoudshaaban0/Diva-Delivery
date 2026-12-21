@@ -1,14 +1,14 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/result.dart';
+import 'package:diva_driver/core/services/image_picker_service.dart';
+import 'package:diva_driver/core/services/permission_service.dart';
+import 'package:diva_driver/features/profile/data/models/profile_response_model.dart';
+import 'package:diva_driver/features/profile/data/repositories/profile_repository.dart';
+import 'package:diva_driver/features/profile/presentation/bloc/profile_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/result.dart';
-import 'package:limitless_code_template/core/services/image_picker_service.dart';
-import 'package:limitless_code_template/core/services/permission_service.dart';
-import 'package:limitless_code_template/features/profile/data/models/profile_response_model.dart';
-import 'package:limitless_code_template/features/profile/data/repositories/profile_repository.dart';
-import 'package:limitless_code_template/features/profile/presentation/bloc/profile_state.dart';
 
 @injectable
 class ProfileCubit extends Cubit<ProfileState> {

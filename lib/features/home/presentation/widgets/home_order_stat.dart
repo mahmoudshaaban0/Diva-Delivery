@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_dot.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/formatters/amount_formatter.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/home/presentation/widgets/home_orders_status_card.dart'
+import 'package:diva_driver/core/design_system/atoms/app_dot.dart';
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/formatters/amount_formatter.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/home/presentation/widgets/home_orders_status_card.dart'
     show HomeOrdersStatusCard;
+import 'package:flutter/material.dart';
 
 /// One centered count with its status dot, in [HomeOrdersStatusCard].
 class HomeOrderStat extends StatelessWidget {

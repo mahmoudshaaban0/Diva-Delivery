@@ -1,6 +1,6 @@
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/networking/api_consumer.dart';
-import 'package:limitless_code_template/features/{{name.snakeCase()}}/data/datasources/{{name.snakeCase()}}_data_source.dart';
+import 'package:diva_driver/core/networking/api_consumer.dart';
+import 'package:diva_driver/features/{{name.snakeCase()}}/data/datasources/{{name.snakeCase()}}_data_source.dart';
 
 /// Registers the data source with injectable (run build_runner after
 /// generating).

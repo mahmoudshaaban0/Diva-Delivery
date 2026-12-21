@@ -1,6 +1,6 @@
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/features/home/data/models/home_response_model.dart';
-import 'package:limitless_code_template/features/home/data/models/start_day_response_model.dart';
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/features/home/data/models/home_response_model.dart';
+import 'package:diva_driver/features/home/data/models/start_day_response_model.dart';
 
 /// Where the swipe-to-start flow is.
 enum StartDayStage {

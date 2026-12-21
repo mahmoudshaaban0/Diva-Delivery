@@ -62,18 +62,38 @@ final class Env {
   // deli.
   static const String deliEndpoint = String.fromEnvironment('DELI_ENDPOINT');
 
-  // Delivery (Flow 04): changes an order's status.
-  static const String orderStatusEndpoint = String.fromEnvironment(
-    'ORDER_STATUS_ENDPOINT',
+  // Delivery (Flow 04): reasons a delivery can fail ("تعذّر التسليم").
+  static const String orderReasonsEndpoint = String.fromEnvironment(
+    'ORDER_REASONS_ENDPOINT',
   );
 
-  // Delivery (Flow 05): one proof photo (sent right after it's taken), then
-  // the handover itself (collection + photos), which closes the order.
-  static const String proofPhotoEndpoint = String.fromEnvironment(
-    'PROOF_PHOTO_ENDPOINT',
+  // Delivery (Flow 04): the delivery steps, each with its own route.
+  static const String goToCustomerEndpoint = String.fromEnvironment(
+    'GO_TO_CUSTOMER_ENDPOINT',
   );
-  static const String deliverOrderEndpoint = String.fromEnvironment(
-    'DELIVER_ORDER_ENDPOINT',
+  static const String arrivedEndpoint = String.fromEnvironment(
+    'ARRIVED_ENDPOINT',
+  );
+  static const String noAnswerEndpoint = String.fromEnvironment(
+    'NO_ANSWER_ENDPOINT',
+  );
+  static const String refusedEndpoint = String.fromEnvironment(
+    'REFUSED_ENDPOINT',
+  );
+
+  // Delivery (Flow 05): the collection (cash or transfer receipt), then the
+  // handover with the proof photos, which closes the order.
+  static const String collectPaymentEndpoint = String.fromEnvironment(
+    'COLLECT_PAYMENT_ENDPOINT',
+  );
+  static const String deliveredEndpoint = String.fromEnvironment(
+    'DELIVERED_ENDPOINT',
+  );
+
+  /// Uploads one photo or PDF (multipart field `file`) and answers its
+  /// `attachment_id`, which the other routes take in place of the file.
+  static const String uploadEndpoint = String.fromEnvironment(
+    'UPLOAD_ENDPOINT',
   );
 
   /// Map tiles for `flutter_map` (`{z}/{x}/{y}` template). Defaults to the

@@ -1,7 +1,7 @@
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
 
 /// Pinned footer with a top hairline, holding the screen's main action
 /// (Figma "Footer", e.g. the language screen's "حفظ"). Use it as the

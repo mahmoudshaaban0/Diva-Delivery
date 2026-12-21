@@ -1,5 +1,5 @@
+import 'package:diva_driver/core/constants/app_regex.dart';
 import 'package:flutter/services.dart';
-import 'package:limitless_code_template/core/constants/app_regex.dart';
 
 /// Converts Arabic-Indic digits (٠-٩ and ۰-۹) to 0-9, so numeric fields work
 /// with an Arabic keyboard. Put it before `FilteringTextInputFormatter`.

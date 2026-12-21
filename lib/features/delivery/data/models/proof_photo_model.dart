@@ -1,6 +1,7 @@
-/// What a proof-of-delivery photo shows (Figma Flow 05).
+/// What a proof photo shows (Figma Flow 05). [toJson] is its key in the
+/// `photos` of `/api/courier/orders/delivered`.
 enum ProofPhotoKind {
-  /// Individual customer: the order in hand at the door.
+  /// The order in hand at the door (both customer types).
   order,
 
   /// Individual customer: the front of the house with its number.
@@ -12,28 +13,15 @@ enum ProofPhotoKind {
   /// Business customer: the invoice signed by the receiver.
   signedInvoice,
 
-  /// Bank transfer collection: the receipt on the customer's phone.
+  /// Bank transfer collection: the receipt on the customer's phone. Sent
+  /// with `/api/courier/orders/collect-payment`, not with the photos.
   transferReceipt;
 
   String toJson() => switch (this) {
-    ProofPhotoKind.order => 'order',
-    ProofPhotoKind.house => 'house',
-    ProofPhotoKind.storefront => 'storefront',
-    ProofPhotoKind.signedInvoice => 'signed_invoice',
-    ProofPhotoKind.transferReceipt => 'transfer_receipt',
+    ProofPhotoKind.order => 'shipment',
+    ProofPhotoKind.house => 'residence',
+    ProofPhotoKind.storefront => 'branch',
+    ProofPhotoKind.signedInvoice => 'invoice',
+    ProofPhotoKind.transferReceipt => 'receipt',
   };
-}
-
-/// One uploaded proof photo.
-///
-/// NOTE: assumed payload until the API contract is shared:
-/// `{"result": {"success": true, "photo_id": 41}}`.
-class ProofPhotoModel {
-  const ProofPhotoModel({required this.id});
-
-  ProofPhotoModel.fromJson(Map<String, dynamic> json)
-    : id = '${json['photo_id'] ?? json['id'] ?? ''}';
-
-  /// The server's id for the photo, sent again with the handover.
-  final String id;
 }

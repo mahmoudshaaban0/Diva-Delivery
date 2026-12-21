@@ -1,24 +1,24 @@
 import 'dart:async';
 
+import 'package:diva_driver/core/config/di/injectable.dart';
+import 'package:diva_driver/core/constants/app_constants.dart';
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/cubit/locale_cubit.dart';
+import 'package:diva_driver/core/design_system/atoms/app_filled_button.dart';
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/molecules/app_radio_row.dart';
+import 'package:diva_driver/core/design_system/organisms/app_footer_bar.dart';
+import 'package:diva_driver/core/design_system/organisms/app_page_header.dart';
+import 'package:diva_driver/core/design_system/organisms/app_toast.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/profile/presentation/bloc/language_cubit.dart';
+import 'package:diva_driver/features/profile/presentation/bloc/language_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:limitless_code_template/core/config/di/injectable.dart';
-import 'package:limitless_code_template/core/constants/app_constants.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/cubit/locale_cubit.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_filled_button.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/molecules/app_radio_row.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_footer_bar.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_page_header.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_toast.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/profile/presentation/bloc/language_cubit.dart';
-import 'package:limitless_code_template/features/profile/presentation/bloc/language_state.dart';
 
 /// Figma: Flow 07 · "اللغة". "حفظ" stays disabled until a different
 /// language is picked; saving stores it on the server (`LanguageCubit`),

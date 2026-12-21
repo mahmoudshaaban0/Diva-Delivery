@@ -1,10 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/result.dart';
-import 'package:limitless_code_template/features/{{name.snakeCase()}}/data/repositories/{{name.snakeCase()}}_repository.dart';
-import 'package:limitless_code_template/features/{{name.snakeCase()}}/presentation/bloc/{{name.snakeCase()}}_state.dart';
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/result.dart';
+import 'package:diva_driver/features/{{name.snakeCase()}}/data/repositories/{{name.snakeCase()}}_repository.dart';
+import 'package:diva_driver/features/{{name.snakeCase()}}/presentation/bloc/{{name.snakeCase()}}_state.dart';
 
 /// Rules: emit only through `state.copyWith(...)`, map errors inline in the
 /// `switch` on `Result`, no private helpers.

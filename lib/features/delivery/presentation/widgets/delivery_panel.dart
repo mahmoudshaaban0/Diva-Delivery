@@ -1,9 +1,9 @@
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/design_system/tokens/app_radius.dart';
+import 'package:diva_driver/core/design_system/tokens/app_shadows.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_radius.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_shadows.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
 
 /// The panel over the map (Figma Flow 04 "Panel"): grabber, then
 /// [children] 16 apart, above the home indicator. Use it as the

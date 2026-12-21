@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Limitless Code",
+  "appTitle": "Diva Driver",
   "@appTitle": {
     "description": "The application title"
   },
@@ -628,8 +628,12 @@
   "deliveryNothingToCollect": "Nothing to collect",
   "deliveryFailedTitle": "Why couldn't you deliver?",
   "deliveryFailedText": "Pick the reason so the operations team knows.",
-  "deliveryReasonNoAnswer": "The customer didn't answer",
-  "deliveryReasonRejected": "The customer refused the order",
+  "deliveryReasonsLoadError": "Couldn't load the reasons. Try again.",
+  "photoOptional": "Optional",
+  "deliveryFailedPhotosTitle": "Photo proof",
+  "deliveryFailedPhotosHint": "Take at least one photo of the door or the place",
+  "deliveryFailedPhotoPlace": "Door or place",
+  "deliveryFailedPhotoExtra": "Extra photo",
   "deliveryFailedAction": "Confirm",
   "deliveryDoneToast": "Order delivered",
   "deliveryFailedToast": "Failed delivery recorded",
@@ -704,7 +708,7 @@
   "handoverProofSubtitleIndividual": "Individual customer · 2 photos required",
   "handoverProofSubtitleBusiness": "Business customer · 2 photos required",
   "handoverProofTipIndividual": "Photograph the order at handover, then the front of the house with its number clearly visible",
-  "handoverProofTipBusiness": "Photograph the storefront with its name visible, then the invoice signed by the receiver",
+  "handoverProofTipBusiness": "Photograph the order at handover, then the storefront with its name visible, then the invoice signed by the receiver",
   "handoverPhotoOrder": "Order photo",
   "handoverPhotoHouse": "House photo",
   "handoverPhotoStorefront": "Storefront",
@@ -712,7 +716,6 @@
   "handoverTapToCapture": "Tap to take a photo",
   "handoverPhotoRequired": "Required",
   "handoverRetake": "Retake",
-  "handoverUploading": "Uploading {percent}%",
   "@handoverUploading": {
     "placeholders": {
       "percent": {
@@ -720,9 +723,6 @@
       }
     }
   },
-  "handoverDontClose": "Don't close the app",
-  "handoverUploadFailed": "Upload failed",
-  "handoverUploadLater": "You can continue, we'll upload the photos once you're back online",
   "handoverConfirmTitle": "Confirm delivery",
   "handoverConfirmSubtitle": "Review the details before closing the order",
   "handoverSummary": "Delivery summary",

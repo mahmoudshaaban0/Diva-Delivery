@@ -1,8 +1,8 @@
+import 'package:diva_driver/core/design_system/atoms/app_vertical_divider.dart';
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/formatters/phone_formatter.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_vertical_divider.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/formatters/phone_formatter.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
 
 /// `+966` with a divider between it and the typed number. Always laid out
 /// LTR so it reads `+966 |` in both languages.

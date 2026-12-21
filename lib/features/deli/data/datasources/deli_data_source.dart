@@ -1,7 +1,7 @@
-import 'package:limitless_code_template/core/constants/env.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/api_consumer.dart';
-import 'package:limitless_code_template/features/deli/data/models/deli_response_model.dart';
+import 'package:diva_driver/core/constants/env.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/api_consumer.dart';
+import 'package:diva_driver/features/deli/data/models/deli_response_model.dart';
 
 /// Deli API. Endpoints come from `env/<flavor>.json` (the
 /// brick added `DELI_ENDPOINT` there and on `Env`).

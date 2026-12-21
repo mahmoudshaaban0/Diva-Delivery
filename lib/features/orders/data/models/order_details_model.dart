@@ -1,4 +1,4 @@
-import 'package:limitless_code_template/features/orders/data/models/order_model.dart';
+import 'package:diva_driver/features/orders/data/models/order_model.dart';
 
 /// One product line (Figma `Courier/Product Row`).
 class OrderProductModel {
@@ -44,9 +44,12 @@ class OrderProductModel {
 /// The order's `total_amount` already includes delivery and discounts, so
 /// there is no subtotal or delivery fee.
 ///
-/// NOTE: not in the API yet: product `category` / `image_url` (the package
-/// placeholder shows), and the proof photos `home_photo_url` /
-/// `order_photo_url`.
+/// `home_photo_url` / `order_photo_url` come as `""` until there's a photo
+/// (read as null).
+///
+/// NOTE: not read yet: `proofs` (always `[]` so far, shape unknown),
+/// `payment_proof`, `scheduled_date`, `warehouse`, `currency`. Not in the
+/// API: product `category` / `image_url` (the package placeholder shows).
 class OrderDetailsModel {
   const OrderDetailsModel({
     required this.order,
@@ -65,14 +68,20 @@ class OrderDetailsModel {
     final nationalAddress =
         customer['national_address'] as String? ??
         json['national_address'] as String?;
+    final homePhotoUrl = json['home_photo_url'] as String?;
+    final orderPhotoUrl = json['order_photo_url'] as String?;
     return OrderDetailsModel(
       order: OrderModel.fromJson(json),
       products: products,
       nationalAddress: nationalAddress == null || nationalAddress.isEmpty
           ? null
           : nationalAddress,
-      homePhotoUrl: json['home_photo_url'] as String?,
-      orderPhotoUrl: json['order_photo_url'] as String?,
+      homePhotoUrl: homePhotoUrl == null || homePhotoUrl.isEmpty
+          ? null
+          : homePhotoUrl,
+      orderPhotoUrl: orderPhotoUrl == null || orderPhotoUrl.isEmpty
+          ? null
+          : orderPhotoUrl,
     );
   }
 

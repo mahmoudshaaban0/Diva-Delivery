@@ -1,5 +1,5 @@
+import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
 import 'package:shimmer/shimmer.dart';
 
 /// Shimmer for loading placeholders (`shimmer` package). Wrap a layout made

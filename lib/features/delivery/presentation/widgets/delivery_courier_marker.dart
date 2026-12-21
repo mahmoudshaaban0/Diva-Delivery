@@ -1,6 +1,6 @@
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/design_system/atoms/app_vector_image.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_vector_image.dart';
 
 /// The courier on the map (Figma `Courier/Map` "You Halo" + "You"). Fixed
 /// pixel size, like the design.

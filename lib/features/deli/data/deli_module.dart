@@ -1,6 +1,6 @@
+import 'package:diva_driver/core/networking/api_consumer.dart';
+import 'package:diva_driver/features/deli/data/datasources/deli_data_source.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/networking/api_consumer.dart';
-import 'package:limitless_code_template/features/deli/data/datasources/deli_data_source.dart';
 
 /// Registers the data source with injectable (run build_runner after
 /// generating).

@@ -1,8 +1,8 @@
-import 'package:limitless_code_template/core/constants/env.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/api_consumer.dart';
-import 'package:limitless_code_template/features/home/data/models/home_response_model.dart';
-import 'package:limitless_code_template/features/home/data/models/start_day_response_model.dart';
+import 'package:diva_driver/core/constants/env.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/api_consumer.dart';
+import 'package:diva_driver/features/home/data/models/home_response_model.dart';
+import 'package:diva_driver/features/home/data/models/start_day_response_model.dart';
 
 /// Courier home API (Odoo JSON-RPC, bearer token). Endpoints come from
 /// `env/<flavor>.json`.
@@ -25,29 +25,36 @@ class HomeDataSource {
     return HomeResponseModel.fromJson(result);
   }
 
-  /// NOTE: contract not shared yet (still the old `data` envelope).
+  /// `{"params": {"geo_information": {"latitude": …, "longitude": …}}}`.
   ///
-  /// The server checks the position against the warehouse geofence. Outside
-  /// it, the response is `success: false` with `data.distance_km`.
+  /// → `{"result": {"success": true, "moved": 2}}`. NOTE: the refusal
+  /// shape isn't shared yet. The server checks the position
+  /// against the warehouse geofence. A refusal that carries `distance_km`
+  /// (in `result` or `result.data`) is treated as outside the zone.
   Future<StartDayResponseModel> startDay({
     required double latitude,
     required double longitude,
   }) async {
     final response = await apiConsumer.post(
       Env.startDayEndpoint,
-      body: {'latitude': latitude, 'longitude': longitude},
+      body: {
+        'params': {
+          'geo_information': {'latitude': latitude, 'longitude': longitude},
+        },
+      },
     );
     final json = response as Map<String, dynamic>? ?? {};
-    final data = json['data'] as Map<String, dynamic>? ?? {};
-    if (json['success'] == false) {
-      final distance = data['distance_km'] as num?;
+    final result = json['result'] as Map<String, dynamic>? ?? {};
+    final data = result['data'] as Map<String, dynamic>? ?? result;
+    if (result['success'] != true) {
+      final distance = (result['distance_km'] ?? data['distance_km']) as num?;
       if (distance != null) {
         throw OutOfWarehouseRangeException(
           distanceKm: distance.toDouble(),
-          message: json['message'] as String?,
+          message: result['error'] as String?,
         );
       }
-      throw BadRequestException(json['message'] as String?);
+      throw BadRequestException(result['error'] as String?);
     }
     return StartDayResponseModel.fromJson(data);
   }

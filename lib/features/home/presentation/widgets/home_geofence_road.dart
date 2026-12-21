@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/home/presentation/widgets/home_geofence_map.dart'
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/home/presentation/widgets/home_geofence_map.dart'
     show HomeGeofenceMap;
+import 'package:flutter/material.dart';
 
 /// A wide pale road band crossing [HomeGeofenceMap].
 class HomeGeofenceRoad extends StatelessWidget {

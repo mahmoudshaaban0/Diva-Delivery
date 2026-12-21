@@ -1,5 +1,5 @@
+import 'package:diva_driver/core/design_system/responsive.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
 
 /// Small filled status circle (order status, range pill, date chip).
 ///

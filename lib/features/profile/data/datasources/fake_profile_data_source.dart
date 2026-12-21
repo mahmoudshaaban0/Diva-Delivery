@@ -1,7 +1,7 @@
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/network_info.dart';
-import 'package:limitless_code_template/features/profile/data/datasources/profile_data_source.dart';
-import 'package:limitless_code_template/features/profile/data/models/profile_response_model.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/network_info.dart';
+import 'package:diva_driver/features/profile/data/datasources/profile_data_source.dart';
+import 'package:diva_driver/features/profile/data/models/profile_response_model.dart';
 
 /// Offline stand-in used while there is no backend (`BASE_URL` empty), with
 /// the Figma sample data. See `ProfileModule`.
@@ -23,6 +23,10 @@ class FakeProfileDataSource implements ProfileDataSource {
   @override
   Never get apiConsumer =>
       throw UnsupportedError('FakeProfileDataSource has no ApiConsumer');
+
+  @override
+  Never get uploadDataSource =>
+      throw UnsupportedError('FakeProfileDataSource has no UploadDataSource');
 
   @override
   Future<ProfileResponseModel> getProfile() async {

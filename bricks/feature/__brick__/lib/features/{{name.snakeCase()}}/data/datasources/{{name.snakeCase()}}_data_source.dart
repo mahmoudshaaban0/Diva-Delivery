@@ -1,7 +1,7 @@
-import 'package:limitless_code_template/core/constants/env.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/api_consumer.dart';
-import 'package:limitless_code_template/features/{{name.snakeCase()}}/data/models/{{name.snakeCase()}}_response_model.dart';
+import 'package:diva_driver/core/constants/env.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/api_consumer.dart';
+import 'package:diva_driver/features/{{name.snakeCase()}}/data/models/{{name.snakeCase()}}_response_model.dart';
 
 /// {{name.titleCase()}} API. Endpoints come from `env/<flavor>.json` (the
 /// brick added `{{name.constantCase()}}_ENDPOINT` there and on `Env`).

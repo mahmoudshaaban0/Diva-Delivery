@@ -1,10 +1,10 @@
-import 'package:limitless_code_template/core/constants/env.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/formatters/phone_formatter.dart';
-import 'package:limitless_code_template/core/networking/api_consumer.dart';
-import 'package:limitless_code_template/features/auth/data/models/auth_response_model.dart';
-import 'package:limitless_code_template/features/auth/data/models/otp_sent_model.dart';
-import 'package:limitless_code_template/features/auth/data/models/reset_link_sent_model.dart';
+import 'package:diva_driver/core/constants/env.dart';
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/formatters/phone_formatter.dart';
+import 'package:diva_driver/core/networking/api_consumer.dart';
+import 'package:diva_driver/features/auth/data/models/auth_response_model.dart';
+import 'package:diva_driver/features/auth/data/models/otp_sent_model.dart';
+import 'package:diva_driver/features/auth/data/models/reset_link_sent_model.dart';
 
 /// Courier authentication API (Odoo JSON-RPC). Endpoints come from
 /// `env/<flavor>.json`.

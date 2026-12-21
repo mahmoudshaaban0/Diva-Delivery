@@ -1,25 +1,25 @@
 import 'dart:async';
 
+import 'package:diva_driver/core/config/di/injectable.dart';
+import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/cubit/base_state.dart';
+import 'package:diva_driver/core/design_system/atoms/app_filled_button.dart';
+import 'package:diva_driver/core/design_system/atoms/app_text.dart';
+import 'package:diva_driver/core/design_system/organisms/app_toast.dart';
+import 'package:diva_driver/core/design_system/organisms/app_top_bar.dart';
+import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
+import 'package:diva_driver/core/design_system/tokens/app_spacing.dart';
+import 'package:diva_driver/core/routing/app_routes.dart';
+import 'package:diva_driver/core/utility/extensions.dart';
+import 'package:diva_driver/features/auth/presentation/bloc/forgot_password_cubit.dart';
+import 'package:diva_driver/features/auth/presentation/bloc/forgot_password_state.dart';
+import 'package:diva_driver/features/auth/presentation/widgets/auth_resend_link.dart';
+import 'package:diva_driver/features/auth/presentation/widgets/auth_resend_timer.dart';
+import 'package:diva_driver/features/auth/presentation/widgets/forgot_password_heading.dart';
+import 'package:diva_driver/features/auth/presentation/widgets/login_email_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:limitless_code_template/core/config/di/injectable.dart';
-import 'package:limitless_code_template/core/constants/assets.dart';
-import 'package:limitless_code_template/core/cubit/base_state.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_filled_button.dart';
-import 'package:limitless_code_template/core/design_system/atoms/app_text.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_toast.dart';
-import 'package:limitless_code_template/core/design_system/organisms/app_top_bar.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_insets.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_spacing.dart';
-import 'package:limitless_code_template/core/routing/app_routes.dart';
-import 'package:limitless_code_template/core/utility/extensions.dart';
-import 'package:limitless_code_template/features/auth/presentation/bloc/forgot_password_cubit.dart';
-import 'package:limitless_code_template/features/auth/presentation/bloc/forgot_password_state.dart';
-import 'package:limitless_code_template/features/auth/presentation/widgets/auth_resend_link.dart';
-import 'package:limitless_code_template/features/auth/presentation/widgets/auth_resend_timer.dart';
-import 'package:limitless_code_template/features/auth/presentation/widgets/forgot_password_heading.dart';
-import 'package:limitless_code_template/features/auth/presentation/widgets/login_email_field.dart';
 
 /// Figma: Flow 01 · "نسيت كلمة المرور" (34274:6004) and
 /// "نسيت كلمة المرور · تم إرسال الرابط" (34274:6073). One screen: the

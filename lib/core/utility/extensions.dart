@@ -1,8 +1,8 @@
+import 'package:diva_driver/core/design_system/responsive.dart';
+import 'package:diva_driver/core/design_system/tokens/app_colors.dart';
+import 'package:diva_driver/core/design_system/tokens/app_typography.dart';
+import 'package:diva_driver/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:limitless_code_template/core/design_system/responsive.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_colors.dart';
-import 'package:limitless_code_template/core/design_system/tokens/app_typography.dart';
-import 'package:limitless_code_template/l10n/app_localizations.dart';
 
 // shortcut: context.localizations
 extension LocalizationsExtension on BuildContext {

@@ -1,10 +1,10 @@
+import 'package:diva_driver/core/error/exceptions.dart';
+import 'package:diva_driver/core/networking/result.dart';
+import 'package:diva_driver/core/storage/auth_token_storage.dart';
+import 'package:diva_driver/core/utility/logger.dart';
+import 'package:diva_driver/features/profile/data/datasources/profile_data_source.dart';
+import 'package:diva_driver/features/profile/data/models/profile_response_model.dart';
 import 'package:injectable/injectable.dart';
-import 'package:limitless_code_template/core/error/exceptions.dart';
-import 'package:limitless_code_template/core/networking/result.dart';
-import 'package:limitless_code_template/core/storage/auth_token_storage.dart';
-import 'package:limitless_code_template/core/utility/logger.dart';
-import 'package:limitless_code_template/features/profile/data/datasources/profile_data_source.dart';
-import 'package:limitless_code_template/features/profile/data/models/profile_response_model.dart';
 
 @lazySingleton
 class ProfileRepository {
