@@ -28,9 +28,10 @@ class UploadDataSource {
     final result = json['result'] is Map<String, dynamic>
         ? json['result'] as Map<String, dynamic>
         : json;
-    if (result['success'] != true || result['attachment_id'] is! num) {
+    final attachment = AttachmentModel.fromJson(result);
+    if (result['success'] != true || attachment.id <= 0) {
       throw BadRequestException(result['error'] as String?);
     }
-    return AttachmentModel.fromJson(result);
+    return attachment;
   }
 }

@@ -56,7 +56,6 @@ class DefaultFirebaseOptions {
     projectId: 'rose-delivery-9fdc3',
     storageBucket: 'rose-delivery-9fdc3.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAOVDYJYtpRsajFfB3V11qkXsmYfUAwyX8',
     appId: '1:171752295766:ios:193d095255841b7293daf7',

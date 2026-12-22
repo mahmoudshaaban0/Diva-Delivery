@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:diva_driver/core/config/di/injectable.dart';
 import 'package:diva_driver/core/constants/assets.dart';
 import 'package:diva_driver/core/design_system/atoms/app_svg_icon.dart';
 import 'package:diva_driver/core/design_system/organisms/app_bottom_nav.dart';
+import 'package:diva_driver/core/notifications/notification_service.dart';
 import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:diva_driver/features/notifications/presentation/bloc/notifications_cubit.dart';
 import 'package:diva_driver/features/notifications/presentation/widgets/notifications_push_listener.dart';
@@ -16,10 +19,23 @@ import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 /// own navigation stack and state while switching.
 ///
 /// The tab order here must match the branch order in `AppRouter`.
-class MainShell extends StatelessWidget {
+class MainShell extends StatefulWidget {
   const MainShell({required this.navigationShell, super.key});
 
   final StatefulNavigationShell navigationShell;
+
+  @override
+  State<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<MainShell> {
+  @override
+  void initState() {
+    super.initState();
+    // Asked once the courier is signed in and past onboarding. The system
+    // dialog shows only the first time; later calls return the saved answer.
+    unawaited(NotificationService().requestPermission());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +45,7 @@ class MainShell extends StatelessWidget {
       value: getIt<NotificationsCubit>(),
       child: NotificationsPushListener(
         child: PersistentTabView.router(
-          navigationShell: navigationShell,
+          navigationShell: widget.navigationShell,
           backgroundColor: context.colors.surfaceBg,
           navBarBuilder: (navBarConfig) =>
               AppBottomNav(navBarConfig: navBarConfig),

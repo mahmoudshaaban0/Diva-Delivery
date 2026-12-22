@@ -8,7 +8,9 @@ import 'package:flutter/material.dart';
 
 /// Order summary (no title): the total (it already includes delivery and
 /// any discount), labelled "الإجمالي المطلوب تحصيله" while cash is due,
-/// "المبلغ المحصّل" once collected, or "الإجمالي" for a bank transfer.
+/// "المبلغ المحصّل" once collected (`payment_proof.collected_amount`, or
+/// the total when the server doesn't send it), or "الإجمالي" for a bank
+/// transfer.
 class OrderDetailsSummaryCard extends StatelessWidget {
   const OrderDetailsSummaryCard({required this.details, super.key});
 
@@ -34,7 +36,11 @@ class OrderDetailsSummaryCard extends StatelessWidget {
               ),
             ),
             AppPrice(
-              amount: order.total,
+              amount:
+                  !order.needsCollection &&
+                      order.paymentMethod == PaymentMethod.cashOnDelivery
+                  ? details.collectedAmount ?? order.total
+                  : order.total,
               showCents: true,
               style: context.typography.title3XS,
               color: context.colors.brandPrimary,

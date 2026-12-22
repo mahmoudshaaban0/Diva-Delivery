@@ -1652,6 +1652,36 @@ abstract class AppLocalizations {
   /// **'Order photo'**
   String get proofOrderPhoto;
 
+  /// No description provided for @proofStorefrontPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Storefront photo'**
+  String get proofStorefrontPhoto;
+
+  /// No description provided for @proofInvoicePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed invoice'**
+  String get proofInvoicePhoto;
+
+  /// No description provided for @proofCommunicationPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer contact'**
+  String get proofCommunicationPhoto;
+
+  /// No description provided for @proofReceiptPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer receipt'**
+  String get proofReceiptPhoto;
+
+  /// No description provided for @proofPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get proofPhoto;
+
   /// No description provided for @goToCustomer.
   ///
   /// In en, this message translates to:
@@ -1969,6 +1999,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My location'**
   String get recenterMap;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
 
   /// No description provided for @back.
   ///

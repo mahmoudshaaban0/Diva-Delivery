@@ -11,7 +11,7 @@
   "PROFILE_LANGUAGE_ENDPOINT": "/api/courier/profile/language",
   "LOGOUT_ENDPOINT": "/api/courier/logout",
   "CURRENT_ORDERS_ENDPOINT": "/api/courier/orders/current",
-  "PREVIOUS_ORDERS_ENDPOINT": "",
+  "PREVIOUS_ORDERS_ENDPOINT": "/api/courier/orders/previous",
   "ORDER_DETAILS_ENDPOINT": "/api/courier/orders/details",
   "NOTIFICATIONS_ENDPOINT": "",
   "NOTIFICATION_READ_ENDPOINT": "",

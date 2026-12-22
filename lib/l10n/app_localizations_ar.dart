@@ -962,6 +962,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get proofOrderPhoto => 'صورة الطلب';
 
   @override
+  String get proofStorefrontPhoto => 'صورة واجهة المحل';
+
+  @override
+  String get proofInvoicePhoto => 'الفاتورة الموقّعة';
+
+  @override
+  String get proofCommunicationPhoto => 'التواصل مع العميل';
+
+  @override
+  String get proofReceiptPhoto => 'إيصال التحويل';
+
+  @override
+  String get proofPhoto => 'صورة';
+
+  @override
   String get goToCustomer => 'الذهاب للعميل';
 
   @override
@@ -1144,6 +1159,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recenterMap => 'موقعي';
+
+  @override
+  String get close => 'إغلاق';
 
   @override
   String get back => 'رجوع';

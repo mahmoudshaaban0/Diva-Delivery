@@ -7,8 +7,8 @@ import 'package:diva_driver/features/orders/data/models/order_details_model.dart
 import 'package:diva_driver/features/orders/presentation/widgets/order_proof_photo.dart';
 import 'package:flutter/material.dart';
 
-/// "إثبات التسليم" (delivered orders): the home and order photos taken at
-/// delivery.
+/// "إثبات التسليم" (delivered orders): every photo taken at delivery
+/// (`proofs`, plus the transfer receipt), two per row.
 class OrderDetailsProofCard extends StatelessWidget {
   const OrderDetailsProofCard({required this.details, super.key});
 
@@ -23,23 +23,35 @@ class OrderDetailsProofCard extends StatelessWidget {
         tone: AppTone.green,
       ),
       rows: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 12.w,
-          children: [
-            Expanded(
-              child: OrderProofPhoto(
-                url: details.homePhotoUrl,
-                caption: context.localizations.proofHomePhoto,
-              ),
-            ),
-            Expanded(
-              child: OrderProofPhoto(
-                url: details.orderPhotoUrl,
-                caption: context.localizations.proofOrderPhoto,
-              ),
-            ),
-          ],
+        LayoutBuilder(
+          builder: (context, constraints) => Wrap(
+            spacing: 12.w,
+            runSpacing: 12.h,
+            children: [
+              for (final proof in details.proofs)
+                SizedBox(
+                  width: (constraints.maxWidth - 12.w) / 2,
+                  child: OrderProofPhoto(
+                    url: proof.url,
+                    caption: switch (proof.type) {
+                      OrderProofType.order =>
+                        context.localizations.proofOrderPhoto,
+                      OrderProofType.house =>
+                        context.localizations.proofHomePhoto,
+                      OrderProofType.storefront =>
+                        context.localizations.proofStorefrontPhoto,
+                      OrderProofType.signedInvoice =>
+                        context.localizations.proofInvoicePhoto,
+                      OrderProofType.communication =>
+                        context.localizations.proofCommunicationPhoto,
+                      OrderProofType.transferReceipt =>
+                        context.localizations.proofReceiptPhoto,
+                      OrderProofType.other => context.localizations.proofPhoto,
+                    },
+                  ),
+                ),
+            ],
+          ),
         ),
       ],
     );

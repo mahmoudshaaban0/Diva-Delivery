@@ -951,6 +951,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proofOrderPhoto => 'Order photo';
 
   @override
+  String get proofStorefrontPhoto => 'Storefront photo';
+
+  @override
+  String get proofInvoicePhoto => 'Signed invoice';
+
+  @override
+  String get proofCommunicationPhoto => 'Customer contact';
+
+  @override
+  String get proofReceiptPhoto => 'Transfer receipt';
+
+  @override
+  String get proofPhoto => 'Photo';
+
+  @override
   String get goToCustomer => 'Go to customer';
 
   @override
@@ -1133,6 +1148,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recenterMap => 'My location';
+
+  @override
+  String get close => 'Close';
 
   @override
   String get back => 'Back';

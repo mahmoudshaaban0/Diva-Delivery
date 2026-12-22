@@ -12,10 +12,11 @@ class OrdersDataSource {
 
   /// `{"params": {}}` → `{"result": {"success": true, "orders": [...]}}`.
   ///
-  /// Current orders: `CURRENT_ORDERS_ENDPOINT`. Previous orders:
-  /// `PREVIOUS_ORDERS_ENDPOINT` (NOTE: contract not shared yet, assumed to
-  /// answer like the current list). While it is empty the previous list is
-  /// empty, without a request.
+  /// Current orders: `CURRENT_ORDERS_ENDPOINT`
+  /// (`/api/courier/orders/current`). Previous orders:
+  /// `PREVIOUS_ORDERS_ENDPOINT` (`/api/courier/orders/previous`), same body
+  /// and answer. While an endpoint is empty its list is empty, without a
+  /// request.
   Future<OrdersResponseModel> getOrders(OrdersScope scope) async {
     final endpoint = switch (scope) {
       OrdersScope.current => Env.currentOrdersEndpoint,

@@ -6,7 +6,7 @@ enum OrderStatus {
   /// started yet.
   withCourier,
 
-  /// "في الطريق": being delivered now.
+  /// "في الطريق": being delivered now (API `go_to_customer`).
   onTheWay,
 
   /// "تم الوصول": at the customer.
@@ -18,7 +18,7 @@ enum OrderStatus {
   /// "لم يتم الرد": the customer didn't answer.
   noAnswer,
 
-  /// "مرفوض": the customer refused the order.
+  /// "مرفوض": the customer refused the order (API `refused`).
   rejected;
 
   /// Still to deliver ("الحالية" tab); the others are "السابقة".
@@ -29,23 +29,25 @@ enum OrderStatus {
 
   String toJson() => switch (this) {
     withCourier => 'with_courier',
-    onTheWay => 'on_the_way',
+    onTheWay => 'go_to_customer',
     arrived => 'arrived',
     delivered => 'delivered',
     noAnswer => 'no_answer',
-    rejected => 'rejected',
+    rejected => 'refused',
   };
 
-  /// NOTE: only `with_courier` (and the older `new`) and `arrived` are
-  /// confirmed by the API so far; the other values are assumed. Unknown
-  /// values fall back to [withCourier].
+  /// NOTE: only `with_courier` (and the older `new`), `go_to_customer`,
+  /// `arrived` and `refused` are confirmed by the API so far; the other
+  /// values are assumed (`on_the_way` / `rejected` are still read, e.g. from
+  /// older cached lists).
+  /// Unknown values fall back to [withCourier].
   static OrderStatus fromJson(String? value) => switch (value) {
     'with_courier' || 'new' => withCourier,
-    'on_the_way' => onTheWay,
+    'go_to_customer' || 'on_the_way' => onTheWay,
     'arrived' => arrived,
     'delivered' => delivered,
     'no_answer' => noAnswer,
-    'rejected' => rejected,
+    'refused' || 'rejected' => rejected,
     _ => withCourier,
   };
 }
