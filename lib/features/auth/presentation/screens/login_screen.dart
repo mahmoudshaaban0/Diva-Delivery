@@ -1,13 +1,16 @@
 import 'dart:async';
 
 import 'package:diva_driver/core/config/di/injectable.dart';
+import 'package:diva_driver/core/constants/app_constants.dart';
 import 'package:diva_driver/core/constants/assets.dart';
 import 'package:diva_driver/core/cubit/base_state.dart';
 import 'package:diva_driver/core/design_system/molecules/app_inline_alert.dart';
+import 'package:diva_driver/core/design_system/organisms/app_support_sheet.dart';
 import 'package:diva_driver/core/design_system/organisms/app_toast.dart';
 import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
 import 'package:diva_driver/core/design_system/tokens/app_spacing.dart';
 import 'package:diva_driver/core/routing/app_routes.dart';
+import 'package:diva_driver/core/services/link_service.dart';
 import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:diva_driver/features/auth/presentation/bloc/login_cubit.dart';
 import 'package:diva_driver/features/auth/presentation/bloc/login_state.dart';
@@ -77,6 +80,18 @@ class _LoginViewState extends State<_LoginView> {
     }
   }
 
+  Future<void> _onPrivacyPolicy() async {
+    final opened = await getIt<LinkService>().openWebPage(
+      AppConstants.privacyPolicyUrl,
+    );
+    if (!opened && mounted) {
+      context.showToast(
+        message: context.localizations.linkOpenFailed,
+        bottomMargin: LoginFooter.toastClearance,
+      );
+    }
+  }
+
   void _onStateChanged(BuildContext context, LoginState state) {
     if (state.status == AppStatus.failure && state.isOffline) {
       context.showToast(
@@ -132,10 +147,8 @@ class _LoginViewState extends State<_LoginView> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         LoginHeader(
-                          onSupport: () {
-                            // NOTE: opens the support flow (Flow 04 ·
-                            // "التواصل مع الدعم") once it's built.
-                          },
+                          onSupport: () =>
+                              unawaited(showAppSupportSheet(context)),
                         ),
                         gapH24,
                         LoginCard(
@@ -199,6 +212,7 @@ class _LoginViewState extends State<_LoginView> {
                       : context.localizations.signIn,
                   isLoading: isLoading,
                   onPressed: () => _submit(state.method),
+                  onPrivacyPolicy: () => unawaited(_onPrivacyPolicy()),
                 ),
               ],
             ),

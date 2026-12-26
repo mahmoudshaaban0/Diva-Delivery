@@ -13,14 +13,16 @@ class HomeHeader extends StatelessWidget {
   const HomeHeader({
     required this.name,
     required this.area,
-    required this.onNotifications,
+    this.onNotifications,
     this.hasUnreadNotifications = false,
     super.key,
   });
 
   final String name;
   final String area;
-  final VoidCallback onNotifications;
+
+  /// Null hides the bell (notifications are off).
+  final VoidCallback? onNotifications;
   final bool hasUnreadNotifications;
 
   @override
@@ -72,10 +74,11 @@ class HomeHeader extends StatelessWidget {
             ],
           ),
         ),
-        HomeNotificationsButton(
-          hasUnread: hasUnreadNotifications,
-          onPressed: onNotifications,
-        ),
+        if (onNotifications != null)
+          HomeNotificationsButton(
+            hasUnread: hasUnreadNotifications,
+            onPressed: onNotifications!,
+          ),
       ],
     );
   }

@@ -10,12 +10,14 @@ import 'package:diva_driver/core/design_system/molecules/app_menu_group.dart';
 import 'package:diva_driver/core/design_system/molecules/app_menu_row.dart';
 import 'package:diva_driver/core/design_system/organisms/app_bottom_sheet.dart';
 import 'package:diva_driver/core/design_system/organisms/app_page_header.dart';
+import 'package:diva_driver/core/design_system/organisms/app_support_sheet.dart';
 import 'package:diva_driver/core/design_system/organisms/app_toast.dart';
 import 'package:diva_driver/core/design_system/organisms/error_state.dart';
 import 'package:diva_driver/core/design_system/responsive.dart';
 import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
 import 'package:diva_driver/core/routing/app_routes.dart';
 import 'package:diva_driver/core/services/image_picker_service.dart';
+import 'package:diva_driver/core/services/link_service.dart';
 import 'package:diva_driver/core/services/permission_service.dart';
 import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:diva_driver/features/profile/presentation/bloc/profile_cubit.dart';
@@ -94,6 +96,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _onPrivacyPolicy() async {
+    final opened = await getIt<LinkService>().openWebPage(
+      AppConstants.privacyPolicyUrl,
+    );
+    if (!opened && mounted) {
+      context.showToast(message: context.localizations.linkOpenFailed);
+    }
   }
 
   void _onLogoutStatus(BuildContext context, ProfileState state) {
@@ -268,10 +279,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                               .localizations
                                               .profileLocationPermission,
                                           value: switch (state.locationAccess) {
-                                            LocationAccess.always =>
-                                              context
-                                                  .localizations
-                                                  .locationAccessAlways,
                                             LocationAccess.whileInUse =>
                                               context
                                                   .localizations
@@ -296,13 +303,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                           title: context
                                               .localizations
                                               .profileSupport,
-                                          // NOTE: opens support once its
-                                          // channel (chat / phone) is decided.
-                                          onTap: () => context.showToast(
-                                            message: context
-                                                .localizations
-                                                .comingSoon,
+                                          onTap: () => unawaited(
+                                            showAppSupportSheet(context),
                                           ),
+                                        ),
+                                        AppMenuRow(
+                                          iconAsset: Assets
+                                              .vectorsIcInformationCircle20,
+                                          title: context
+                                              .localizations
+                                              .privacyPolicy,
+                                          onTap: () =>
+                                              unawaited(_onPrivacyPolicy()),
                                         ),
                                         AppMenuRow(
                                           iconAsset: Assets.vectorsIcLogout20,

@@ -1,6 +1,6 @@
 class AppConstants {
   AppConstants._();
-  static const String appName = 'Diva Courier';
+  static const String appName = 'Diva Drivers';
 
   /// Shown on the splash footer.
   static const String appVersion = '1.0.0';
@@ -37,6 +37,11 @@ class AppConstants {
   /// Odoo language codes for the app's languages (`lang` in the API).
   static const String apiLangArabic = 'ar_001';
   static const String apiLangEnglish = 'en_US';
+
+  /// Support channels (`showAppSupportSheet`) and the privacy policy page.
+  static const String supportPhone = '920031366';
+  static const String supportEmail = 'info@diva.sa';
+  static const String privacyPolicyUrl = 'https://diva.sa/privacy-policy/';
 
   /// Push notifications
   static const String channelId = 'app_channel';

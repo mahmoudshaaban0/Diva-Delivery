@@ -7,6 +7,7 @@ import 'package:diva_driver/core/design_system/atoms/app_svg_icon.dart';
 import 'package:diva_driver/core/design_system/organisms/app_load_error_view.dart';
 import 'package:diva_driver/core/design_system/organisms/app_page_header.dart';
 import 'package:diva_driver/core/design_system/organisms/app_status_view.dart';
+import 'package:diva_driver/core/design_system/organisms/app_support_sheet.dart';
 import 'package:diva_driver/core/design_system/organisms/app_toast.dart';
 import 'package:diva_driver/core/design_system/responsive.dart';
 import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
@@ -110,10 +111,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             ? AppLoadErrorView(
                                 isOffline: state.isOffline,
                                 onRetry: () => unawaited(_cubit.load()),
-                                // NOTE: the support channel isn't decided yet.
-                                onContactSupport: () => context.showToast(
-                                  message: context.localizations.comingSoon,
-                                ),
+                                onContactSupport: () =>
+                                    unawaited(showAppSupportSheet(context)),
                               )
                             : const NotificationsSkeleton()
                       : notifications.isEmpty

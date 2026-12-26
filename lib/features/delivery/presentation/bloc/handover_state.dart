@@ -37,7 +37,7 @@ class HandoverState extends BaseState<HandoverState> {
     this.submitStatus = AppStatus.initial,
     this.isOffline = false,
     this.nextOrder,
-    this.isPaymentCollected = false,
+    this.isDelivered = false,
   });
 
   final OrderModel? order;
@@ -60,8 +60,9 @@ class HandoverState extends BaseState<HandoverState> {
   /// The courier's next current order, for the "طلبك التالي" card.
   final OrderModel? nextOrder;
 
-  /// `/collect-payment` went through, so a retried handover skips it.
-  final bool isPaymentCollected;
+  /// `/orders/delivered` went through, so a retried handover skips it
+  /// and only sends `/collect-payment` again.
+  final bool isDelivered;
 
   /// Unpaid cash-on-delivery: the collection step comes first.
   bool get needsCollection => order?.needsCollection ?? false;
@@ -137,7 +138,7 @@ class HandoverState extends BaseState<HandoverState> {
     AppStatus? submitStatus,
     bool? isOffline,
     OrderModel? nextOrder,
-    bool? isPaymentCollected,
+    bool? isDelivered,
   }) {
     return HandoverState(
       status: status ?? this.status,
@@ -151,7 +152,7 @@ class HandoverState extends BaseState<HandoverState> {
       submitStatus: submitStatus ?? this.submitStatus,
       isOffline: isOffline ?? this.isOffline,
       nextOrder: nextOrder ?? this.nextOrder,
-      isPaymentCollected: isPaymentCollected ?? this.isPaymentCollected,
+      isDelivered: isDelivered ?? this.isDelivered,
     );
   }
 
@@ -167,6 +168,6 @@ class HandoverState extends BaseState<HandoverState> {
     submitStatus,
     isOffline,
     nextOrder,
-    isPaymentCollected,
+    isDelivered,
   ];
 }

@@ -22,7 +22,7 @@ class PermissionFooter extends StatelessWidget {
   final String? secondaryLabel;
   final VoidCallback? onSecondary;
 
-  /// `neutral` (outlined white, "Later") or `primarySoft` ("Try again").
+  /// `neutral` (outlined white) or `primarySoft` ("Try again").
   final AppFilledVariant secondaryVariant;
   final bool isLoading;
 

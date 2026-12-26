@@ -6,7 +6,7 @@ import 'package:diva_driver/core/config/di/injectable.dart';
 import 'package:diva_driver/core/cubit/base_state.dart';
 import 'package:diva_driver/core/design_system/organisms/app_load_error_view.dart';
 import 'package:diva_driver/core/design_system/organisms/app_page_header.dart';
-import 'package:diva_driver/core/design_system/organisms/app_toast.dart';
+import 'package:diva_driver/core/design_system/organisms/app_support_sheet.dart';
 import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:diva_driver/features/{{name.snakeCase()}}/presentation/bloc/{{name.snakeCase()}}_cubit.dart';
 import 'package:diva_driver/features/{{name.snakeCase()}}/presentation/bloc/{{name.snakeCase()}}_state.dart';
@@ -66,9 +66,8 @@ class _{{name.pascalCase()}}ScreenState extends State<{{name.pascalCase()}}Scree
                                   isOffline: state.isOffline,
                                   onRetry: () =>
                                       unawaited(_cubit.get{{name.pascalCase()}}()),
-                                  onContactSupport: () => context.showToast(
-                                    message: context.localizations.comingSoon,
-                                  ),
+                                  onContactSupport: () =>
+ unawaited(showAppSupportSheet(context)),
                                 )
                               : const {{name.pascalCase()}}Skeleton()
                         // NOTE: compose the content widgets here.

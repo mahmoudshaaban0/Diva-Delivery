@@ -6,6 +6,7 @@ import 'package:diva_driver/core/cubit/base_state.dart';
 import 'package:diva_driver/core/design_system/organisms/app_bottom_sheet.dart';
 import 'package:diva_driver/core/design_system/organisms/app_load_error_view.dart';
 import 'package:diva_driver/core/design_system/organisms/app_page_header.dart';
+import 'package:diva_driver/core/design_system/organisms/app_support_sheet.dart';
 import 'package:diva_driver/core/design_system/organisms/app_toast.dart';
 import 'package:diva_driver/core/design_system/responsive.dart';
 import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
@@ -183,9 +184,8 @@ class _HandoverScreenState extends State<HandoverScreen> {
                                       isOffline: state.isOffline,
                                       onRetry: () =>
                                           unawaited(_cubit.getOrder(widget.id)),
-                                      onContactSupport: () => context.showToast(
-                                        message:
-                                            context.localizations.comingSoon,
+                                      onContactSupport: () => unawaited(
+                                        showAppSupportSheet(context),
                                       ),
                                     )
                                   : SingleChildScrollView(

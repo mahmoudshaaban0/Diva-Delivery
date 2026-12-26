@@ -3,9 +3,6 @@ import 'package:permission_handler/permission_handler.dart';
 
 /// How much location access the courier gave the app.
 enum LocationAccess {
-  /// "Allow all the time" (tracking keeps working with the screen locked).
-  always,
-
   /// "While using the app".
   whileInUse,
 
@@ -23,9 +20,6 @@ class PermissionService {
 
   /// The current location access level (profile "Location permission" row).
   Future<LocationAccess> locationAccess() async {
-    if ((await Permission.locationAlways.status).isGranted) {
-      return LocationAccess.always;
-    }
     if ((await Permission.locationWhenInUse.status).isGranted) {
       return LocationAccess.whileInUse;
     }
@@ -35,12 +29,6 @@ class PermissionService {
   /// Asks for "while using the app" location. Returns true when granted.
   Future<bool> requestLocation() async =>
       (await Permission.locationWhenInUse.request()).isGranted;
-
-  /// Asks for "Allow all the time" (tracking while the screen is locked).
-  /// Only valid after [requestLocation] was granted; on Android 11+ the
-  /// system sends the user to the app's location settings page.
-  Future<bool> requestLocationAlways() async =>
-      (await Permission.locationAlways.request()).isGranted;
 
   /// Camera and photo library (proof of delivery, call-log screenshots).
   Future<bool> isCameraAndPhotosGranted() async {

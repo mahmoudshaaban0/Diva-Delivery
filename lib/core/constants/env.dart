@@ -59,6 +59,10 @@ final class Env {
     'NOTIFICATIONS_READ_ALL_ENDPOINT',
   );
 
+  /// Notifications are off (no bell, in-app banner, push setup or permission
+  /// prompt) until the flavor file sets `NOTIFICATIONS_ENDPOINT`.
+  static const bool notificationsEnabled = notificationsEndpoint != '';
+
   // deli.
   static const String deliEndpoint = String.fromEnvironment('DELI_ENDPOINT');
 

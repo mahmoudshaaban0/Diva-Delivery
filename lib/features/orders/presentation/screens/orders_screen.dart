@@ -9,6 +9,7 @@ import 'package:diva_driver/core/design_system/molecules/app_search_bar.dart';
 import 'package:diva_driver/core/design_system/organisms/app_bottom_sheet.dart';
 import 'package:diva_driver/core/design_system/organisms/app_connection_banner.dart';
 import 'package:diva_driver/core/design_system/organisms/app_page_header.dart';
+import 'package:diva_driver/core/design_system/organisms/app_support_sheet.dart';
 import 'package:diva_driver/core/design_system/organisms/app_toast.dart';
 import 'package:diva_driver/core/design_system/tokens/app_insets.dart';
 import 'package:diva_driver/core/formatters/date_formatter.dart';
@@ -62,11 +63,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
     if (sort != null) _cubit.sortBy(sort);
   }
 
-  /// NOTE: the support channel isn't decided yet (same as the profile's
-  /// "الدعم والمساعدة").
-  void _onContactSupport() {
-    context.showToast(message: context.localizations.comingSoon);
-  }
+  void _onContactSupport() => unawaited(showAppSupportSheet(context));
 
   void _onClearSearch() {
     _searchController.clear();

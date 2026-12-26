@@ -1,7 +1,9 @@
 import 'dart:async';
 
+// import 'package:diva_driver/features/home/presentation/widgets/home_announcements.dart';
 import 'package:diva_driver/core/config/di/injectable.dart';
 import 'package:diva_driver/core/constants/assets.dart';
+import 'package:diva_driver/core/constants/env.dart';
 import 'package:diva_driver/core/cubit/base_state.dart';
 import 'package:diva_driver/core/design_system/organisms/app_bottom_sheet.dart';
 import 'package:diva_driver/core/design_system/organisms/app_toast.dart';
@@ -12,7 +14,6 @@ import 'package:diva_driver/core/routing/app_routes.dart';
 import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:diva_driver/features/home/presentation/bloc/home_cubit.dart';
 import 'package:diva_driver/features/home/presentation/bloc/home_state.dart';
-// import 'package:diva_driver/features/home/presentation/widgets/home_announcements.dart';
 import 'package:diva_driver/features/home/presentation/widgets/home_day_progress_card.dart';
 import 'package:diva_driver/features/home/presentation/widgets/home_day_started_sheet.dart';
 import 'package:diva_driver/features/home/presentation/widgets/home_day_status.dart';
@@ -156,9 +157,13 @@ class _HomeView extends StatelessWidget {
                               name: home.courierName,
                               area: home.area,
                               hasUnreadNotifications: hasUnread,
-                              onNotifications: () => unawaited(
-                                context.pushNamed(AppRoutes.notifications.name),
-                              ),
+                              onNotifications: Env.notificationsEnabled
+                                  ? () => unawaited(
+                                      context.pushNamed(
+                                        AppRoutes.notifications.name,
+                                      ),
+                                    )
+                                  : null,
                             ),
                           ),
                           gapH20,

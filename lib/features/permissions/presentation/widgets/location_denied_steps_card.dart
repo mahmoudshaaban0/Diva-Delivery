@@ -24,8 +24,8 @@ class LocationDeniedStepsCard extends StatelessWidget {
         ),
         AppBenefitRow(
           iconAsset: Assets.vectorsIcClock20,
-          title: context.localizations.locationDeniedStepAlwaysTitle,
-          subtitle: context.localizations.locationDeniedStepAlwaysSubtitle,
+          title: context.localizations.locationDeniedStepWhileInUseTitle,
+          subtitle: context.localizations.locationDeniedStepWhileInUseSubtitle,
         ),
       ],
     );

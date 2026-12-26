@@ -4,7 +4,7 @@ import 'package:diva_driver/features/permissions/presentation/bloc/camera_permis
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
-/// Success = done with this optional step (granted, refused or "Later").
+/// Success = done with this optional step (granted or refused).
 /// Proof-of-delivery screens ask again when the camera is actually needed.
 @injectable
 class CameraPermissionCubit extends Cubit<CameraPermissionState> {
@@ -19,6 +19,4 @@ class CameraPermissionCubit extends Cubit<CameraPermissionState> {
     await _permissionService.requestCameraAndPhotos();
     emit(state.copyWith(status: AppStatus.success));
   }
-
-  void skip() => emit(state.copyWith(status: AppStatus.success));
 }

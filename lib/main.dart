@@ -2,6 +2,7 @@ import 'package:diva_driver/app.dart';
 import 'package:diva_driver/core/bloc/bloc_observer.dart';
 import 'package:diva_driver/core/config/di/injectable.dart';
 import 'package:diva_driver/core/config/flavors/flavors.dart';
+import 'package:diva_driver/core/constants/env.dart';
 import 'package:diva_driver/core/notifications/background_handler.dart';
 import 'package:diva_driver/core/notifications/notification_service.dart';
 import 'package:diva_driver/firebase_options.dart';
@@ -19,9 +20,11 @@ void main() async {
   Bloc.observer = MyBlocObserver();
   await configureDependencies();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  // Set up background message handler
-  FirebaseMessaging.onBackgroundMessage(firebaseBackgroundHandler);
-  // Initialize notification service
-  await NotificationService().initialize();
+  if (Env.notificationsEnabled) {
+    // Set up background message handler
+    FirebaseMessaging.onBackgroundMessage(firebaseBackgroundHandler);
+    // Initialize notification service
+    await NotificationService().initialize();
+  }
   runApp(const AppTemplate());
 }

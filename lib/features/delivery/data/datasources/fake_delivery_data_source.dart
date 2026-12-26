@@ -90,6 +90,7 @@ class FakeDeliveryDataSource implements DeliveryDataSource {
   Future<void> collectPayment({
     required String orderId,
     required PaymentMethod method,
+    required double amount,
     String? receiptPath,
   }) async {
     if (!await networkInfo.isConnected) {

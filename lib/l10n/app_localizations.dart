@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// The application title
   ///
   /// In en, this message translates to:
-  /// **'Diva Driver'**
+  /// **'Diva Drivers'**
   String get appTitle;
 
   /// No description provided for @hello.
@@ -139,6 +139,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contact support'**
   String get contactSupport;
+
+  /// No description provided for @supportSheetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach us by phone or email and we\'ll help you'**
+  String get supportSheetSubtitle;
+
+  /// No description provided for @supportCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call us'**
+  String get supportCall;
+
+  /// No description provided for @supportEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email us'**
+  String get supportEmail;
+
+  /// No description provided for @emailFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the mail app'**
+  String get emailFailed;
 
   /// No description provided for @loginWelcome.
   ///
@@ -254,11 +278,23 @@ abstract class AppLocalizations {
   /// **'Sign in'**
   String get signIn;
 
-  /// No description provided for @termsNotice.
+  /// No description provided for @privacyNotice.
   ///
   /// In en, this message translates to:
-  /// **'By continuing you agree to the Terms and Privacy Policy'**
-  String get termsNotice;
+  /// **'By continuing you agree to the'**
+  String get privacyNotice;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @linkOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link'**
+  String get linkOpenFailed;
 
   /// No description provided for @otpTitle.
   ///
@@ -452,17 +488,11 @@ abstract class AppLocalizations {
   /// **'Order status updates automatically for the operations team'**
   String get locationBenefitTrackingSubtitle;
 
-  /// No description provided for @locationAlwaysNote.
+  /// No description provided for @permissionContinue.
   ///
   /// In en, this message translates to:
-  /// **'Next we\'ll ask for “Allow all the time” to track the trip while the screen is locked'**
-  String get locationAlwaysNote;
-
-  /// No description provided for @allowLocationAccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow location access'**
-  String get allowLocationAccess;
+  /// **'Continue'**
+  String get permissionContinue;
 
   /// No description provided for @locationDeniedTitle.
   ///
@@ -491,7 +521,7 @@ abstract class AppLocalizations {
   /// No description provided for @locationDeniedStepAppTitle.
   ///
   /// In en, this message translates to:
-  /// **'Location → Diva Courier'**
+  /// **'Location → Diva Drivers'**
   String get locationDeniedStepAppTitle;
 
   /// No description provided for @locationDeniedStepAppSubtitle.
@@ -500,17 +530,17 @@ abstract class AppLocalizations {
   /// **'Choose the app from the apps list'**
   String get locationDeniedStepAppSubtitle;
 
-  /// No description provided for @locationDeniedStepAlwaysTitle.
+  /// No description provided for @locationDeniedStepWhileInUseTitle.
   ///
   /// In en, this message translates to:
-  /// **'Choose “Always”'**
-  String get locationDeniedStepAlwaysTitle;
+  /// **'Choose “While Using the App”'**
+  String get locationDeniedStepWhileInUseTitle;
 
-  /// No description provided for @locationDeniedStepAlwaysSubtitle.
+  /// No description provided for @locationDeniedStepWhileInUseSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'To track the trip while the screen is locked'**
-  String get locationDeniedStepAlwaysSubtitle;
+  /// **'We only use your location while the app is open'**
+  String get locationDeniedStepWhileInUseSubtitle;
 
   /// No description provided for @locationPrivacyNote.
   ///
@@ -565,12 +595,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Upload a screenshot when you can\'t reach the customer'**
   String get cameraBenefitCallLogSubtitle;
-
-  /// No description provided for @allowAccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow access'**
-  String get allowAccess;
 
   /// No description provided for @later.
   ///
@@ -853,12 +877,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Location permission'**
   String get profileLocationPermission;
-
-  /// No description provided for @locationAccessAlways.
-  ///
-  /// In en, this message translates to:
-  /// **'Always'**
-  String get locationAccessAlways;
 
   /// No description provided for @locationAccessWhileInUse.
   ///

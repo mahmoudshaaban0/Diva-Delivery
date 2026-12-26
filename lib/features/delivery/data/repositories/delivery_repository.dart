@@ -129,12 +129,14 @@ class DeliveryRepository {
   Future<Result<void>> collectPayment({
     required String orderId,
     required PaymentMethod method,
+    required double amount,
     String? receiptPath,
   }) async {
     try {
       await deliveryDataSource.collectPayment(
         orderId: orderId,
         method: method,
+        amount: amount,
         receiptPath: receiptPath,
       );
       return const Success(null);

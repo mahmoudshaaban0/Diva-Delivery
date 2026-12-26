@@ -127,13 +127,14 @@ class DeliveryDataSource {
     );
   }
 
-  /// `COLLECT_PAYMENT_ENDPOINT`: `order_id`, `payment_type`
-  /// (`bank_transfer`) and `receipt` (the uploaded receipt's attachment
-  /// id). Cash is sent as
-  /// `payment_type: "cod"` without a receipt.
+  /// `COLLECT_PAYMENT_ENDPOINT`: `order_id`, `payment_type` (`cash` or
+  /// `bank_transfer`, not the order's `cod`), `amount` (what the courier
+  /// collected) and `receipt` (the uploaded
+  /// receipt's attachment id, bank transfer only).
   Future<void> collectPayment({
     required String orderId,
     required PaymentMethod method,
+    required double amount,
     String? receiptPath,
   }) async {
     final receipt = receiptPath == null
@@ -144,7 +145,10 @@ class DeliveryDataSource {
       body: {
         'params': {
           'order_id': int.tryParse(orderId) ?? orderId,
-          'payment_type': method.toJson(),
+          'payment_type': method == PaymentMethod.bankTransfer
+              ? 'bank_transfer'
+              : 'cash',
+          'amount': amount,
           'receipt': ?receipt,
         },
       },

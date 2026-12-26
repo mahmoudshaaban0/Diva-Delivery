@@ -6,6 +6,7 @@ import 'package:diva_driver/core/cubit/base_state.dart';
 import 'package:diva_driver/core/design_system/organisms/app_bottom_sheet.dart';
 import 'package:diva_driver/core/design_system/organisms/app_load_error_view.dart';
 import 'package:diva_driver/core/design_system/organisms/app_page_header.dart';
+import 'package:diva_driver/core/design_system/organisms/app_support_sheet.dart';
 import 'package:diva_driver/core/design_system/organisms/app_toast.dart';
 import 'package:diva_driver/core/routing/app_routes.dart';
 import 'package:diva_driver/core/utility/extensions.dart';
@@ -153,9 +154,8 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
                       child: AppLoadErrorView(
                         isOffline: state.isOffline,
                         onRetry: () => unawaited(_cubit.getDetails(widget.id)),
-                        onContactSupport: () => context.showToast(
-                          message: context.localizations.comingSoon,
-                        ),
+                        onContactSupport: () =>
+                            unawaited(showAppSupportSheet(context)),
                       ),
                     ),
                   ],

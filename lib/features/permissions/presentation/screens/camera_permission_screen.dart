@@ -81,10 +81,8 @@ class CameraPermissionScreen extends StatelessWidget {
                     ),
                   ),
                   PermissionFooter(
-                    primaryLabel: context.localizations.allowAccess,
+                    primaryLabel: context.localizations.permissionContinue,
                     onPrimary: () => unawaited(cubit.request()),
-                    secondaryLabel: context.localizations.later,
-                    onSecondary: cubit.skip,
                     isLoading: state.status == AppStatus.loading,
                   ),
                 ],

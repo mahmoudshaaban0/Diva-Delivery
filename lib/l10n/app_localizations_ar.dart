@@ -35,6 +35,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get contactSupport => 'التواصل مع الدعم';
 
   @override
+  String get supportSheetSubtitle => 'تواصل معنا بالهاتف أو البريد وسنساعدك';
+
+  @override
+  String get supportCall => 'اتصل بنا';
+
+  @override
+  String get supportEmail => 'راسلنا بالبريد';
+
+  @override
+  String get emailFailed => 'تعذّر فتح تطبيق البريد';
+
+  @override
   String get loginWelcome => 'أهلاً بك، كابتن';
 
   @override
@@ -93,7 +105,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signIn => 'تسجيل الدخول';
 
   @override
-  String get termsNotice => 'بالمتابعة أنت توافق على الشروط وسياسة الخصوصية';
+  String get privacyNotice => 'بالمتابعة أنت توافق على';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get linkOpenFailed => 'تعذّر فتح الرابط';
 
   @override
   String get otpTitle => 'التحقق من الجوال';
@@ -213,11 +231,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'تُحدَّث حالة الطلب تلقائيًا لفريق العمليات';
 
   @override
-  String get locationAlwaysNote =>
-      'سنطلب بعدها «السماح دائمًا» لمتابعة الرحلة أثناء قفل الشاشة';
-
-  @override
-  String get allowLocationAccess => 'السماح بالوصول للموقع';
+  String get permissionContinue => 'متابعة';
 
   @override
   String get locationDeniedTitle => 'الموقع مطلوب لبدء العمل';
@@ -234,17 +248,18 @@ class AppLocalizationsAr extends AppLocalizations {
       'من زر «فتح الإعدادات» بالأسفل';
 
   @override
-  String get locationDeniedStepAppTitle => 'الموقع ← Diva Courier';
+  String get locationDeniedStepAppTitle => 'الموقع ← Diva Drivers';
 
   @override
   String get locationDeniedStepAppSubtitle => 'اختر التطبيق من قائمة التطبيقات';
 
   @override
-  String get locationDeniedStepAlwaysTitle => 'اختر «دائمًا»';
+  String get locationDeniedStepWhileInUseTitle =>
+      'اختر «أثناء استخدام التطبيق»';
 
   @override
-  String get locationDeniedStepAlwaysSubtitle =>
-      'لمتابعة الرحلة أثناء قفل الشاشة';
+  String get locationDeniedStepWhileInUseSubtitle =>
+      'نستخدم موقعك فقط أثناء فتح التطبيق';
 
   @override
   String get locationPrivacyNote =>
@@ -275,9 +290,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get cameraBenefitCallLogSubtitle =>
       'ارفع لقطة شاشة عند تعذّر الوصول للعميل';
-
-  @override
-  String get allowAccess => 'السماح بالوصول';
 
   @override
   String get later => 'لاحقًا';
@@ -450,9 +462,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profileLocationPermission => 'إذن الموقع';
-
-  @override
-  String get locationAccessAlways => 'دائمًا';
 
   @override
   String get locationAccessWhileInUse => 'أثناء الاستخدام';

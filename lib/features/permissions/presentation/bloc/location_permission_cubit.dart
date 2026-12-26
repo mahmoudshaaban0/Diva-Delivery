@@ -21,14 +21,12 @@ class LocationPermissionCubit extends Cubit<LocationPermissionState> {
     }
   }
 
-  /// Asks for "while using the app", then for "Allow all the time" (the
-  /// screen's note). Only the first one is required to continue.
+  /// Asks for "while using the app" location, required to continue.
   Future<void> request() async {
     if (state.status == AppStatus.loading) return;
     emit(state.copyWith(status: AppStatus.loading));
     final granted = await _permissionService.requestLocation();
     if (granted) {
-      await _permissionService.requestLocationAlways();
       emit(state.copyWith(status: AppStatus.success, isDenied: false));
     } else {
       emit(state.copyWith(status: AppStatus.failure, isDenied: true));

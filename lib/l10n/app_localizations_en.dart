@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Diva Driver';
+  String get appTitle => 'Diva Drivers';
 
   @override
   String get hello => 'Hello';
@@ -33,6 +33,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contactSupport => 'Contact support';
+
+  @override
+  String get supportSheetSubtitle =>
+      'Reach us by phone or email and we\'ll help you';
+
+  @override
+  String get supportCall => 'Call us';
+
+  @override
+  String get supportEmail => 'Email us';
+
+  @override
+  String get emailFailed => 'Couldn\'t open the mail app';
 
   @override
   String get loginWelcome => 'Welcome, Captain';
@@ -94,8 +107,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signIn => 'Sign in';
 
   @override
-  String get termsNotice =>
-      'By continuing you agree to the Terms and Privacy Policy';
+  String get privacyNotice => 'By continuing you agree to the';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get linkOpenFailed => 'Couldn\'t open the link';
 
   @override
   String get otpTitle => 'Verify mobile';
@@ -214,11 +232,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Order status updates automatically for the operations team';
 
   @override
-  String get locationAlwaysNote =>
-      'Next we\'ll ask for “Allow all the time” to track the trip while the screen is locked';
-
-  @override
-  String get allowLocationAccess => 'Allow location access';
+  String get permissionContinue => 'Continue';
 
   @override
   String get locationDeniedTitle => 'Location is required to start work';
@@ -235,18 +249,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Using the “Open settings” button below';
 
   @override
-  String get locationDeniedStepAppTitle => 'Location → Diva Courier';
+  String get locationDeniedStepAppTitle => 'Location → Diva Drivers';
 
   @override
   String get locationDeniedStepAppSubtitle =>
       'Choose the app from the apps list';
 
   @override
-  String get locationDeniedStepAlwaysTitle => 'Choose “Always”';
+  String get locationDeniedStepWhileInUseTitle =>
+      'Choose “While Using the App”';
 
   @override
-  String get locationDeniedStepAlwaysSubtitle =>
-      'To track the trip while the screen is locked';
+  String get locationDeniedStepWhileInUseSubtitle =>
+      'We only use your location while the app is open';
 
   @override
   String get locationPrivacyNote =>
@@ -278,9 +293,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cameraBenefitCallLogSubtitle =>
       'Upload a screenshot when you can\'t reach the customer';
-
-  @override
-  String get allowAccess => 'Allow access';
 
   @override
   String get later => 'Later';
@@ -451,9 +463,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileLocationPermission => 'Location permission';
-
-  @override
-  String get locationAccessAlways => 'Always';
 
   @override
   String get locationAccessWhileInUse => 'While using';

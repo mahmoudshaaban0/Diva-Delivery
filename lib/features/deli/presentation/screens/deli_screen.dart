@@ -4,7 +4,7 @@ import 'package:diva_driver/core/config/di/injectable.dart';
 import 'package:diva_driver/core/cubit/base_state.dart';
 import 'package:diva_driver/core/design_system/organisms/app_load_error_view.dart';
 import 'package:diva_driver/core/design_system/organisms/app_page_header.dart';
-import 'package:diva_driver/core/design_system/organisms/app_toast.dart';
+import 'package:diva_driver/core/design_system/organisms/app_support_sheet.dart';
 import 'package:diva_driver/core/utility/extensions.dart';
 import 'package:diva_driver/features/deli/presentation/bloc/deli_cubit.dart';
 import 'package:diva_driver/features/deli/presentation/bloc/deli_state.dart';
@@ -64,9 +64,8 @@ class _DeliScreenState extends State<DeliScreen> {
                               ? AppLoadErrorView(
                                   isOffline: state.isOffline,
                                   onRetry: () => unawaited(_cubit.getDeli()),
-                                  onContactSupport: () => context.showToast(
-                                    message: context.localizations.comingSoon,
-                                  ),
+                                  onContactSupport: () =>
+                                      unawaited(showAppSupportSheet(context)),
                                 )
                               : const DeliSkeleton()
                         // NOTE: compose the content widgets here.

@@ -152,25 +152,34 @@ class HandoverCubit extends Cubit<HandoverState> {
   /// The app's page in the system settings (camera turned off).
   Future<bool> openSettings() => _permissionService.openSettings();
 
-  /// "اسحب لتأكيد التسليم": records the collection (once, so a retry
-  /// skips it), then closes the order with the photos and looks up the
-  /// next one.
+  /// "اسحب لتأكيد التسليم": closes the order with the photos (once, so a
+  /// retry skips it), then records the collection (the server only takes
+  /// it once the order is delivered), then looks up the next one.
   Future<void> submit() async {
     final order = state.order;
     if (order == null || state.isSubmitting) return;
     emit(state.copyWith(submitStatus: AppStatus.loading, isOffline: false));
-    if (state.needsCollection && !state.isPaymentCollected) {
-      final collected = await _deliveryRepository.collectPayment(
+    if (!state.isDelivered) {
+      final position = await _locationService.currentPosition();
+      if (isClosed) return;
+      final result = await _deliveryRepository.delivered(
         orderId: order.id,
-        method: state.method,
-        receiptPath: state.isBankTransfer
-            ? state.photos[ProofPhotoKind.transferReceipt]?.path
-            : null,
+        photoPaths: {
+          for (final kind in state.proofKinds)
+            if (state.photos[kind] case final photo?) kind: photo.path,
+        },
+        latitude: position?.latitude,
+        longitude: position?.longitude,
       );
       if (isClosed) return;
-      switch (collected) {
-        case Success():
-          emit(state.copyWith(isPaymentCollected: true));
+      switch (result) {
+        case Success(:final data):
+          emit(
+            state.copyWith(
+              isDelivered: true,
+              order: order.copyWith(status: data.status),
+            ),
+          );
         case Error(:final exception):
           emit(
             state.copyWith(
@@ -184,39 +193,35 @@ class HandoverCubit extends Cubit<HandoverState> {
           return;
       }
     }
-    final position = await _locationService.currentPosition();
-    if (isClosed) return;
-    final result = await _deliveryRepository.delivered(
-      orderId: order.id,
-      photoPaths: {
-        for (final kind in state.proofKinds)
-          if (state.photos[kind] case final photo?) kind: photo.path,
-      },
-      latitude: position?.latitude,
-      longitude: position?.longitude,
-    );
-    if (isClosed) return;
-    switch (result) {
-      case Success(:final data):
-        emit(
-          state.copyWith(
-            submitStatus: AppStatus.success,
-            step: HandoverStep.done,
-            order: order.copyWith(status: data.status),
-          ),
-        );
-      case Error(:final exception):
-        emit(
-          state.copyWith(
-            submitStatus: AppStatus.failure,
-            isOffline: exception is NoInternetConnectionException,
-            errorMessage: exception is ServerException
-                ? exception.message
-                : exception.toString(),
-          ),
-        );
-        return;
+    if (state.needsCollection) {
+      final collected = await _deliveryRepository.collectPayment(
+        orderId: order.id,
+        method: state.method,
+        amount: state.collectedAmount ?? order.total,
+        receiptPath: state.isBankTransfer
+            ? state.photos[ProofPhotoKind.transferReceipt]?.path
+            : null,
+      );
+      if (isClosed) return;
+      switch (collected) {
+        case Success():
+          break;
+        case Error(:final exception):
+          emit(
+            state.copyWith(
+              submitStatus: AppStatus.failure,
+              isOffline: exception is NoInternetConnectionException,
+              errorMessage: exception is ServerException
+                  ? exception.message
+                  : exception.toString(),
+            ),
+          );
+          return;
+      }
     }
+    emit(
+      state.copyWith(submitStatus: AppStatus.success, step: HandoverStep.done),
+    );
     final orders = await _ordersRepository.getOrders(OrdersScope.current);
     if (isClosed) return;
     switch (orders) {

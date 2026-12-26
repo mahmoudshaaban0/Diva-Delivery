@@ -130,9 +130,7 @@ class _LocationPermissionViewState extends State<_LocationPermissionView> {
                           const LocationBenefitsCard(),
                         gapH24,
                         AppInfoNote(
-                          message: state.isDenied
-                              ? context.localizations.locationPrivacyNote
-                              : context.localizations.locationAlwaysNote,
+                          message: context.localizations.locationPrivacyNote,
                           borderRadius: state.isDenied ? AppRadius.r16 : null,
                         ),
                       ],
@@ -150,7 +148,7 @@ class _LocationPermissionViewState extends State<_LocationPermissionView> {
                   )
                 else
                   PermissionFooter(
-                    primaryLabel: context.localizations.allowLocationAccess,
+                    primaryLabel: context.localizations.permissionContinue,
                     onPrimary: () => unawaited(cubit.request()),
                     isLoading: state.status == AppStatus.loading,
                   ),

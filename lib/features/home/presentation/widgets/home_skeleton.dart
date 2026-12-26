@@ -1,3 +1,4 @@
+import 'package:diva_driver/core/constants/env.dart';
 import 'package:diva_driver/core/design_system/atoms/app_skeleton.dart';
 import 'package:diva_driver/core/design_system/atoms/app_skeleton_box.dart';
 import 'package:diva_driver/core/design_system/responsive.dart';
@@ -35,7 +36,8 @@ class HomeSkeleton extends StatelessWidget {
                     ],
                   ),
                 ),
-                const AppSkeletonBox.circle(size: 44),
+                if (Env.notificationsEnabled)
+                  const AppSkeletonBox.circle(size: 44),
               ],
             ),
             gapH20,
